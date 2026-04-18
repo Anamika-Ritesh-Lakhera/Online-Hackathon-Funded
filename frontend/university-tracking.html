@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Application Tracking | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timeline-line {
+            background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-xl">account_balance</span>
+                        </div>
+                        <span class="ml-2 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="navigateTo('dashboard-fixed.html')" class="text-sm text-blue-600 hover:text-blue-500">Dashboard</button>
+                    <button data-logout="student" class="text-sm text-red-600 hover:text-red-500">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">University Application Tracking</h1>
+                <p>Track your applications to different universities and monitor their progress</p>
+            </div>
+        </div>
+
+        <!-- Application Stats -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Applications</p>
+                            <p class="text-2xl font-bold text-gray-900">8</p>
+                            <p class="text-sm text-gray-500">2 pending submission</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">send</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Under Review</p>
+                            <p class="text-2xl font-bold text-gray-900">3</p>
+                            <p class="text-sm text-yellow-600">Awaiting response</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-yellow-600 text-xl">pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Accepted</p>
+                            <p class="text-2xl font-bold text-gray-900">2</p>
+                            <p class="text-sm text-green-600">Congratulations!</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-green-600 text-xl">check_circle</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Rejected</p>
+                            <p class="text-2xl font-bold text-gray-900">1</p>
+                            <p class="text-sm text-red-600">Keep trying!</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-red-600 text-xl">cancel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Timeline -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h2 class="text-xl font-semibold text-gray-900">Application Timeline</h2>
+                    <button onclick="addNewApplication()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">
+                        Add Application
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="relative">
+                        <!-- Timeline Line -->
+                        <div class="absolute left-8 top-0 bottom-0 w-0.5 timeline-line"></div>
+                        
+                        <!-- Timeline Items -->
+                        <div class="space-y-8">
+                            <!-- Application 1 - Accepted -->
+                            <div class="flex items-start space-x-4">
+                                <div class="relative z-10 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-xl">check_circle</span>
+                                </div>
+                                <div class="flex-1 bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="text-lg font-medium text-gray-900">Stanford University</h3>
+                                            <p class="text-sm text-gray-600">Computer Science - Master's Program</p>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Accepted
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-500">Applied:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Oct 15, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Response:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Dec 1, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Deadline:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Jan 15, 2025</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Application Fee:</span>
+                                            <span class="font-medium text-gray-900 ml-2">$125</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex space-x-2">
+                                        <button onclick="viewDetails(1)" class="text-blue-600 hover:text-blue-700 text-sm font-medium">View Details</button>
+                                        <button onclick="downloadLetter(1)" class="text-green-600 hover:text-green-700 text-sm font-medium">Download Letter</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Application 2 - Under Review -->
+                            <div class="flex items-start space-x-4">
+                                <div class="relative z-10 w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-yellow-600 text-xl">pending</span>
+                                </div>
+                                <div class="flex-1 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="text-lg font-medium text-gray-900">MIT</h3>
+                                            <p class="text-sm text-gray-600">Engineering - PhD Program</p>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            Under Review
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-500">Applied:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Nov 1, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Expected Response:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Jan 15, 2025</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Deadline:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Feb 1, 2025</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Application Fee:</span>
+                                            <span class="font-medium text-gray-900 ml-2">$150</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex space-x-2">
+                                        <button onclick="viewDetails(2)" class="text-blue-600 hover:text-blue-700 text-sm font-medium">View Details</button>
+                                        <button onclick="checkStatus(2)" class="text-yellow-600 hover:text-yellow-700 text-sm font-medium">Check Status</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Application 3 - Under Review -->
+                            <div class="flex items-start space-x-4">
+                                <div class="relative z-10 w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-yellow-600 text-xl">pending</span>
+                                </div>
+                                <div class="flex-1 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="text-lg font-medium text-gray-900">Harvard University</h3>
+                                            <p class="text-sm text-gray-600">Business Administration - MBA</p>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            Under Review
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-500">Applied:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Nov 15, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Expected Response:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Jan 30, 2025</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Deadline:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Feb 15, 2025</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Application Fee:</span>
+                                            <span class="font-medium text-gray-900 ml-2">$200</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex space-x-2">
+                                        <button onclick="viewDetails(3)" class="text-blue-600 hover:text-blue-700 text-sm font-medium">View Details</button>
+                                        <button onclick="checkStatus(3)" class="text-yellow-600 hover:text-yellow-700 text-sm font-medium">Check Status</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Application 4 - Rejected -->
+                            <div class="flex items-start space-x-4">
+                                <div class="relative z-10 w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-red-600 text-xl">cancel</span>
+                                </div>
+                                <div class="flex-1 bg-red-50 border border-red-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="text-lg font-medium text-gray-900">Yale University</h3>
+                                            <p class="text-sm text-gray-600">Law School - JD Program</p>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                            Rejected
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-500">Applied:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Oct 1, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Response:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Dec 10, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Reason:</span>
+                                            <span class="font-medium text-gray-900 ml-2">High competition</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Application Fee:</span>
+                                            <span class="font-medium text-gray-900 ml-2">$100</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex space-x-2">
+                                        <button onclick="viewDetails(4)" class="text-blue-600 hover:text-blue-700 text-sm font-medium">View Details</button>
+                                        <button onclick="appealDecision(4)" class="text-red-600 hover:text-red-700 text-sm font-medium">Appeal Decision</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Application 5 - Pending Submission -->
+                            <div class="flex items-start space-x-4">
+                                <div class="relative z-10 w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-gray-600 text-xl">edit</span>
+                                </div>
+                                <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="text-lg font-medium text-gray-900">UC Berkeley</h3>
+                                            <p class="text-sm text-gray-600">Data Science - Master's Program</p>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                            Pending Submission
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-500">Deadline:</span>
+                                            <span class="font-medium text-gray-900 ml-2">Dec 20, 2024</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Progress:</span>
+                                            <span class="font-medium text-gray-900 ml-2">75% Complete</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Application Fee:</span>
+                                            <span class="font-medium text-gray-900 ml-2">$155</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500">Missing:</span>
+                                            <span class="font-medium text-red-600 ml-2">Recommendation letters</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex space-x-2">
+                                        <button onclick="continueApplication(5)" class="text-blue-600 hover:text-blue-700 text-sm font-medium">Continue Application</button>
+                                        <button onclick="viewRequirements(5)" class="text-gray-600 hover:text-gray-700 text-sm font-medium">View Requirements</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Checklist -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">Document Checklist</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Required Documents</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">Academic Transcripts</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">Statement of Purpose</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-yellow-600">pending</span>
+                                <span class="text-sm text-gray-700">Letters of Recommendation (2/3)</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">GRE Scores</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">English Proficiency Certificate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Financial Documents</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">Bank Statements</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">Affidavit of Support</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-yellow-600">pending</span>
+                                <span class="text-sm text-gray-700">Loan Approval Letter</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                                <span class="text-sm text-gray-700">Scholarship Letters</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="material-symbols-outlined text-red-600">cancel</span>
+                                <span class="text-sm text-gray-700">Tax Returns (2023)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth-system.js"></script>
+    <script>
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('vf_user'));
+        if (!user) {
+            window.location.href = 'login-fixed.html';
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        function addNewApplication() {
+            const university = prompt('Enter university name:');
+            if (university) {
+                const program = prompt('Enter program name:');
+                if (program) {
+                    alert(`Application added for ${university} - ${program}`);
+                    location.reload();
+                }
+            }
+        }
+
+        function viewDetails(id) {
+            alert(`Viewing detailed information for application #${id}`);
+        }
+
+        function downloadLetter(id) {
+            alert(`Downloading acceptance letter for application #${id}`);
+        }
+
+        function checkStatus(id) {
+            alert(`Checking status for application #${id}`);
+        }
+
+        function appealDecision(id) {
+            if (confirm('Would you like to appeal this decision?')) {
+                alert('Appeal process initiated for application #' + id);
+            }
+        }
+
+        function continueApplication(id) {
+            alert(`Continuing application #${id}`);
+        }
+
+        function viewRequirements(id) {
+            alert(`Viewing requirements for application #${id}`);
+        }
+
+        // Load saved applications
+        function loadApplications() {
+            const savedApplications = JSON.parse(localStorage.getItem('university_applications') || '[]');
+            console.log('Loaded applications:', savedApplications);
+        }
+
+        // Save application progress
+        function saveApplicationProgress(application) {
+            const applications = JSON.parse(localStorage.getItem('university_applications') || '[]');
+            applications.push(application);
+            localStorage.setItem('university_applications', JSON.stringify(applications));
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', loadApplications);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradingVerse - Professional Trading Simulator | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .glass-effect-strong {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5), 0 0 40px rgba(59, 130, 246, 0.3);
+        }
+        .neon-glow-green {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5), 0 0 40px rgba(34, 197, 94, 0.3);
+        }
+        .neon-glow-red {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5), 0 0 40px rgba(239, 68, 68, 0.3);
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .chart-canvas {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 197, 94, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .currency-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .currency-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+        .trade-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .trade-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .trade-button:hover::before {
+            left: 100%;
+        }
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .success-modal {
+            background: linear-gradient(135deg, #10b981, #059669);
+            animation: slideUp 0.5s ease-out;
+        }
+        .error-modal {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            animation: slideUp 0.5s ease-out;
+        }
+        .info-modal {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            animation: slideUp 0.5s ease-out;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .level-progress {
+            background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b, #ef4444);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .achievement-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+        .sound-wave {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background: #10b981;
+            margin: 0 2px;
+            animation: wave 1s ease-in-out infinite;
+        }
+        .sound-wave:nth-child(2) { animation-delay: 0.1s; }
+        .sound-wave:nth-child(3) { animation-delay: 0.2s; }
+        .sound-wave:nth-child(4) { animation-delay: 0.3s; }
+        @keyframes wave {
+            0%, 100% { height: 20px; }
+            50% { height: 10px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <!-- Background Particles -->
+    <div id="particles" class="fixed inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect border-b border-white/10 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                            <div class="relative">
+                                <span class="text-xl font-bold text-white">F</span>
+                                <span class="absolute -bottom-1 -right-1 text-xs font-bold text-green-400">ed</span>
+                            </div>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-white">TradingVerse</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="material-symbols-outlined text-yellow-400">trending_up</span>
+                        <span class="text-sm font-medium">Level <span id="playerLevel">1</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="material-symbols-outlined text-green-400">account_balance_wallet</span>
+                        <span class="text-sm font-medium">$<span id="playerBalance">10000</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="material-symbols-outlined text-purple-400">military_tech</span>
+                        <span class="text-sm font-medium"><span id="playerXP">0</span> XP</span>
+                    </div>
+                    <button onclick="toggleSound()" class="p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <span id="soundIcon" class="material-symbols-outlined">volume_up</span>
+                    </button>
+                    <button onclick="logout()" class="text-sm text-red-400 hover:text-red-300 font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">logout</span>
+                        Exit Game
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Game Interface -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Game Header -->
+        <div class="mb-8">
+            <div class="glass-effect-strong rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Professional Trading Simulator</h1>
+                        <p class="text-gray-300">Master the art of currency trading with real market dynamics</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-400">$<span id="currentBalance">10000</span></div>
+                            <div class="text-sm text-gray-400">Balance</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-400">+<span id="totalProfit">0</span>%</div>
+                            <div class="text-sm text-gray-400">Total Profit</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-400"><span id="winRate">0</span>%</div>
+                            <div class="text-sm text-gray-400">Win Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level Progress Bar -->
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Level <span id="currentLevel">1</span> Trader</span>
+                        <span><span id="currentXP">0</span> / <span id="nextLevelXP">1000</span> XP</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-3">
+                        <div id="levelProgressBar" class="level-progress h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Currency Selection -->
+            <div class="lg:col-span-1">
+                <div class="glass-effect-strong rounded-2xl p-6">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="material-symbols-outlined mr-2">currency_exchange</span>
+                        Currency Pairs
+                    </h2>
+                    <div class="space-y-4" id="currencyPairs">
+                        <!-- Currency pairs will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Referral System -->
+                <div class="glass-effect-strong rounded-2xl p-6 mt-8">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="material-symbols-outlined mr-2">share</span>
+                        Referral Program
+                    </h2>
+                    <div class="space-y-4">
+                        <!-- Referral Stats -->
+                        <div class="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-4 border border-blue-500/30">
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div>
+                                    <div class="text-2xl font-bold text-blue-400" id="totalReferrals">0</div>
+                                    <div class="text-xs text-gray-300">Total Referrals</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-green-400" id="referralCredits">0</div>
+                                    <div class="text-xs text-gray-300">Referral Credits</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Referral Link -->
+                        <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-medium text-gray-300">Your Referral Link</span>
+                                <button onclick="copyReferralLink()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-lg transition-colors">
+                                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="bg-gray-900/50 rounded-lg p-3 font-mono text-sm text-gray-400 break-all" id="referralLink">
+                                https://funded.com/ref?code=STUDENT123
+                            </div>
+                        </div>
+
+                        <!-- Referral Rewards -->
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-semibold text-gray-300">Referral Rewards</h3>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between bg-gray-800/30 rounded-lg p-3">
+                                    <div class="flex items-center">
+                                        <span class="material-symbols-outlined text-green-400 mr-2">person_add</span>
+                                        <span class="text-sm">New Referral</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-green-400">+50 Credits</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-gray-800/30 rounded-lg p-3">
+                                    <div class="flex items-center">
+                                        <span class="material-symbols-outlined text-blue-400 mr-2">trending_up</span>
+                                        <span class="text-sm">Referral Reaches Level 5</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-blue-400">+200 Credits</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-gray-800/30 rounded-lg p-3">
+                                    <div class="flex items-center">
+                                        <span class="material-symbols-outlined text-purple-400 mr-2">military_tech</span>
+                                        <span class="text-sm">Referral Makes First Trade</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-purple-400">+100 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Streak Bonus -->
+                        <div class="bg-gradient-to-r from-orange-600/20 to-red-600/20 rounded-xl p-4 border border-orange-500/30">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="material-symbols-outlined text-orange-400 mr-2">local_fire_department</span>
+                                    <div>
+                                        <div class="text-sm font-medium">Referral Streak</div>
+                                        <div class="text-xs text-gray-400">Current streak: <span id="referralStreak">0</span> days</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-orange-400" id="streakBonus">1.0x</div>
+                                    <div class="text-xs text-gray-400">Bonus Multiplier</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Redeem Credits -->
+                        <button onclick="showRedeemCreditsModal()" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-3 px-4 rounded-lg font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 flex items-center justify-center">
+                            <span class="material-symbols-outlined mr-2">redeem</span>
+                            Redeem Credits for Trading Bonus
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="glass-effect-strong rounded-2xl p-6 mt-8">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="material-symbols-outlined mr-2">emoji_events</span>
+                        Achievements
+                    </h2>
+                    <div class="grid grid-cols-3 gap-4" id="achievements">
+                        <!-- Achievements will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trading Interface -->
+            <div class="lg:col-span-2">
+                <!-- Chart Area -->
+                <div class="glass-effect-strong rounded-2xl p-6 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold flex items-center">
+                            <span class="material-symbols-outlined mr-2">show_chart</span>
+                            <span id="selectedCurrency">USD/INR</span> Chart
+                        </h2>
+                        <div class="flex items-center space-x-4">
+                            <select id="timeframe" class="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm">
+                                <option value="1m">1 Minute</option>
+                                <option value="5m">5 Minutes</option>
+                                <option value="15m">15 Minutes</option>
+                                <option value="1h">1 Hour</option>
+                                <option value="1d">1 Day</option>
+                            </select>
+                            <button onclick="toggleChartType()" class="p-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors">
+                                <span class="material-symbols-outlined">candlestick_chart</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-canvas rounded-xl p-4 h-96 relative">
+                        <canvas id="priceChart" class="w-full h-full"></canvas>
+                        <div class="absolute top-4 right-4 text-right">
+                            <div class="text-2xl font-bold" id="currentPrice">82.45</div>
+                            <div class="text-sm" id="priceChange">
+                                <span class="text-green-400">+0.45 (+0.55%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trading Panel -->
+                <div class="glass-effect-strong rounded-2xl p-6">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="material-symbols-outlined mr-2">swap_horiz</span>
+                        Execute Trade
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Buy Panel -->
+                        <div class="space-y-4">
+                            <div class="text-center">
+                                <h3 class="text-lg font-semibold text-green-400 mb-4">BUY POSITION</h3>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Trade Amount ($)</label>
+                                <input type="number" id="buyAmount" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white" placeholder="1000" min="100" max="10000" value="1000">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Leverage</label>
+                                <select id="buyLeverage" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white">
+                                    <option value="1">1:1</option>
+                                    <option value="5">1:5</option>
+                                    <option value="10" selected>1:10</option>
+                                    <option value="20">1:20</option>
+                                    <option value="50">1:50</option>
+                                    <option value="100">1:100</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Stop Loss (%)</label>
+                                <input type="number" id="buyStopLoss" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white" placeholder="2.0" min="0.5" max="10" step="0.1" value="2.0">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Take Profit (%)</label>
+                                <input type="number" id="buyTakeProfit" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white" placeholder="5.0" min="1" max="50" step="0.1" value="5.0">
+                            </div>
+                            <button onclick="executeTrade('buy')" class="trade-button w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-4 px-6 rounded-lg font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 flex items-center justify-center neon-glow-green">
+                                <span class="material-symbols-outlined mr-2">trending_up</span>
+                                Execute Buy Order
+                            </button>
+                        </div>
+
+                        <!-- Sell Panel -->
+                        <div class="space-y-4">
+                            <div class="text-center">
+                                <h3 class="text-lg font-semibold text-red-400 mb-4">SELL POSITION</h3>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Trade Amount ($)</label>
+                                <input type="number" id="sellAmount" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white" placeholder="1000" min="100" max="10000" value="1000">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Leverage</label>
+                                <select id="sellLeverage" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white">
+                                    <option value="1">1:1</option>
+                                    <option value="5">1:5</option>
+                                    <option value="10" selected>1:10</option>
+                                    <option value="20">1:20</option>
+                                    <option value="50">1:50</option>
+                                    <option value="100">1:100</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Stop Loss (%)</label>
+                                <input type="number" id="sellStopLoss" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white" placeholder="2.0" min="0.5" max="10" step="0.1" value="2.0">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Take Profit (%)</label>
+                                <input type="number" id="sellTakeProfit" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white" placeholder="5.0" min="1" max="50" step="0.1" value="5.0">
+                            </div>
+                            <button onclick="executeTrade('sell')" class="trade-button w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-4 px-6 rounded-lg font-semibold hover:from-red-700 hover:to-red-800 transition-all duration-300 flex items-center justify-center neon-glow-red">
+                                <span class="material-symbols-outlined mr-2">trending_down</span>
+                                Execute Sell Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Positions -->
+                <div class="glass-effect-strong rounded-2xl p-6 mt-8">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="material-symbols-outlined mr-2">list_alt</span>
+                        Active Positions
+                    </h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-3 px-4">Pair</th>
+                                    <th class="text-left py-3 px-4">Type</th>
+                                    <th class="text-left py-3 px-4">Amount</th>
+                                    <th class="text-left py-3 px-4">Entry</th>
+                                    <th class="text-left py-3 px-4">Current</th>
+                                    <th class="text-left py-3 px-4">P&L</th>
+                                    <th class="text-left py-3 px-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activePositions">
+                                <!-- Active positions will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="fixed inset-0 z-50 hidden"></div>
+
+    <!-- Audio Elements -->
+    <audio id="successSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="errorSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="tradeSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script>
+        // Game State
+        let gameState = {
+            balance: 10000,
+            level: 1,
+            xp: 0,
+            totalTrades: 0,
+            winningTrades: 0,
+            totalProfit: 0,
+            activePositions: [],
+            selectedCurrency: 'USD/INR',
+            soundEnabled: true,
+            referralCode: 'STUDENT123',
+            totalReferrals: 0,
+            referralCredits: 0,
+            referralStreak: 0,
+            lastReferralDate: null,
+            achievements: {
+                firstTrade: false,
+                firstProfit: false,
+                levelUp: false,
+                perfectTrade: false,
+                riskTaker: false,
+                survivor: false,
+                firstReferral: false,
+                referralMaster: false,
+                streakChampion: false
+            }
+        };
+
+        // Currency Data
+        const currencies = [
+            { pair: 'USD/INR', base: 'USD', quote: 'INR', price: 82.45, change: 0.55, volume: 'High', volatility: 'Medium' },
+            { pair: 'EUR/USD', base: 'EUR', quote: 'USD', price: 1.0892, change: -0.23, volume: 'High', volatility: 'Low' },
+            { pair: 'GBP/USD', base: 'GBP', quote: 'USD', price: 1.2745, change: 0.18, volume: 'Medium', volatility: 'Medium' },
+            { pair: 'USD/JPY', base: 'USD', quote: 'JPY', price: 149.87, change: -0.67, volume: 'High', volatility: 'High' },
+            { pair: 'AUD/USD', base: 'AUD', quote: 'USD', price: 0.6543, change: 0.89, volume: 'Medium', volatility: 'High' },
+            { pair: 'USD/CAD', base: 'USD', quote: 'CAD', price: 1.3621, change: -0.15, volume: 'Medium', volatility: 'Low' },
+            { pair: 'NZD/USD', base: 'NZD', quote: 'USD', price: 0.6123, change: 0.34, volume: 'Low', volatility: 'Medium' },
+            { pair: 'USD/CHF', base: 'USD', quote: 'CHF', price: 0.8765, change: -0.28, volume: 'Medium', volatility: 'Low' }
+        ];
+
+        // Initialize Game
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeGame();
+            createParticles();
+            startPriceSimulation();
+        });
+
+        function initializeGame() {
+            updateUI();
+            renderCurrencyPairs();
+            renderAchievements();
+            initializeChart();
+            loadGameState();
+            initializeReferralSystem();
+        }
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animation = `float ${particle.style.animationDuration} ease-in-out ${particle.style.animationDelay} infinite`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function renderCurrencyPairs() {
+            const container = document.getElementById('currencyPairs');
+            container.innerHTML = currencies.map(currency => `
+                <div class="currency-card glass-effect rounded-xl p-4 ${gameState.selectedCurrency === currency.pair ? 'neon-glow' : ''}" onclick="selectCurrency('${currency.pair}')">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg">${currency.pair}</span>
+                        <span class="text-xs px-2 py-1 rounded-full ${currency.volatility === 'High' ? 'bg-red-500/20 text-red-400' : currency.volatility === 'Medium' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-green-500/20 text-green-400'}">${currency.volatility}</span>
+                    </div>
+                    <div class="text-2xl font-bold mb-1">${currency.price.toFixed(4)}</div>
+                    <div class="flex items-center justify-between">
+                        <span class="${currency.change >= 0 ? 'text-green-400' : 'text-red-400'} text-sm">
+                            ${currency.change >= 0 ? '+' : ''}${currency.change}%
+                        </span>
+                        <span class="text-xs text-gray-400">${currency.volume}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            const container = document.getElementById('achievements');
+            const achievementData = [
+                { id: 'firstTrade', name: 'First Trade', icon: 'trending_up', unlocked: gameState.achievements.firstTrade },
+                { id: 'firstProfit', name: 'First Profit', icon: 'attach_money', unlocked: gameState.achievements.firstProfit },
+                { id: 'levelUp', name: 'Level Up', icon: 'military_tech', unlocked: gameState.achievements.levelUp },
+                { id: 'perfectTrade', name: 'Perfect Trade', icon: 'stars', unlocked: gameState.achievements.perfectTrade },
+                { id: 'riskTaker', name: 'Risk Taker', icon: 'speed', unlocked: gameState.achievements.riskTaker },
+                { id: 'survivor', name: 'Survivor', icon: 'shield', unlocked: gameState.achievements.survivor },
+                { id: 'firstReferral', name: 'First Referral', icon: 'person_add', unlocked: gameState.achievements.firstReferral },
+                { id: 'referralMaster', name: 'Referral Master', icon: 'groups', unlocked: gameState.achievements.referralMaster },
+                { id: 'streakChampion', name: 'Streak Champion', icon: 'local_fire_department', unlocked: gameState.achievements.streakChampion }
+            ];
+
+            container.innerHTML = achievementData.map(achievement => `
+                <div class="text-center achievement-badge ${achievement.unlocked ? 'opacity-100' : 'opacity-30'}">
+                    <div class="w-16 h-16 mx-auto mb-2 rounded-full ${achievement.unlocked ? 'bg-gradient-to-br from-yellow-400 to-orange-500' : 'bg-gray-700'} flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl ${achievement.unlocked ? 'text-white' : 'text-gray-500'}">${achievement.icon}</span>
+                    </div>
+                    <div class="text-xs">${achievement.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectCurrency(pair) {
+            gameState.selectedCurrency = pair;
+            const currency = currencies.find(c => c.pair === pair);
+            document.getElementById('selectedCurrency').textContent = pair;
+            document.getElementById('currentPrice').textContent = currency.price.toFixed(4);
+            updatePriceChange(currency.change);
+            renderCurrencyPairs();
+            playSound('trade');
+        }
+
+        function updatePriceChange(change) {
+            const priceChangeEl = document.getElementById('priceChange');
+            priceChangeEl.innerHTML = `
+                <span class="${change >= 0 ? 'text-green-400' : 'text-red-400'}">
+                    ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${change >= 0 ? '+' : ''}${change.toFixed(2)}%)
+                </span>
+            `;
+        }
+
+        function executeTrade(type) {
+            const amount = parseFloat(document.getElementById(type + 'Amount').value);
+            const leverage = parseInt(document.getElementById(type + 'Leverage').value);
+            const stopLoss = parseFloat(document.getElementById(type + 'StopLoss').value);
+            const takeProfit = parseFloat(document.getElementById(type + 'TakeProfit').value);
+
+            if (amount > gameState.balance) {
+                showModal('error', 'Insufficient Balance', 'You don\'t have enough balance for this trade.');
+                playSound('error');
+                return;
+            }
+
+            const currency = currencies.find(c => c.pair === gameState.selectedCurrency);
+            const position = {
+                id: Date.now(),
+                pair: gameState.selectedCurrency,
+                type: type,
+                amount: amount,
+                leverage: leverage,
+                entryPrice: currency.price,
+                currentPrice: currency.price,
+                stopLoss: stopLoss,
+                takeProfit: takeProfit,
+                openTime: new Date()
+            };
+
+            gameState.activePositions.push(position);
+            gameState.balance -= amount;
+            gameState.totalTrades++;
+
+            // Check achievements
+            if (!gameState.achievements.firstTrade) {
+                gameState.achievements.firstTrade = true;
+                addXP(50);
+                showModal('success', 'Achievement Unlocked!', 'First Trade - You made your first trade!');
+            }
+
+            if (leverage >= 50) {
+                gameState.achievements.riskTaker = true;
+                addXP(100);
+                showModal('success', 'Achievement Unlocked!', 'Risk Taker - You used high leverage!');
+            }
+
+            updateUI();
+            renderActivePositions();
+            saveGameState();
+            playSound('trade');
+            showModal('info', 'Trade Executed', `${type.toUpperCase()} order placed for ${gameState.selectedCurrency} at $${currency.price.toFixed(4)}`);
+        }
+
+        function renderActivePositions() {
+            const tbody = document.getElementById('activePositions');
+            if (gameState.activePositions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-gray-400">No active positions</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = gameState.activePositions.map(position => {
+                const pnl = calculatePnL(position);
+                const pnlClass = pnl >= 0 ? 'text-green-400' : 'text-red-400';
+                const typeClass = position.type === 'buy' ? 'text-green-400' : 'text-red-400';
+                
+                return `
+                    <tr class="border-b border-gray-700">
+                        <td class="py-3 px-4">${position.pair}</td>
+                        <td class="py-3 px-4"><span class="${typeClass}">${position.type.toUpperCase()}</span></td>
+                        <td class="py-3 px-4">$${position.amount}</td>
+                        <td class="py-3 px-4">${position.entryPrice.toFixed(4)}</td>
+                        <td class="py-3 px-4">${position.currentPrice.toFixed(4)}</td>
+                        <td class="py-3 px-4 ${pnlClass}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</td>
+                        <td class="py-3 px-4">
+                            <button onclick="closePosition(${position.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm">
+                                Close
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function calculatePnL(position) {
+            const priceChange = (position.currentPrice - position.entryPrice) / position.entryPrice;
+            const pnl = position.amount * priceChange * position.leverage;
+            return position.type === 'buy' ? pnl : -pnl;
+        }
+
+        function closePosition(positionId) {
+            const positionIndex = gameState.activePositions.findIndex(p => p.id === positionId);
+            if (positionIndex === -1) return;
+
+            const position = gameState.activePositions[positionIndex];
+            const pnl = calculatePnL(position);
+            
+            gameState.balance += position.amount + pnl;
+            gameState.totalProfit += pnl;
+            
+            if (pnl > 0) {
+                gameState.winningTrades++;
+                addXP(Math.floor(pnl));
+                
+                if (!gameState.achievements.firstProfit) {
+                    gameState.achievements.firstProfit = true;
+                    showModal('success', 'Achievement Unlocked!', 'First Profit - You made your first profitable trade!');
+                }
+                
+                if (pnl > position.amount * 0.5) {
+                    gameState.achievements.perfectTrade = true;
+                    showModal('success', 'Achievement Unlocked!', 'Perfect Trade - You made 50%+ profit!');
+                }
+                
+                showModal('success', 'Trade Closed', `Profit: $${pnl.toFixed(2)}`);
+            } else {
+                showModal('error', 'Trade Closed', `Loss: $${Math.abs(pnl).toFixed(2)}`);
+            }
+
+            gameState.activePositions.splice(positionIndex, 1);
+            updateUI();
+            renderActivePositions();
+            saveGameState();
+            playSound('success');
+        }
+
+        function addXP(amount) {
+            gameState.xp += amount;
+            const xpNeeded = gameState.level * 1000;
+            
+            if (gameState.xp >= xpNeeded) {
+                gameState.xp -= xpNeeded;
+                gameState.level++;
+                showModal('success', 'Level Up!', `Congratulations! You reached level ${gameState.level}`);
+                playSound('success');
+                
+                if (!gameState.achievements.levelUp) {
+                    gameState.achievements.levelUp = true;
+                }
+            }
+            
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('playerLevel').textContent = gameState.level;
+            document.getElementById('currentLevel').textContent = gameState.level;
+            document.getElementById('playerBalance').textContent = gameState.balance.toFixed(2);
+            document.getElementById('currentBalance').textContent = gameState.balance.toFixed(2);
+            document.getElementById('playerXP').textContent = gameState.xp;
+            document.getElementById('currentXP').textContent = gameState.xp;
+            document.getElementById('nextLevelXP').textContent = gameState.level * 1000;
+            document.getElementById('totalProfit').textContent = gameState.totalProfit > 0 ? gameState.totalProfit.toFixed(2) : '0';
+            
+            const winRate = gameState.totalTrades > 0 ? (gameState.winningTrades / gameState.totalTrades * 100) : 0;
+            document.getElementById('winRate').textContent = winRate.toFixed(1);
+            
+            const totalReturn = gameState.balance > 10000 ? ((gameState.balance - 10000) / 10000 * 100) : 0;
+            document.getElementById('totalProfit').textContent = totalReturn.toFixed(2);
+            
+            const progress = (gameState.xp / (gameState.level * 1000)) * 100;
+            document.getElementById('levelProgressBar').style.width = progress + '%';
+            
+            renderAchievements();
+        }
+
+        function startPriceSimulation() {
+            setInterval(() => {
+                currencies.forEach(currency => {
+                    const change = (Math.random() - 0.5) * 0.5;
+                    currency.price *= (1 + change / 100);
+                    currency.change = change;
+                });
+                
+                // Update active positions
+                gameState.activePositions.forEach(position => {
+                    const currency = currencies.find(c => c.pair === position.pair);
+                    position.currentPrice = currency.price;
+                    
+                    // Check stop loss and take profit
+                    const pnl = calculatePnL(position);
+                    const pnlPercent = (pnl / position.amount) * 100;
+                    
+                    if (pnlPercent <= -position.stopLoss || pnlPercent >= position.takeProfit) {
+                        closePosition(position.id);
+                    }
+                });
+                
+                // Update selected currency display
+                if (gameState.selectedCurrency) {
+                    const currency = currencies.find(c => c.pair === gameState.selectedCurrency);
+                    document.getElementById('currentPrice').textContent = currency.price.toFixed(4);
+                    updatePriceChange(currency.change);
+                }
+                
+                renderCurrencyPairs();
+                renderActivePositions();
+                updateChart();
+            }, 2000);
+        }
+
+        function initializeChart() {
+            const canvas = document.getElementById('priceChart');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // Simple line chart
+            const currency = currencies.find(c => c.pair === gameState.selectedCurrency);
+            const points = 50;
+            const data = [];
+            
+            for (let i = 0; i < points; i++) {
+                data.push(currency.price + (Math.random() - 0.5) * 2);
+            }
+            
+            drawChart(ctx, data);
+        }
+
+        function drawChart(ctx, data) {
+            const width = ctx.canvas.width;
+            const height = ctx.canvas.height;
+            const padding = 20;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw grid
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (height - 2 * padding) * i / 5;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(width - padding, y);
+                ctx.stroke();
+            }
+            
+            // Draw line chart
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            const minPrice = Math.min(...data);
+            const maxPrice = Math.max(...data);
+            const priceRange = maxPrice - minPrice;
+            
+            data.forEach((price, index) => {
+                const x = padding + (width - 2 * padding) * index / (data.length - 1);
+                const y = height - padding - ((price - minPrice) / priceRange) * (height - 2 * padding);
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            
+            ctx.stroke();
+        }
+
+        function updateChart() {
+            initializeChart();
+        }
+
+        function toggleChartType() {
+            // Toggle between line and candlestick charts
+            updateChart();
+            playSound('trade');
+        }
+
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            document.getElementById('soundIcon').textContent = gameState.soundEnabled ? 'volume_up' : 'volume_off';
+        }
+
+        function playSound(type) {
+            if (!gameState.soundEnabled) return;
+            
+            const sound = document.getElementById(type + 'Sound');
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(e => console.log('Audio play failed:', e));
+            }
+        }
+
+        function showModal(type, title, message) {
+            const modalContainer = document.getElementById('modalContainer');
+            const modalClass = type === 'success' ? 'success-modal' : type === 'error' ? 'error-modal' : 'info-modal';
+            
+            modalContainer.innerHTML = `
+                <div class="modal-overlay fixed inset-0 flex items-center justify-center p-4">
+                    <div class="${modalClass} rounded-2xl p-8 max-w-md w-full animate-slide-up">
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl text-white">
+                                    ${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info'}
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">${title}</h3>
+                            <p class="text-white/90 mb-6">${message}</p>
+                            <button onclick="closeModal()" class="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modalContainer.classList.remove('hidden');
+            playSound(type);
+        }
+
+        function closeModal() {
+            document.getElementById('modalContainer').classList.add('hidden');
+        }
+
+        function saveGameState() {
+            localStorage.setItem('tradingGameState', JSON.stringify(gameState));
+        }
+
+        function loadGameState() {
+            const saved = localStorage.getItem('tradingGameState');
+            if (saved) {
+                gameState = JSON.parse(saved);
+                updateUI();
+                renderActivePositions();
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to exit the game? Your progress will be saved.')) {
+                saveGameState();
+                window.location.href = 'student-dashboard.html';
+            }
+        }
+
+        // Referral System Functions
+        function generateReferralCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        function getReferralLink() {
+            const baseUrl = window.location.origin + window.location.pathname.replace('trading-game-hub.html', '');
+            return `${baseUrl}trading-game-hub.html?ref=${gameState.referralCode}`;
+        }
+
+        function copyReferralLink() {
+            const referralLink = getReferralLink();
+            navigator.clipboard.writeText(referralLink).then(() => {
+                showModal('success', 'Link Copied!', 'Your referral link has been copied to clipboard.');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = referralLink;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showModal('success', 'Link Copied!', 'Your referral link has been copied to clipboard.');
+            });
+            playSound('success');
+        }
+
+        function processReferral() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const referralCode = urlParams.get('ref');
+            
+            if (referralCode && !localStorage.getItem('referralProcessed')) {
+                // Award bonus for using referral link
+                gameState.balance += 500; // $500 bonus for new users
+                gameState.xp += 100; // 100 XP bonus
+                
+                showModal('success', 'Referral Bonus!', 'You received $500 and 100 XP for joining through a referral!');
+                localStorage.setItem('referralProcessed', 'true');
+                updateUI();
+                saveGameState();
+                playSound('success');
+            }
+        }
+
+        function addReferral() {
+            gameState.totalReferrals++;
+            gameState.referralCredits += 50; // Base credit reward
+            
+            // Update streak
+            const today = new Date().toDateString();
+            if (gameState.lastReferralDate !== today) {
+                gameState.referralStreak++;
+                gameState.lastReferralDate = today;
+            }
+            
+            // Check achievements
+            if (!gameState.achievements.firstReferral) {
+                gameState.achievements.firstReferral = true;
+                addXP(200);
+                showModal('success', 'Achievement Unlocked!', 'First Referral - You referred your first friend!');
+            }
+            
+            if (gameState.totalReferrals >= 10 && !gameState.achievements.referralMaster) {
+                gameState.achievements.referralMaster = true;
+                addXP(500);
+                showModal('success', 'Achievement Unlocked!', 'Referral Master - You referred 10+ friends!');
+            }
+            
+            if (gameState.referralStreak >= 7 && !gameState.achievements.streakChampion) {
+                gameState.achievements.streakChampion = true;
+                addXP(300);
+                showModal('success', 'Achievement Unlocked!', 'Streak Champion - 7+ day referral streak!');
+            }
+            
+            updateReferralUI();
+            updateUI();
+            saveGameState();
+            playSound('success');
+        }
+
+        function updateReferralUI() {
+            document.getElementById('totalReferrals').textContent = gameState.totalReferrals;
+            document.getElementById('referralCredits').textContent = gameState.referralCredits;
+            document.getElementById('referralStreak').textContent = gameState.referralStreak;
+            document.getElementById('referralLink').textContent = getReferralLink();
+            
+            // Update streak bonus multiplier
+            const streakBonus = Math.min(1 + (gameState.referralStreak * 0.1), 3.0);
+            document.getElementById('streakBonus').textContent = streakBonus.toFixed(1) + 'x';
+        }
+
+        function showRedeemCreditsModal() {
+            const modalContainer = document.getElementById('modalContainer');
+            const creditValue = 10; // Each credit = $10 trading bonus
+            const maxRedeem = Math.floor(gameState.referralCredits / 10);
+            const maxBonus = maxRedeem * creditValue;
+            
+            modalContainer.innerHTML = `
+                <div class="modal-overlay fixed inset-0 flex items-center justify-center p-4">
+                    <div class="bg-gradient-to-br from-green-600 to-green-700 rounded-2xl p-8 max-w-md w-full animate-slide-up">
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl text-white">redeem</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Redeem Credits</h3>
+                            <div class="space-y-3 mb-6">
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <div class="text-sm text-gray-300">Available Credits</div>
+                                    <div class="text-2xl font-bold text-green-400">${gameState.referralCredits}</div>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <div class="text-sm text-gray-300">Credit Value</div>
+                                    <div class="text-xl font-bold text-white">1 Credit = $${creditValue}</div>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <div class="text-sm text-gray-300">Max Bonus You Can Get</div>
+                                    <div class="text-2xl font-bold text-yellow-400">$${maxBonus}</div>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <div class="text-sm text-gray-300">Streak Bonus</div>
+                                    <div class="text-xl font-bold text-orange-400">${document.getElementById('streakBonus').textContent}</div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <input type="number" id="redeemAmount" class="w-full bg-white/20 border border-white/30 rounded-lg px-4 py-3 text-white text-center" placeholder="Enter credits to redeem" min="10" max="${maxRedeem * 10}" step="10" value="${maxRedeem * 10}">
+                                <button onclick="redeemCredits()" class="w-full bg-white text-green-600 py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                    Redeem Credits
+                                </button>
+                                <button onclick="closeModal()" class="w-full bg-white/20 text-white py-3 px-6 rounded-lg font-semibold hover:bg-white/30 transition-colors">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modalContainer.classList.remove('hidden');
+            playSound('trade');
+        }
+
+        function redeemCredits() {
+            const redeemAmount = parseInt(document.getElementById('redeemAmount').value);
+            
+            if (redeemAmount > gameState.referralCredits) {
+                showModal('error', 'Insufficient Credits', 'You don\'t have enough credits to redeem this amount.');
+                return;
+            }
+            
+            if (redeemAmount < 10 || redeemAmount % 10 !== 0) {
+                showModal('error', 'Invalid Amount', 'Credits must be redeemed in multiples of 10.');
+                return;
+            }
+            
+            const creditValue = 10;
+            const streakBonus = Math.min(1 + (gameState.referralStreak * 0.1), 3.0);
+            const tradingBonus = redeemAmount * creditValue * streakBonus;
+            
+            gameState.referralCredits -= redeemAmount;
+            gameState.balance += tradingBonus;
+            
+            showModal('success', 'Credits Redeemed!', `You received $${tradingBonus.toFixed(2)} trading bonus (${streakBonus.toFixed(1)}x streak bonus)!`);
+            updateReferralUI();
+            updateUI();
+            saveGameState();
+            closeModal();
+            playSound('success');
+        }
+
+        function simulateReferralActivity() {
+            // Simulate referral activity for demo purposes
+            if (Math.random() < 0.05) { // 5% chance every 30 seconds
+                addReferral();
+            }
+        }
+
+        function initializeReferralSystem() {
+            // Generate referral code if not exists
+            if (!gameState.referralCode) {
+                gameState.referralCode = generateReferralCode();
+            }
+            
+            // Process referral from URL
+            processReferral();
+            
+            // Update referral UI
+            updateReferralUI();
+            
+            // Start simulation for demo
+            setInterval(simulateReferralActivity, 30000); // Check every 30 seconds
+        }
+    </script>
+</body>
+</html>

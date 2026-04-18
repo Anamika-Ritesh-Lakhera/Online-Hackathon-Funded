@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Recommendation Engine | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .match-score {
+            background: conic-gradient(from 0deg, #10b981 0%, #10b981 var(--score), #e5e7eb var(--score), #e5e7eb 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                            <div class="relative">
+                                <span class="text-lg font-bold text-white">F</span>
+                                <span class="absolute -bottom-1 -right-1 text-xs font-bold text-green-400">ed</span>
+                            </div>
+                        </div>
+                        <span class="ml-2 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="navigateTo('student-dashboard.html')" class="text-sm text-blue-600 hover:text-blue-500">Dashboard</button>
+                    <button data-logout="student" class="text-sm text-red-600 hover:text-red-500">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">University Recommendation Engine</h1>
+                <p>Get personalized university recommendations based on your academic profile and preferences</p>
+            </div>
+        </div>
+
+        <!-- Profile Form -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Input Form -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Your Academic Profile</h2>
+                        <form id="recommendationForm" class="space-y-6">
+                            <!-- Academic Information -->
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Academic Information</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">GPA (out of 4.0)</label>
+                                        <input type="number" id="gpa" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="3.5" step="0.1" min="0" max="4" value="3.5" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">SAT Score (optional)</label>
+                                        <input type="number" id="sat" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="1400" min="400" max="1600" value="1400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">GRE Score (optional)</label>
+                                        <input type="number" id="gre" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="320" min="260" max="340" value="320">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Program Preferences -->
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Program Preferences</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Field of Study</label>
+                                        <select id="field" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                            <option value="">Select a field</option>
+                                            <option value="computer-science">Computer Science</option>
+                                            <option value="engineering">Engineering</option>
+                                            <option value="business">Business/MBA</option>
+                                            <option value="medicine">Medicine</option>
+                                            <option value="law">Law</option>
+                                            <option value="data-science">Data Science</option>
+                                            <option value="arts">Arts & Humanities</option>
+                                            <option value="social-sciences">Social Sciences</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Degree Level</label>
+                                        <select id="degree" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                            <option value="">Select degree level</option>
+                                            <option value="bachelors">Bachelor's</option>
+                                            <option value="masters">Master's</option>
+                                            <option value="phd">PhD</option>
+                                            <option value="professional">Professional (MD, JD, MBA)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preferences -->
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Preferences</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Location</label>
+                                        <select id="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                            <option value="usa">United States</option>
+                                            <option value="uk">United Kingdom</option>
+                                            <option value="canada">Canada</option>
+                                            <option value="australia">Australia</option>
+                                            <option value="europe">Europe</option>
+                                            <option value="asia">Asia</option>
+                                            <option value="any">No Preference</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Budget Range (USD/year)</label>
+                                        <select id="budget" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                            <option value="0-20000">Under $20,000</option>
+                                            <option value="20000-40000">$20,000 - $40,000</option>
+                                            <option value="40000-60000">$40,000 - $60,000</option>
+                                            <option value="60000-80000">$60,000 - $80,000</option>
+                                            <option value="80000+">Above $80,000</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">University Type</label>
+                                        <select id="universityType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                            <option value="any">Any Type</option>
+                                            <option value="public">Public</option>
+                                            <option value="private">Private</option>
+                                            <option value="ivy-league">Ivy League</option>
+                                            <option value="research">Research-focused</option>
+                                            <option value="liberal-arts">Liberal Arts</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-4 rounded-lg hover:bg-indigo-700 font-medium">
+                                Get Recommendations
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="lg:col-span-2">
+                    <div class="space-y-6">
+                        <!-- Top Recommendations -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-6">Your Top Recommendations</h2>
+                            <div id="recommendations" class="space-y-4">
+                                <div class="text-center py-12 text-gray-500">
+                                    <span class="material-symbols-outlined text-4xl mb-4">school</span>
+                                    <p>Complete your profile to see personalized recommendations</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Match Analysis -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-6">Match Analysis</h2>
+                            <div id="matchAnalysis" class="space-y-6">
+                                <p class="text-gray-600">Get recommendations to see detailed match analysis...</p>
+                            </div>
+                        </div>
+
+                        <!-- Application Strategy -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-6">Application Strategy</h2>
+                            <div id="applicationStrategy" class="space-y-4">
+                                <p class="text-gray-600">Personalized application strategy will appear here...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth-system.js"></script>
+    <script>
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('vf_user'));
+        if (!user) {
+            // For demo purposes, create a dummy user
+            const dummyUser = {
+                email: 'demo@funded.com',
+                name: 'Demo Student'
+            };
+            localStorage.setItem('vf_user', JSON.stringify(dummyUser));
+        }
+
+        function navigateTo(page) {
+            window.location.href = 'student-login.html';
+        }
+
+        // University database
+        const universityDatabase = {
+            'computer-science': {
+                bachelors: [
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 3, type: 'public' },
+                    { name: 'Carnegie Mellon', location: 'USA', tuition: 48000, acceptanceRate: 15.4, ranking: 4, type: 'private' },
+                    { name: 'University of Waterloo', location: 'Canada', tuition: 33000, acceptanceRate: 53, ranking: 5, type: 'public' },
+                    { name: 'Georgia Tech', location: 'USA', tuition: 33000, acceptanceRate: 18.1, ranking: 6, type: 'public' }
+                ],
+                masters: [
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 1, type: 'private' },
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 2, type: 'private' },
+                    { name: 'Carnegie Mellon', location: 'USA', tuition: 48000, acceptanceRate: 15.4, ranking: 3, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 4, type: 'public' },
+                    { name: 'University of Toronto', location: 'Canada', tuition: 35000, acceptanceRate: 43, ranking: 5, type: 'public' },
+                    { name: 'ETH Zurich', location: 'Europe', tuition: 1500, acceptanceRate: 8, ranking: 6, type: 'public' },
+                    { name: 'University of Waterloo', location: 'Canada', tuition: 33000, acceptanceRate: 53, ranking: 7, type: 'public' },
+                    { name: 'Georgia Tech', location: 'USA', tuition: 33000, acceptanceRate: 18.1, ranking: 8, type: 'public' }
+                ],
+                phd: [
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 3.2, ranking: 1, type: 'private' },
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 4.5, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 8.7, ranking: 3, type: 'public' },
+                    { name: 'Carnegie Mellon', location: 'USA', tuition: 48000, acceptanceRate: 9.2, ranking: 4, type: 'private' }
+                ]
+            },
+            'business': {
+                bachelors: [
+                    { name: 'UPenn Wharton', location: 'USA', tuition: 61000, acceptanceRate: 7.4, ranking: 1, type: 'private' },
+                    { name: 'MIT Sloan', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley Haas', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 3, type: 'public' },
+                    { name: 'University of Michigan Ross', location: 'USA', tuition: 52000, acceptanceRate: 20.2, ranking: 4, type: 'public' },
+                    { name: 'NYU Stern', location: 'USA', tuition: 58000, acceptanceRate: 21.3, ranking: 5, type: 'private' }
+                ],
+                masters: [
+                    { name: 'Harvard Business School', location: 'USA', tuition: 73000, acceptanceRate: 10.3, ranking: 1, type: 'private' },
+                    { name: 'Stanford GSB', location: 'USA', tuition: 75000, acceptanceRate: 6.9, ranking: 2, type: 'private' },
+                    { name: 'Wharton (UPenn)', location: 'USA', tuition: 70000, acceptanceRate: 19.2, ranking: 3, type: 'private' },
+                    { name: 'MIT Sloan', location: 'USA', tuition: 77000, acceptanceRate: 13.8, ranking: 4, type: 'private' },
+                    { name: 'London Business School', location: 'UK', tuition: 115000, acceptanceRate: 22.3, ranking: 5, type: 'private' },
+                    { name: 'INSEAD', location: 'Europe', tuition: 98000, acceptanceRate: 31.7, ranking: 6, type: 'private' }
+                ],
+                phd: [
+                    { name: 'Stanford GSB', location: 'USA', tuition: 75000, acceptanceRate: 4.2, ranking: 1, type: 'private' },
+                    { name: 'Harvard Business School', location: 'USA', tuition: 73000, acceptanceRate: 5.8, ranking: 2, type: 'private' },
+                    { name: 'MIT Sloan', location: 'USA', tuition: 77000, acceptanceRate: 7.3, ranking: 3, type: 'private' },
+                    { name: 'Wharton (UPenn)', location: 'USA', tuition: 70000, acceptanceRate: 9.1, ranking: 4, type: 'private' }
+                ]
+            },
+            'engineering': {
+                bachelors: [
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 3, type: 'public' },
+                    { name: 'Caltech', location: 'USA', tuition: 54000, acceptanceRate: 6.4, ranking: 4, type: 'private' },
+                    { name: 'Georgia Tech', location: 'USA', tuition: 33000, acceptanceRate: 18.1, ranking: 5, type: 'public' },
+                    { name: 'University of Michigan', location: 'USA', tuition: 52000, acceptanceRate: 22.9, ranking: 6, type: 'public' }
+                ],
+                masters: [
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 3, type: 'public' },
+                    { name: 'Caltech', location: 'USA', tuition: 54000, acceptanceRate: 6.4, ranking: 4, type: 'private' },
+                    { name: 'Georgia Tech', location: 'USA', tuition: 33000, acceptanceRate: 18.1, ranking: 5, type: 'public' },
+                    { name: 'University of Michigan', location: 'USA', tuition: 52000, acceptanceRate: 22.9, ranking: 6, type: 'public' }
+                ],
+                phd: [
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 4.1, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 3.8, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 6.2, ranking: 3, type: 'public' },
+                    { name: 'Caltech', location: 'USA', tuition: 54000, acceptanceRate: 4.5, ranking: 4, type: 'private' }
+                ]
+            },
+            'medicine': {
+                bachelors: [
+                    { name: 'Johns Hopkins', location: 'USA', tuition: 58000, acceptanceRate: 8.3, ranking: 1, type: 'private' },
+                    { name: 'Duke University', location: 'USA', tuition: 61000, acceptanceRate: 7.8, ranking: 2, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 3, type: 'private' },
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 4.6, ranking: 4, type: 'private' },
+                    { name: 'UC San Francisco', location: 'USA', tuition: 43000, acceptanceRate: 9.2, ranking: 5, type: 'public' }
+                ],
+                professional: [
+                    { name: 'Harvard Medical School', location: 'USA', tuition: 65000, acceptanceRate: 3.3, ranking: 1, type: 'private' },
+                    { name: 'Johns Hopkins', location: 'USA', tuition: 58000, acceptanceRate: 6.1, ranking: 2, type: 'private' },
+                    { name: 'Stanford Medicine', location: 'USA', tuition: 62000, acceptanceRate: 2.3, ranking: 3, type: 'private' },
+                    { name: 'UCSF', location: 'USA', tuition: 43000, acceptanceRate: 3.8, ranking: 4, type: 'public' },
+                    { name: 'Mayo Clinic Alix School', location: 'USA', tuition: 55000, acceptanceRate: 4.2, ranking: 5, type: 'private' }
+                ],
+                phd: [
+                    { name: 'Harvard Medical School', location: 'USA', tuition: 65000, acceptanceRate: 2.8, ranking: 1, type: 'private' },
+                    { name: 'Johns Hopkins', location: 'USA', tuition: 58000, acceptanceRate: 4.1, ranking: 2, type: 'private' },
+                    { name: 'Stanford Medicine', location: 'USA', tuition: 62000, acceptanceRate: 1.9, ranking: 3, type: 'private' },
+                    { name: 'UCSF', location: 'USA', tuition: 43000, acceptanceRate: 3.2, ranking: 4, type: 'public' }
+                ]
+            },
+            'law': {
+                bachelors: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 4.6, ranking: 1, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 6.3, ranking: 2, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 3, type: 'private' },
+                    { name: 'University of Chicago', location: 'USA', tuition: 59000, acceptanceRate: 7.9, ranking: 4, type: 'private' },
+                    { name: 'Columbia University', location: 'USA', tuition: 61000, acceptanceRate: 6.1, ranking: 5, type: 'private' }
+                ],
+                professional: [
+                    { name: 'Yale Law School', location: 'USA', tuition: 67000, acceptanceRate: 6.9, ranking: 1, type: 'private' },
+                    { name: 'Harvard Law School', location: 'USA', tuition: 65000, acceptanceRate: 7.3, ranking: 2, type: 'private' },
+                    { name: 'Stanford Law School', location: 'USA', tuition: 64000, acceptanceRate: 8.4, ranking: 3, type: 'private' },
+                    { name: 'University of Chicago Law School', location: 'USA', tuition: 67000, acceptanceRate: 17.7, ranking: 4, type: 'private' },
+                    { name: 'Columbia Law School', location: 'USA', tuition: 68000, acceptanceRate: 16.8, ranking: 5, type: 'private' }
+                ]
+            },
+            'data-science': {
+                bachelors: [
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 3, type: 'public' },
+                    { name: 'Carnegie Mellon', location: 'USA', tuition: 48000, acceptanceRate: 15.4, ranking: 4, type: 'private' },
+                    { name: 'University of Washington', location: 'USA', tuition: 39000, acceptanceRate: 48.6, ranking: 5, type: 'public' }
+                ],
+                masters: [
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 1, type: 'private' },
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 6.7, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 3, type: 'public' },
+                    { name: 'Carnegie Mellon', location: 'USA', tuition: 48000, acceptanceRate: 15.4, ranking: 4, type: 'private' },
+                    { name: 'University of Washington', location: 'USA', tuition: 39000, acceptanceRate: 48.6, ranking: 5, type: 'public' },
+                    { name: 'University of Toronto', location: 'Canada', tuition: 35000, acceptanceRate: 43, ranking: 6, type: 'public' }
+                ],
+                phd: [
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 3.2, ranking: 1, type: 'private' },
+                    { name: 'MIT', location: 'USA', tuition: 57000, acceptanceRate: 4.5, ranking: 2, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 8.7, ranking: 3, type: 'public' },
+                    { name: 'Carnegie Mellon', location: 'USA', tuition: 48000, acceptanceRate: 9.2, ranking: 4, type: 'private' }
+                ]
+            },
+            'arts': {
+                bachelors: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 4.6, ranking: 1, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 6.3, ranking: 2, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 3, type: 'private' },
+                    { name: 'Princeton University', location: 'USA', tuition: 53000, acceptanceRate: 5.8, ranking: 4, type: 'private' },
+                    { name: 'Columbia University', location: 'USA', tuition: 61000, acceptanceRate: 6.1, ranking: 5, type: 'private' }
+                ],
+                masters: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 8.2, ranking: 1, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 9.1, ranking: 2, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 7.4, ranking: 3, type: 'private' },
+                    { name: 'Princeton University', location: 'USA', tuition: 53000, acceptanceRate: 6.8, ranking: 4, type: 'private' },
+                    { name: 'Columbia University', location: 'USA', tuition: 61000, acceptanceRate: 11.2, ranking: 5, type: 'private' }
+                ],
+                phd: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 5.1, ranking: 1, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 6.4, ranking: 2, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 4.8, ranking: 3, type: 'private' },
+                    { name: 'Princeton University', location: 'USA', tuition: 53000, acceptanceRate: 5.9, ranking: 4, type: 'private' }
+                ]
+            },
+            'social-sciences': {
+                bachelors: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 4.6, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 5.4, ranking: 2, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 6.3, ranking: 3, type: 'private' },
+                    { name: 'Princeton University', location: 'USA', tuition: 53000, acceptanceRate: 5.8, ranking: 4, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 5, type: 'public' }
+                ],
+                masters: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 8.2, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 7.4, ranking: 2, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 9.1, ranking: 3, type: 'private' },
+                    { name: 'Princeton University', location: 'USA', tuition: 53000, acceptanceRate: 6.8, ranking: 4, type: 'private' },
+                    { name: 'UC Berkeley', location: 'USA', tuition: 44000, acceptanceRate: 16.8, ranking: 5, type: 'public' }
+                ],
+                phd: [
+                    { name: 'Harvard University', location: 'USA', tuition: 54000, acceptanceRate: 5.1, ranking: 1, type: 'private' },
+                    { name: 'Stanford University', location: 'USA', tuition: 58000, acceptanceRate: 4.8, ranking: 2, type: 'private' },
+                    { name: 'Yale University', location: 'USA', tuition: 59000, acceptanceRate: 6.4, ranking: 3, type: 'private' },
+                    { name: 'Princeton University', location: 'USA', tuition: 53000, acceptanceRate: 5.9, ranking: 4, type: 'private' }
+                ]
+            }
+        };
+
+        // Form submission
+        document.getElementById('recommendationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateRecommendations();
+        });
+
+        function generateRecommendations() {
+            console.log('Generating recommendations...');
+            
+            const profile = {
+                gpa: parseFloat(document.getElementById('gpa').value) || 0,
+                sat: parseInt(document.getElementById('sat').value) || 0,
+                gre: parseInt(document.getElementById('gre').value) || 0,
+                field: document.getElementById('field').value,
+                degree: document.getElementById('degree').value,
+                location: document.getElementById('location').value,
+                budget: document.getElementById('budget').value,
+                universityType: document.getElementById('universityType').value
+            };
+
+            console.log('Profile:', profile);
+
+            // Get universities for the field and degree
+            let universities = [];
+            if (universityDatabase[profile.field] && universityDatabase[profile.field][profile.degree]) {
+                universities = universityDatabase[profile.field][profile.degree];
+            }
+
+            console.log('Universities found:', universities.length);
+
+            // If no universities found, use a default set
+            if (universities.length === 0) {
+                universities = universityDatabase['computer-science']['masters'];
+            }
+
+            // Calculate match scores and sort
+            const recommendations = universities.map(uni => {
+                const score = calculateMatchScore(profile, uni);
+                return { ...uni, matchScore: score };
+            }).sort((a, b) => b.matchScore - a.matchScore);
+
+            console.log('Recommendations:', recommendations);
+
+            // Display recommendations
+            displayRecommendations(recommendations, profile);
+            displayMatchAnalysis(profile, recommendations);
+            displayApplicationStrategy(recommendations, profile);
+        }
+
+        function calculateMatchScore(profile, university) {
+            let score = 100;
+
+            // GPA match
+            const gpaScore = Math.min(profile.gpa / 4.0 * 30, 30);
+            score += gpaScore;
+
+            // SAT/GRE score
+            if (profile.sat > 0) {
+                const satScore = Math.min(profile.sat / 1600 * 20, 20);
+                score += satScore;
+            } else if (profile.gre > 0) {
+                const greScore = Math.min(profile.gre / 340 * 20, 20);
+                score += greScore;
+            }
+
+            // Acceptance rate (lower is better)
+            const acceptanceScore = Math.max(0, 20 - (university.acceptanceRate * 2));
+            score += acceptanceScore;
+
+            // Location preference
+            if (profile.location !== 'any') {
+                if (university.location.toLowerCase().includes(profile.location.toLowerCase())) {
+                    score += 10;
+                } else {
+                    score -= 5;
+                }
+            }
+
+            // Budget match
+            const budgetRanges = {
+                '0-20000': [0, 20000],
+                '20000-40000': [20000, 40000],
+                '40000-60000': [40000, 60000],
+                '60000-80000': [60000, 80000],
+                '80000+': [80000, Infinity]
+            };
+            const budgetRange = budgetRanges[profile.budget];
+            if (university.tuition >= budgetRange[0] && university.tuition <= budgetRange[1]) {
+                score += 15;
+            } else if (university.tuition > budgetRange[1]) {
+                score -= 10;
+            }
+
+            // University type preference
+            if (profile.universityType !== 'any' && university.type === profile.universityType) {
+                score += 10;
+            }
+
+            // Ranking bonus
+            const rankingBonus = Math.max(0, 15 - (university.ranking - 1) * 2);
+            score += rankingBonus;
+
+            return Math.max(0, Math.min(100, score));
+        }
+
+        function displayRecommendations(recommendations, profile) {
+            console.log('Displaying recommendations:', recommendations.length);
+            const container = document.getElementById('recommendations');
+            
+            if (recommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <span class="material-symbols-outlined text-4xl mb-4">search_off</span>
+                        <p>No universities found matching your criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = recommendations.slice(0, 6).map((uni, index) => `
+                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h3 class="text-lg font-medium text-gray-900">${uni.name}</h3>
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Rank #${uni.ranking}</span>
+                                <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded-full">${uni.type}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <span class="font-medium">Location:</span> ${uni.location}
+                                </div>
+                                <div>
+                                    <span class="font-medium">Tuition:</span> $${uni.tuition.toLocaleString()}/year
+                                </div>
+                                <div>
+                                    <span class="font-medium">Acceptance Rate:</span> ${uni.acceptanceRate}%
+                                </div>
+                                <div>
+                                    <span class="font-medium">Match Score:</span> 
+                                    <span class="text-${uni.matchScore >= 80 ? 'green' : uni.matchScore >= 60 ? 'yellow' : 'red'}-600 font-medium">
+                                        ${uni.matchScore.toFixed(1)}%
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="viewUniversityDetails('${uni.name}')" class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                                    View Details
+                                </button>
+                                <button onclick="addToApplications('${uni.name}')" class="text-green-600 hover:text-green-700 text-sm font-medium">
+                                    Add to Applications
+                                </button>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <div class="relative w-16 h-16">
+                                <div class="w-16 h-16 rounded-full match-score" style="--score: ${uni.matchScore * 3.6}deg"></div>
+                                <div class="absolute inset-2 w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                                    <span class="text-xs font-bold text-gray-900">${uni.matchScore.toFixed(0)}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+            console.log('Recommendations displayed');
+        }
+
+        function displayMatchAnalysis(profile, recommendations) {
+            const container = document.getElementById('matchAnalysis');
+            
+            const avgMatch = recommendations.reduce((sum, uni) => sum + uni.matchScore, 0) / recommendations.length;
+            const topMatch = recommendations[0];
+            const safetySchools = recommendations.filter(uni => uni.matchScore >= 70 && uni.acceptanceRate > 20);
+            const targetSchools = recommendations.filter(uni => uni.matchScore >= 50 && uni.matchScore < 70);
+            const reachSchools = recommendations.filter(uni => uni.matchScore < 50);
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-3">Profile Strength</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">GPA</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: ${(profile.gpa / 4.0) * 100}%"></div>
+                                    </div>
+                                    <span class="text-sm font-medium">${profile.gpa}/4.0</span>
+                                </div>
+                            </div>
+                            ${profile.sat > 0 ? `
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">SAT</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: ${(profile.sat / 1600) * 100}%"></div>
+                                    </div>
+                                    <span class="text-sm font-medium">${profile.sat}</span>
+                                </div>
+                            </div>
+                            ` : ''}
+                            ${profile.gre > 0 ? `
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">GRE</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-600 h-2 rounded-full" style="width: ${(profile.gre / 340) * 100}%"></div>
+                                    </div>
+                                    <span class="text-sm font-medium">${profile.gre}</span>
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-3">Match Categories</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Safety Schools</span>
+                                <span class="text-sm font-medium text-green-600">${safetySchools.length} options</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Target Schools</span>
+                                <span class="text-sm font-medium text-yellow-600">${targetSchools.length} options</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Reach Schools</span>
+                                <span class="text-sm font-medium text-red-600">${reachSchools.length} options</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Average Match</span>
+                                <span class="text-sm font-medium text-blue-600">${avgMatch.toFixed(1)}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-blue-900">
+                        <strong>Top Match:</strong> ${topMatch.name} with ${topMatch.matchScore.toFixed(1)}% match score. 
+                        This university has a ${topMatch.acceptanceRate}% acceptance rate and tuition of $${topMatch.tuition.toLocaleString()}/year.
+                    </p>
+                </div>
+            `;
+        }
+
+        function displayApplicationStrategy(recommendations, profile) {
+            const container = document.getElementById('applicationStrategy');
+            
+            const safetySchools = recommendations.filter(uni => uni.matchScore >= 70 && uni.acceptanceRate > 20).slice(0, 2);
+            const targetSchools = recommendations.filter(uni => uni.matchScore >= 50 && uni.matchScore < 70).slice(0, 3);
+            const reachSchools = recommendations.filter(uni => uni.matchScore < 50).slice(0, 2);
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-3">Recommended Application Strategy</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                <h4 class="font-medium text-green-900 mb-2">Safety Schools (2-3)</h4>
+                                <p class="text-sm text-green-700 mb-3">High chance of admission</p>
+                                <div class="space-y-2">
+                                    ${safetySchools.map(uni => `
+                                        <div class="text-sm">
+                                            <span class="font-medium">${uni.name}</span>
+                                            <span class="text-green-600 ml-2">${uni.matchScore.toFixed(0)}%</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                <h4 class="font-medium text-yellow-900 mb-2">Target Schools (3-5)</h4>
+                                <p class="text-sm text-yellow-700 mb-3">Good chance of admission</p>
+                                <div class="space-y-2">
+                                    ${targetSchools.map(uni => `
+                                        <div class="text-sm">
+                                            <span class="font-medium">${uni.name}</span>
+                                            <span class="text-yellow-600 ml-2">${uni.matchScore.toFixed(0)}%</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                <h4 class="font-medium text-red-900 mb-2">Reach Schools (1-2)</h4>
+                                <p class="text-sm text-red-700 mb-3">Challenging but possible</p>
+                                <div class="space-y-2">
+                                    ${reachSchools.map(uni => `
+                                        <div class="text-sm">
+                                            <span class="font-medium">${uni.name}</span>
+                                            <span class="text-red-600 ml-2">${uni.matchScore.toFixed(0)}%</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-900 mb-2">Application Timeline</h4>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Safety Schools:</span>
+                                <span class="font-medium">Apply by Nov 15</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Target Schools:</span>
+                                <span class="font-medium">Apply by Dec 1</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Reach Schools:</span>
+                                <span class="font-medium">Apply by Dec 15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewUniversityDetails(universityName) {
+            alert(`Viewing detailed information for ${universityName}`);
+        }
+
+        function addToApplications(universityName) {
+            alert(`Added ${universityName} to your application list`);
+            // Save to localStorage
+            const applications = JSON.parse(localStorage.getItem('university_applications') || '[]');
+            applications.push({
+                university: universityName,
+                status: 'planning',
+                dateAdded: new Date().toISOString()
+            });
+            localStorage.setItem('university_applications', JSON.stringify(applications));
+        }
+
+        // Auto-generate recommendations on page load with dummy data
+        window.addEventListener('load', function() {
+            // Set default values
+            document.getElementById('gpa').value = '3.7';
+            document.getElementById('sat').value = '1450';
+            document.getElementById('field').value = 'computer-science';
+            document.getElementById('degree').value = 'masters';
+            document.getElementById('location').value = 'usa';
+            document.getElementById('budget').value = '40000-60000';
+            document.getElementById('universityType').value = 'any';
+            
+            // Generate recommendations
+            setTimeout(() => generateRecommendations(), 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Finance | Future Simulator</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#000666",
+              "surface-container": "#edecff",
+              "surface-variant": "#e0e0ff",
+              "surface-container-high": "#e6e6ff",
+              "primary-container": "#1a237e",
+              "on-primary-container": "#8690ee",
+              "secondary": "#006b5c",
+              "on-surface-variant": "#454652",
+              "surface": "#fbf8ff",
+              "background": "#fbf8ff",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-surface": "#000767",
+              "surface-container-low": "#f4f2ff"
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+
+<header class="fixed top-0 w-full z-50 bg-[#fbf8ff]/80 backdrop-blur-xl shadow-sm">
+    <div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
+        <div class="text-2xl font-black tracking-tighter text-primary cursor-pointer" onclick="window.location.href='dashboard.html'">
+            The Fluid Architect
+        </div>
+        <nav class="hidden md:flex items-center gap-6 font-semibold tracking-tight font-headline">
+            <a href="dashboard.html" class="text-on-surface/60 hover:text-primary transition-colors">Home</a>
+            <a href="student-info.html" class="text-on-surface/60 hover:text-primary transition-colors">Profile</a>
+            <a href="apply-loan.html" class="text-on-surface/60 hover:text-primary transition-colors">Loans</a>
+            <a href="future-simulator.html" class="text-primary border-b-2 border-secondary pb-1">Simulator</a>
+            <a href="ai-blogs.html" class="text-on-surface/60 hover:text-primary transition-colors">AI Blogs</a>
+            <a href="game-login.html" class="text-on-surface/60 hover:text-cyan-500 font-bold transition-colors flex items-center gap-1"><span class="text-lg">🎮</span> TradeVerse</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <button class="p-2 text-primary hover:bg-surface-container rounded-lg transition-all" onclick="window.location.href='dashboard.html'"><span class="material-symbols-outlined">close</span></button>
+        </div>
+    </div>
+    <div class="bg-surface-container-high h-[1px] w-full"></div>
+</header>
+
+<main class="pt-28 pb-12 px-8 max-w-6xl mx-auto min-h-screen">
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-black text-primary tracking-tight mb-4 headline">Future Simulator</h1>
+        <p class="text-on-surface-variant text-lg max-w-3xl mx-auto">An interactive AI-powered module allowing you to simulate different education paths, outcomes, and repayment timelines.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <!-- Recommends Engine -->
+        <div class="bg-gradient-to-br from-primary to-primary-container p-8 rounded-2xl shadow-lg relative overflow-hidden group">
+            <div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary/20 rounded-full blur-2xl group-hover:bg-secondary/40 transition-colors"></div>
+            <div class="relative z-10 flex flex-col h-full justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center text-white mb-6 backdrop-blur-sm">
+                        <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 headline text-white">University Recommends Engine</h3>
+                    <p class="text-sm text-on-primary-container mb-6">AI-driven university and course recommendations based on your profile, budget, and career goals.</p>
+                </div>
+                <button class="w-full py-3 bg-secondary text-white font-bold rounded-lg hover:bg-secondary/90 transition-colors" data-action="recommend">Find Matches</button>
+            </div>
+        </div>
+
+        <!-- ROI Calculator -->
+        <div class="bg-surface-container-low p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-surface-container-high flex flex-col justify-between group">
+            <div>
+                <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">ssid_chart</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 headline text-primary">ROC / ROI Calculator</h3>
+                <p class="text-sm text-on-surface-variant mb-6">Visualize outcomes like cost, salary, Return on Investment (ROI), and repayment timeline.</p>
+            </div>
+            <button class="w-full py-3 bg-surface-container-high text-primary font-bold rounded-lg hover:bg-surface-container transition-colors" data-action="roi">Calculate ROI</button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Application Tracking -->
+        <div class="bg-surface-container-low p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-surface-container-high flex flex-col justify-between group">
+            <div>
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-primary/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">inventory</span>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2 headline text-primary">University Application Tracking</h3>
+                <p class="text-sm text-on-surface-variant mb-4">Track applications sent to different universities.</p>
+                <!-- Documents Checklist mini view -->
+                <div class="bg-surface p-4 rounded-xl mb-6">
+                    <h4 class="text-xs font-bold text-primary uppercase tracking-wider mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-sm">checklist</span> Documents Checklist</h4>
+                    <ul class="text-sm space-y-2 text-on-surface-variant">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Transcripts verified</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-outline text-sm">radio_button_unchecked</span> Motivation Letter</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="w-full py-3 bg-surface-container-high text-primary font-bold rounded-lg hover:bg-surface-container transition-colors" data-action="applications">Manage Applications</button>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="bg-surface-container-low p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-surface-container-high flex flex-col justify-between group">
+            <div>
+                <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-600 mb-6 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">moving</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 headline text-primary">Simulation Progress Tracking</h3>
+                <p class="text-sm text-on-surface-variant mb-6">Keep track of the different life paths you've simulated and compare them side by side.</p>
+            </div>
+            <button class="w-full py-3 bg-surface-container-high text-primary font-bold rounded-lg hover:bg-surface-container transition-colors" data-action="history">View History</button>
+        </div>
+    </div>
+</main>
+
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-secondary text-white rounded-full flex items-center justify-center shadow-lg shadow-secondary/40 hover:scale-105 active:scale-95 transition-all z-50 group" data-action="chatbot">
+    <span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>

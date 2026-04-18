@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVault AI | Loan Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#7687b2",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#6700b5",
+                      "background": "#111318",
+                      "tertiary-fixed": "#63f7ff",
+                      "on-surface-variant": "#c5c6cf",
+                      "primary": "#b4c6f4",
+                      "on-error": "#690005",
+                      "surface-bright": "#37393e",
+                      "primary-fixed": "#d9e2ff",
+                      "inverse-surface": "#e2e2e8",
+                      "on-tertiary-container": "#00979d",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#00dce5",
+                      "on-surface": "#e2e2e8",
+                      "secondary-container": "#7701d0",
+                      "on-background": "#e2e2e8",
+                      "primary-fixed-dim": "#b4c6f4",
+                      "on-tertiary-fixed": "#002021",
+                      "surface-dim": "#111318",
+                      "secondary-fixed-dim": "#dcb8ff",
+                      "outline": "#8f9099",
+                      "on-secondary-container": "#dcb7ff",
+                      "error": "#ffb4ab",
+                      "surface-container-low": "#1a1c20",
+                      "surface-container": "#1e2024",
+                      "outline-variant": "#44464e",
+                      "on-tertiary-fixed-variant": "#004f53",
+                      "secondary": "#dcb8ff",
+                      "on-primary-fixed": "#041a3f",
+                      "inverse-on-surface": "#2f3035",
+                      "surface-container-lowest": "#0c0e12",
+                      "surface-container-high": "#282a2e",
+                      "surface-container-highest": "#333539",
+                      "surface": "#111318",
+                      "on-primary-fixed-variant": "#34466d",
+                      "surface-tint": "#b4c6f4",
+                      "primary-container": "#0a1f44",
+                      "tertiary-container": "#002527",
+                      "surface-variant": "#333539",
+                      "tertiary": "#00dce5",
+                      "on-tertiary": "#003739",
+                      "on-secondary": "#480081",
+                      "on-secondary-fixed": "#2c0051",
+                      "on-primary": "#1d2f55",
+                      "inverse-primary": "#4c5e86",
+                      "secondary-fixed": "#efdbff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "1rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #111318; color: #e2e2e8; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .glass-panel { background: rgba(51, 53, 57, 0.4); backdrop-filter: blur(24px); }
+        .glow-button:hover { box-shadow: 0 0 20px rgba(180, 198, 244, 0.3); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #111318; }
+        ::-webkit-scrollbar-thumb { background: #333539; border-radius: 10px; }
+      </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col w-64 border-r border-white/5 bg-slate-950/40 backdrop-blur-3xl shadow-[20px_0_50px_rgba(0,0,0,0.3)] font-manrope tracking-tight z-[60]">
+<div class="p-8">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="text-xl font-bold bg-gradient-to-r from-blue-200 to-indigo-400 bg-clip-text text-transparent">EduVault AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Private Office</p>
+</div>
+</div>
+<nav class="space-y-2">
+<!-- Dashboard Inactive -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<!-- Loan Offers Active -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-blue-400 font-bold border-r-2 border-cyan-400 bg-white/5 translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-sm">Loan Offers</span>
+</a>
+<!-- EMI Calculator Inactive -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+<span class="text-sm font-semibold">EMI Calculator</span>
+</a>
+<!-- Documents Inactive -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-sm font-semibold">Documents</span>
+</a>
+<!-- Support Inactive -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="headset_mic">headset_mic</span>
+<span class="text-sm font-semibold">Support</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6">
+<button class="w-full py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-bold text-sm glow-button transition-all duration-300">
+                Apply for New Loan
+            </button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-8 z-50 bg-slate-950/20 backdrop-blur-xl font-inter tracking-wide border-b border-white/5">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-cyan-400 transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-2.5 pl-12 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant focus:ring-1 focus:ring-cyan-500/50 transition-all" placeholder="Ask AI: Find the lowest interest rates for MBA loans..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-slate-300 hover:text-cyan-300 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-300 hover:text-cyan-300 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-blue-100">Alexander Thorne</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">Premium Member</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-blue-400/30 object-cover" data-alt="Close up portrait of a professional man in his 30s with a sharp haircut and subtle stubble, neutral business background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLYsXCaEP9mntfWl8CBhAWs3cGQC3Q7IIwcCsS-dSZquQSEzsBpU_HqA85gjdTeYlztSpy1C5N_BAqNonrXw2q-SHz2hwCSW571ZbyEYZNkXHijkrQKRic-kD0NdLqViURuvftBkS5zLm-rpnASoF6GEpe-ZjcT3eI8v9jjseDlRmBsIDYjJc7zVf7AZ6xtEufvsf8y52Zfsj_wIzYKHSM4XlLOX5tQTjYc12vgeHMamAheiJT-0KLY8oNWB0VKanYEEP0c8wYwtU"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-10 w-full bg-surface overflow-y-auto">
+<!-- Header Section -->
+<section class="flex flex-col lg:flex-row items-end justify-between gap-8 mb-12">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold tracking-widest uppercase flex items-center gap-1.5 animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        AI Insight Active
+                    </span>
+</div>
+<h2 class="text-5xl font-manrope font-extrabold tracking-tight text-white mb-2">Loan Marketplace</h2>
+<p class="text-on-surface-variant text-lg">Curated education financing tailored to your future potential.</p>
+</div>
+<div class="flex items-center gap-8 glass-panel p-6 rounded-3xl border border-white/5 relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-tertiary/10 blur-3xl rounded-full"></div>
+<div class="relative flex items-center justify-center">
+<!-- Gauge Mockup -->
+<svg class="w-32 h-32 -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary shadow-[0_0_15px_rgba(0,220,229,0.5)]" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="65" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-2xl font-black text-white">820</span>
+<span class="text-[9px] uppercase tracking-tighter text-slate-400">Score</span>
+</div>
+</div>
+<div>
+<h3 class="text-tertiary-fixed-dim font-bold text-sm mb-1 uppercase tracking-wider">Exceptional Eligibility</h3>
+<p class="text-on-surface-variant text-xs leading-relaxed max-w-[200px]">You qualify for the lowest rates from 98% of institutional lenders in our network.</p>
+</div>
+</div>
+</section>
+<!-- Wealth Simulator (EMI Calculator) -->
+<section class="mb-12">
+<div class="glass-panel p-1 rounded-[2rem] border border-white/5">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+<!-- Left: Sliders -->
+<div class="lg:col-span-7 p-10">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-tertiary">query_stats</span>
+<h3 class="font-manrope font-bold text-xl">Wealth Simulator</h3>
+</div>
+<div class="space-y-10">
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-sm font-semibold text-slate-400">Loan Amount</label>
+<span class="text-2xl font-manrope font-extrabold text-white">$45,000</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-tertiary" max="100000" min="5000" type="range" value="45000"/>
+<div class="flex justify-between text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+<span>$5k</span>
+<span>$100k</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-sm font-semibold text-slate-400">Tenure (Months)</label>
+<span class="text-2xl font-manrope font-extrabold text-white">36 Months</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" max="60" min="12" type="range" value="36"/>
+<div class="flex justify-between text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+<span>12m</span>
+<span>60m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Results -->
+<div class="lg:col-span-5 bg-primary-container p-10 rounded-[1.8rem] flex flex-col justify-center relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-10">
+<span class="material-symbols-outlined text-[12rem]">calculate</span>
+</div>
+<p class="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-4">Calculated Estimate</p>
+<h4 class="text-5xl font-manrope font-black text-white mb-2">
+                            $1,420<span class="text-2xl font-medium text-primary/60">/mo</span>
+</h4>
+<p class="text-primary/70 text-sm mb-10">Estimated EMI based on 8.5% p.a.</p>
+<div class="space-y-4">
+<div class="flex justify-between py-3 border-b border-white/5">
+<span class="text-sm text-slate-300">Total Interest</span>
+<span class="font-bold text-white">$6,120</span>
+</div>
+<div class="flex justify-between py-3 border-b border-white/5">
+<span class="text-sm text-slate-300">Total Payable</span>
+<span class="font-bold text-white">$51,120</span>
+</div>
+<div class="flex justify-between py-3">
+<span class="text-sm text-slate-300">Processing Fee</span>
+<span class="font-bold text-white">0.5% (Waived)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Marketplace Section -->
+<div class="grid grid-cols-1 xl:grid-cols-4 gap-10">
+<!-- Personalized Offers -->
+<div class="xl:col-span-3 space-y-10">
+<div class="flex items-center justify-between">
+<h3 class="font-manrope font-bold text-2xl">Personalized Offers</h3>
+<button class="text-tertiary text-sm font-bold flex items-center gap-2 hover:opacity-80 transition-opacity">
+                        View All Tenders <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: HDFC -->
+<div class="bg-surface-container p-6 rounded-3xl border border-white/5 hover:border-blue-400/30 transition-all duration-300 group">
+<div class="flex justify-between items-start mb-8">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center overflow-hidden p-2">
+<img alt="HDFC" class="w-full object-contain" data-alt="Corporate logo for a major banking institution with dark blue and red professional branding" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1XC-CedaTbW-L6Iy9CwxQSHe7DRHDCug5FT0kibHaMlxQk2gs0Sn5IHmaOP9mdR4KIgMaANVWa2s2QZxj3c5-pFwDTgFv_TgNRxwxr8yFCgIsCZY86MY9OgOnmX80EfPiQlfBdZ16Kx2aj5mmeDiAst_XA9Blbn_zn5vDHcMHu5PZGGeyKYER--Ul1IX2DrvnidwgJeezarzF6xQNKj6q5sjQeyjF4_PmaD8ABZu0qEZeXZvCKso3CdVrOdybvMjzJFkSQNJyxMI"/>
+</div>
+<span class="text-[9px] font-bold bg-blue-500/10 text-blue-400 px-2 py-1 rounded-full uppercase tracking-widest">Best Rate</span>
+</div>
+<h4 class="font-bold text-lg mb-1">HDFC Credila</h4>
+<p class="text-xs text-slate-400 mb-6">Education Special</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Interest</p>
+<p class="text-xl font-manrope font-bold text-white">8.25%</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">EMI</p>
+<p class="text-xl font-manrope font-bold text-white">$1,390</p>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl bg-surface-container-high text-white font-bold text-sm group-hover:bg-primary group-hover:text-on-primary-fixed transition-all duration-300">
+                            Apply Now
+                        </button>
+</div>
+<!-- Card 2: ICICI -->
+<div class="bg-surface-container p-6 rounded-3xl border border-white/5 hover:border-secondary/30 transition-all duration-300 group">
+<div class="flex justify-between items-start mb-8">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center overflow-hidden p-2">
+<img alt="ICICI" class="w-full object-contain" data-alt="Abstract university crest logo in orange and blue tones on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL1ozkyHkgw8Id4YoerGF2wr8Ph_3YAGPi4auKhhdPebK6FLYX0fI2Ntsyrg92sIDBGz6m2hnUXxlSzFzNBjT4Hyzji7Ivc9mO6iZJfElXluVIViteSftCNDFXFne776SLDP4mjAUzJK07tVMFBNTN-nc8VhgUDRI0j4YeNOqCn7Ge50ardpuVmKN3Ib_p2yZQc778z2GDUmEMka6HpIUEJrNT0a1TzMqLgeZ30FGZz38Y9WzNVscjDrHLksPbCt_iszHkqIn1P8g"/>
+</div>
+<span class="text-[9px] font-bold bg-tertiary/10 text-tertiary px-2 py-1 rounded-full uppercase tracking-widest">Fastest Approval</span>
+</div>
+<h4 class="font-bold text-lg mb-1">ICICI Bank</h4>
+<p class="text-xs text-slate-400 mb-6">iDream Scholar</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Interest</p>
+<p class="text-xl font-manrope font-bold text-white">9.10%</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">EMI</p>
+<p class="text-xl font-manrope font-bold text-white">$1,450</p>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl bg-surface-container-high text-white font-bold text-sm group-hover:bg-tertiary group-hover:text-black transition-all duration-300">
+                            Apply Now
+                        </button>
+</div>
+<!-- Card 3: Avanse -->
+<div class="bg-surface-container p-6 rounded-3xl border border-white/5 hover:border-primary/30 transition-all duration-300 group">
+<div class="flex justify-between items-start mb-8">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center overflow-hidden p-2">
+<img alt="Avanse" class="w-full object-contain" data-alt="Clean minimalist corporate logo for a modern financial fintech company" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgZw3NmKBqgLB-jfnsPFM1xVVmemGPrb6lDqRogfduMfBiEaCzM_Q6HNQlFnIbXx_zK1oQHjpaJ65nehu7mA0NCEPZWBUYSbt3RkmTMCMdJGTgSitpi9Me7l1zb2BON9A4FmCfMHENI0-Ne2HUwIicKjLI982d-j9cTfSXpbhjD5jXJmUhcxEwZxru0QxX-iuncNHiXtUeG6JlJTdsscYx7CRiClcxROG_8BiOpAqHW7rjb4xtn2UBOXI8KCLdLZrQRbQT3soJALI"/>
+</div>
+<span class="text-[9px] font-bold bg-secondary/10 text-secondary px-2 py-1 rounded-full uppercase tracking-widest">Low Fee</span>
+</div>
+<h4 class="font-bold text-lg mb-1">Avanse Financial</h4>
+<p class="text-xs text-slate-400 mb-6">Aspire Global</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Interest</p>
+<p class="text-xl font-manrope font-bold text-white">8.75%</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">EMI</p>
+<p class="text-xl font-manrope font-bold text-white">$1,415</p>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl bg-surface-container-high text-white font-bold text-sm group-hover:bg-secondary group-hover:text-on-secondary-fixed transition-all duration-300">
+                            Apply Now
+                        </button>
+</div>
+</div>
+<!-- Feature Comparison Table -->
+<div class="space-y-6">
+<h3 class="font-manrope font-bold text-2xl">Comparative Analysis</h3>
+<div class="glass-panel rounded-3xl border border-white/5 overflow-hidden">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="bg-white/5">
+<th class="p-6 font-bold text-slate-300">Comparison Vector</th>
+<th class="p-6 font-bold text-white">HDFC Credila</th>
+<th class="p-6 font-bold text-white">ICICI Bank</th>
+<th class="p-6 font-bold text-white">Avanse</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="p-6 text-slate-400 font-medium">Grace Period</td>
+<td class="p-6 font-semibold">12 Months</td>
+<td class="p-6 font-semibold">6 Months</td>
+<td class="p-6 font-semibold">Course Period + 1yr</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="p-6 text-slate-400 font-medium">Collateral Required</td>
+<td class="p-6 font-semibold">Partial (Real Estate)</td>
+<td class="p-6 font-semibold text-tertiary">Zero Collateral</td>
+<td class="p-6 font-semibold">Zero Collateral</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="p-6 text-slate-400 font-medium">Prepayment Penalty</td>
+<td class="p-6 font-semibold text-error">1.5% after 24m</td>
+<td class="p-6 font-semibold text-tertiary">Nil</td>
+<td class="p-6 font-semibold text-tertiary">Nil</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="p-6 text-slate-400 font-medium">Approval Speed</td>
+<td class="p-6 font-semibold">5-7 Working Days</td>
+<td class="p-6 font-semibold text-tertiary">48 Hours</td>
+<td class="p-6 font-semibold">3-4 Working Days</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Verification Stack (Document Checklist) -->
+<div class="xl:col-span-1">
+<div class="bg-surface-container-low p-8 rounded-[2rem] border border-white/5 sticky top-24">
+<h3 class="font-manrope font-bold text-xl mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+                        Verification
+                    </h3>
+<div class="space-y-6">
+<!-- Step 1 -->
+<div class="flex gap-4">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center z-10 relative">
+<span class="material-symbols-outlined text-black text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-10 bg-tertiary/20"></div>
+</div>
+<div class="pt-0.5">
+<p class="font-bold text-sm text-white">Identity Verification</p>
+<p class="text-xs text-tertiary font-medium">Verified via DigiLocker</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-4">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center z-10 relative ring-4 ring-background">
+<span class="material-symbols-outlined text-white text-sm">upload_file</span>
+</div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-10 bg-white/5"></div>
+</div>
+<div class="pt-0.5">
+<p class="font-bold text-sm text-white">Bank Statement</p>
+<button class="text-xs text-secondary font-bold hover:underline">Upload Required (PDF)</button>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-4 opacity-50">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center z-10 relative ring-4 ring-background">
+<span class="material-symbols-outlined text-slate-400 text-sm">schedule</span>
+</div>
+</div>
+<div class="pt-0.5">
+<p class="font-bold text-sm text-slate-400">Salary Slips</p>
+<p class="text-xs text-slate-500">Awaiting earlier steps</p>
+</div>
+</div>
+</div>
+<div class="mt-12 p-5 rounded-2xl bg-white/5 border border-white/5">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-blue-400 text-sm">info</span>
+<p class="text-[11px] font-bold text-blue-200 uppercase tracking-wider">AI Tip</p>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed">
+                            Uploading your **LinkedIn Profile** could increase your eligibility score by an additional **15 points** by validating your career trajectory.
+                        </p>
+<button class="mt-4 text-xs font-bold text-blue-400 hover:text-white transition-colors flex items-center gap-1">
+                            Link Account <span class="material-symbols-outlined text-[14px]">link</span>
+</button>
+</div>
+<div class="mt-10 pt-10 border-t border-white/5 text-center">
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-2">Inquiry Support</p>
+<div class="flex justify-center -space-x-3">
+<img class="w-8 h-8 rounded-full border-2 border-background object-cover" data-alt="Portrait of a friendly customer service representative for a fintech app" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk7FiB_CJaILrnZkdSBHXJ6OnvxxLorkC7litAvGoHVcfC5gNkQuoZ5g-Rbrw88XC2DwZES_cEYBjU_V3WW-REnxNXBDVtLmwaxIGme-jFFYDFEp0vPXZH1b2VlQdUrhPwHHNGFzHE3YpAu4OeXM3mIypu2cA-Qkz1JTKwlhhGB3RLjjWwc6Ne1JnuiXNfS5rI__ld-2yky4V6LOIlE--0HiMGc7OOUnZfBBoLqtFYo2jETZOmwFfZEEXVSgMM7IVFMlszHVGSL-c"/>
+<img class="w-8 h-8 rounded-full border-2 border-background object-cover" data-alt="Professional customer support male agent with warm expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmh0FN1tCaOBpZyyXcIl3_A78iofSXmyX7-CeNI_dxq787fczF3QX28KaaKElQeX3USkeugZOBneGo4kV8iE_YbwptBlorpvTzHgfmd4YcsnE-AJaseosOltpAZu3AuQ99HGpPV1u1ATCoqGLfB_35BXheWH1HpiEN6GTicLmE2QH6GXN8UH0DwPw5BOg0HsajkaZZ6KD7DRP_9ADHJ35uJ-vXq1fgXEqOdhb_GdUxhp49YEnTGM5kOy_8BI8VP93DMtpxVynnX2o"/>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container-highest flex items-center justify-center text-[10px] text-white font-bold">AI</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

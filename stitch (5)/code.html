@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#00201a",
+                    "on-primary-container": "#8690ee",
+                    "secondary-fixed": "#68fadd",
+                    "tertiary-fixed": "#d9e2ff",
+                    "inverse-on-surface": "#f1efff",
+                    "surface-container": "#edecff",
+                    "outline": "#767683",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bdc2ff",
+                    "background": "#fbf8ff",
+                    "surface-variant": "#e0e0ff",
+                    "tertiary-container": "#002c6d",
+                    "surface-dim": "#d5d7ff",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "primary-fixed": "#e0e0ff",
+                    "secondary-fixed-dim": "#44ddc1",
+                    "on-tertiary-fixed-variant": "#00429b",
+                    "on-tertiary-fixed": "#001945",
+                    "outline-variant": "#c6c5d4",
+                    "on-surface": "#000767",
+                    "on-secondary-fixed-variant": "#005145",
+                    "surface-tint": "#4c56af",
+                    "on-secondary-container": "#007261",
+                    "primary": "#000666",
+                    "surface-container-high": "#e6e6ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "inverse-surface": "#1b247f",
+                    "on-tertiary-container": "#6294ff",
+                    "surface-container-low": "#f4f2ff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#000767",
+                    "primary-container": "#1a237e",
+                    "surface": "#fbf8ff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#000767",
+                    "tertiary-fixed-dim": "#b0c6ff",
+                    "secondary-container": "#68fadd",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e0e0ff",
+                    "surface-bright": "#fbf8ff",
+                    "on-primary-fixed-variant": "#343d96",
+                    "tertiary": "#001943",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#006b5c",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(251, 248, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-white/80 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-8 py-4 shadow-sm">
+<div class="text-xl font-black font-headline text-primary tracking-tighter">Fluid Architect</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary/70 cursor-pointer hover:text-secondary transition-colors">help_outline</span>
+<span class="material-symbols-outlined text-primary/70 cursor-pointer hover:text-secondary transition-colors">notifications</span>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+<span class="text-sm font-semibold text-primary">Velocity Account</span>
+</div>
+</div>
+</header>
+<div class="flex h-screen pt-20">
+<!-- SideNavBar (Progress Anchor) -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-background flex flex-col pt-24 pb-8 shadow-[32px_0_64px_rgba(0,7,103,0.04)] z-40">
+<div class="px-8 mb-10">
+<h2 class="text-lg font-headline font-bold text-primary">Profile Setup</h2>
+<div class="mt-4 flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[65%] bg-gradient-to-r from-primary to-secondary transition-all"></div>
+</div>
+<span class="text-xs font-bold text-secondary">65%</span>
+</div>
+</div>
+<nav class="flex-1">
+<ul class="space-y-1">
+<li class="px-8 py-4 flex items-center gap-4 text-on-surface/50 font-medium text-sm transition-all duration-300 hover:bg-primary/5 cursor-default">
+<span class="material-symbols-outlined">person</span>
+<span>Personal Details</span>
+</li>
+<li class="px-8 py-4 flex items-center gap-4 text-secondary font-bold text-sm border-r-4 border-secondary bg-secondary/5 translate-x-1 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span>Financial Profile</span>
+</li>
+<li class="px-8 py-4 flex items-center gap-4 text-on-surface/50 font-medium text-sm transition-all duration-300 hover:bg-primary/5 cursor-pointer">
+<span class="material-symbols-outlined">payments</span>
+<span>Loan Selection</span>
+</li>
+<li class="px-8 py-4 flex items-center gap-4 text-on-surface/50 font-medium text-sm transition-all duration-300 hover:bg-primary/5 cursor-pointer">
+<span class="material-symbols-outlined">verified</span>
+<span>Verification</span>
+</li>
+</ul>
+</nav>
+<div class="px-8 pt-8">
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional headshot of a young student in a modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5-4j_VRVU1eJE5qWQNb1ADAdhpMhdHvbyvYLOv9rk4UWawEGQkp3SxTIyv_Cz0pO_pKPaZDqo8DRtVjSxxHFtS2MW_PcmHvZ4XuDSUL00wOSgXfGV0XHUwMZ063SI35raVCFQ_szzEBeayrglH-ktnqy0eLqJ77bAlufB1YwLImjsuRNGXAmqFLHzy6QNBk-byxVNHEmgkWfDPWVpdkxh9gHWYSWYghZ7vg_vyD7wh3hyIvKWKghUK82hfsq5gy8bBWMgX_Mg2g"/>
+<div>
+<p class="text-xs font-bold text-primary">Step 6 of 10</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">In Progress</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 flex-1 p-12 overflow-y-auto bg-surface">
+<div class="max-w-6xl mx-auto grid grid-cols-12 gap-12">
+<!-- Left: Form Section -->
+<div class="col-span-7">
+<header class="mb-12">
+<h1 class="text-4xl font-headline font-extrabold text-primary tracking-tight mb-4">Financial Conditions</h1>
+<p class="text-on-surface-variant text-lg max-w-lg leading-relaxed">Please provide accurate financial data to help us tailor your velocity credit limit. All information is handled with extreme privacy.</p>
+</header>
+<form class="space-y-8">
+<!-- Bento-ish Grid for Form Fields -->
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2 ml-1">Monthly Income/Allowance</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary/40 font-bold">$</span>
+<input class="w-full pl-8 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/30 transition-all text-primary font-medium placeholder:text-primary/20" placeholder="e.g. 2,500" type="text"/>
+</div>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2 ml-1">Estimated Monthly Expenses</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary/40 font-bold">$</span>
+<input class="w-full pl-8 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/30 transition-all text-primary font-medium placeholder:text-primary/20" placeholder="e.g. 1,200" type="text"/>
+</div>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2 ml-1">Current Savings</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary/40 font-bold">$</span>
+<input class="w-full pl-8 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/30 transition-all text-primary font-medium placeholder:text-primary/20" placeholder="e.g. 15,000" type="text"/>
+</div>
+</div>
+</div>
+<!-- Radio Group: Financial Aid -->
+<div class="bg-surface-container-low p-8 rounded-2xl">
+<h3 class="text-base font-bold text-primary mb-6">Financial Aid Status</h3>
+<div class="grid grid-cols-3 gap-4">
+<label class="relative flex flex-col items-center p-4 rounded-xl bg-surface-container-lowest border-2 border-transparent hover:border-secondary/20 cursor-pointer transition-all has-[:checked]:border-secondary has-[:checked]:bg-secondary/5 group">
+<input class="sr-only" name="fa_status" type="radio"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-secondary mb-2">school</span>
+<span class="text-xs font-bold text-on-surface-variant group-has-[:checked]:text-secondary">Full Aid</span>
+</label>
+<label class="relative flex flex-col items-center p-4 rounded-xl bg-surface-container-lowest border-2 border-transparent hover:border-secondary/20 cursor-pointer transition-all has-[:checked]:border-secondary has-[:checked]:bg-secondary/5 group">
+<input checked="" class="sr-only" name="fa_status" type="radio"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="text-xs font-bold text-on-surface-variant group-has-[:checked]:text-secondary">Partial Aid</span>
+</label>
+<label class="relative flex flex-col items-center p-4 rounded-xl bg-surface-container-lowest border-2 border-transparent hover:border-secondary/20 cursor-pointer transition-all has-[:checked]:border-secondary has-[:checked]:bg-secondary/5 group">
+<input class="sr-only" name="fa_status" type="radio"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-secondary mb-2">money_off</span>
+<span class="text-xs font-bold text-on-surface-variant group-has-[:checked]:text-secondary">No Aid</span>
+</label>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-between pt-6">
+<button class="px-8 py-3.5 text-primary font-bold hover:text-secondary transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                                Previous Step
+                            </button>
+<button class="px-12 py-4 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all" type="button">
+                                Continue Selection
+                            </button>
+</div>
+</form>
+</div>
+<!-- Right: Data Security Section -->
+<div class="col-span-5 space-y-8">
+<!-- Feature Card: Data Security -->
+<section class="bg-primary p-10 rounded-[2rem] text-white relative overflow-hidden shadow-2xl shadow-primary/30">
+<div class="relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center mb-8 shadow-xl shadow-secondary/20">
+<span class="material-symbols-outlined text-on-secondary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">enhanced_encryption</span>
+</div>
+<h2 class="text-3xl font-headline font-bold mb-4">Bank-Grade Encryption</h2>
+<p class="text-white/70 leading-relaxed mb-8">Your financial integrity is our priority. We use AES-256 bit encryption to protect your data during transit and at rest. Your credentials never touch our servers.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+<span class="text-sm font-medium">PCI-DSS Compliant Infrastructure</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+<span class="text-sm font-medium">SOC2 Type II Certified Storage</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+<span class="text-sm font-medium">Instant Threat Detection AI</span>
+</li>
+</ul>
+</div>
+<!-- Abstract Background Decoration -->
+<div class="absolute -bottom-20 -right-20 w-64 h-64 bg-secondary-fixed/10 rounded-full blur-3xl"></div>
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary-container rounded-full blur-2xl"></div>
+</section>
+<!-- Trust Indicators -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<h4 class="text-xs font-bold text-primary uppercase tracking-tighter mb-1">Identity Lock</h4>
+<p class="text-[11px] text-on-surface-variant leading-tight">Advanced biometric verification protects your identity.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-primary">visibility_off</span>
+<div>
+<h4 class="text-xs font-bold text-primary uppercase tracking-tighter mb-1">Privacy First</h4>
+<p class="text-[11px] text-on-surface-variant leading-tight">We never sell or share your financial data with third parties.</p>
+</div>
+</div>
+</div>
+<!-- Visual Accent Card -->
+<div class="relative h-48 rounded-[2rem] overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Abstract digital high-tech security server with glowing green and blue circuit lights in a dark data center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMjJiEAIlj2M3UVpN_4CKApDBKRW9OOdN8UeGZzL7UDGB_9SwGEqHsNNGU-vS0162kvnjRnFrC7MkarUek_AmpMP1jnxMCSRE2V-FKgXSTP6bc4hIiCGM_RvAH3z4NgfsDjehP4Yk4YIKihHaRXQ125Mqu3TebV4QqsGwL8-CoO5CS8WIXq1JHjrZyZKnx2hSX1u10BCLRw1Cv1QySo57alCPdBxQY-clejyvC8LL8PoMnNyTbVG8z2a9uZCsl9qCuIFKil-rhjA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<p class="text-xs font-bold uppercase tracking-widest text-secondary mb-1">Certified Partner</p>
+<p class="text-sm font-medium text-white/80">Trusted by Global Finance Institutions</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Security Tag -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="px-6 py-3 bg-white/90 backdrop-blur-md rounded-full shadow-2xl flex items-center gap-3 border border-outline-variant/10">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-xs font-bold text-primary tracking-wide">SECURE ENCRYPTED CONNECTION</span>
+</div>
+</div>
+</body></html>

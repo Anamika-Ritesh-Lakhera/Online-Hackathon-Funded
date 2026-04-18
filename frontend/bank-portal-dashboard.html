@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Bank Dashboard | FundEd</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005235",
+                        "surface-bright": "#f8f9fb",
+                        "on-secondary-fixed": "#001b3f",
+                        "surface-tint": "#0c56d0",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary": "#004e32",
+                        "secondary-container": "#0071e6",
+                        "surface-container-low": "#f3f4f6",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006844",
+                        "secondary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001848",
+                        "inverse-surface": "#2e3132",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-container": "#edeef0",
+                        "primary-container": "#0052cc",
+                        "tertiary-fixed": "#82f9be",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004590",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-fixed-dim": "#65dca4",
+                        "outline": "#737685",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary-container": "#72e9af",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-surface-variant": "#434654",
+                        "surface": "#f8f9fb",
+                        "background": "#f8f9fb",
+                        "primary": "#003d9b",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#0035a8",
+                        "secondary": "#0071e6",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#dfe1e4"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="light bg-background text-on-background">
+    <!-- Navigation Header -->
+    <header class="glass-effect border-b border-outline-variant sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <div class="relative">
+                                <span class="text-xl font-bold text-on-primary">F</span>
+                                <span class="absolute -bottom-1 -right-1 text-xs font-bold text-green-500">ed</span>
+                            </div>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <span id="bankUserDisplay" class="text-sm text-on-secondary font-medium"></span>
+                    <button onclick="logout()" class="text-sm text-error hover:text-error-container font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+        <!-- Welcome Section -->
+        <section class="mb-8 animate-fade-in">
+            <div class="bg-gradient-to-r from-primary to-secondary-container rounded-2xl p-8 text-on-primary shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Bank Portal Dashboard</h1>
+                        <p class="text-on-primary-container text-lg">Manage educational finance operations with precision</p>
+                    </div>
+                    <div class="hidden sm:block">
+                        <div class="bg-on-primary/20 backdrop-blur-sm rounded-xl px-6 py-3">
+                            <span class="text-on-primary font-semibold">Bank ID: <span id="bankIdDisplay">BANK001</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Pending Applications</h3>
+                    <div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary">pending</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-tertiary">47</p>
+                <p class="text-sm text-on-surface-variant">Requires review</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Approved Today</h3>
+                    <div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-tertiary">23</p>
+                <p class="text-sm text-on-surface-variant">+15% from yesterday</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Total Disbursed</h3>
+                    <div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-primary">$2.4M</p>
+                <p class="text-sm text-on-surface-variant">This month</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Active Loans</h3>
+                    <div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-secondary">account_balance_wallet</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-secondary">156</p>
+                <p class="text-sm text-on-surface-variant">Across all partners</p>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-on-background mb-6">Quick Actions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Review Applications -->
+                <div onclick="navigateTo('bank-applications-complete.html')" class="card-hover bg-surface-container-lowest rounded-2xl p-6 shadow-lg cursor-pointer">
+                    <div class="w-14 h-14 bg-tertiary-container rounded-2xl flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-tertiary text-2xl">assignment</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-on-background mb-2">Review Applications</h3>
+                    <p class="text-on-surface-variant mb-4">Process student applications</p>
+                    <div class="flex items-center text-tertiary font-medium">
+                        <span>47 Pending</span>
+                        <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- Student Verification -->
+                <div onclick="navigateTo('bank-verification-complete.html')" class="card-hover bg-surface-container-lowest rounded-2xl p-6 shadow-lg cursor-pointer">
+                    <div class="w-14 h-14 bg-primary-container rounded-2xl flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">verified_user</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-on-background mb-2">Student Verification</h3>
+                    <p class="text-on-surface-variant mb-4">Verify student documents</p>
+                    <div class="flex items-center text-primary font-medium">
+                        <span>12 New</span>
+                        <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- Disbursement Management -->
+                <div onclick="navigateTo('bank-disbursement-complete.html')" class="card-hover bg-surface-container-lowest rounded-2xl p-6 shadow-lg cursor-pointer">
+                    <div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-on-secondary text-2xl">account_balance_wallet</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-on-background mb-2">Disbursement</h3>
+                    <p class="text-on-surface-variant mb-4">Track loan payments</p>
+                    <div class="flex items-center text-secondary font-medium">
+                        <span>5 Active</span>
+                        <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- Analytics & Reports -->
+                <div onclick="navigateTo('bank-analytics-complete.html')" class="card-hover bg-surface-container-lowest rounded-2xl p-6 shadow-lg cursor-pointer">
+                    <div class="w-14 h-14 bg-tertiary-container rounded-2xl flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-tertiary text-2xl">analytics</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-on-background mb-2">Analytics</h3>
+                    <p class="text-on-surface-variant mb-4">View insights & reports</p>
+                    <div class="flex items-center text-tertiary font-medium">
+                        <span>View Reports</span>
+                        <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Applications Table -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-on-background mb-6">Recent Applications</h2>
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-surface-container">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Student</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">University</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Amount</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Status</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Submitted</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant">
+                            <tr class="hover:bg-surface-container transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-tertiary-container rounded-full flex items-center justify-center mr-3">
+                                            <span class="material-symbols-outlined text-tertiary text-sm">person</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-on-background">John Smith</p>
+                                            <p class="text-sm text-on-surface-variant">john.smith@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div>
+                                        <p class="font-medium text-on-background">Stanford University</p>
+                                        <p class="text-sm text-on-surface-variant">Engineering Program</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 font-semibold text-primary">$25,000</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-tertiary-container text-tertiary">
+                                        Pending Review
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-on-surface-variant">2 hours ago</td>
+                                <td class="px-6 py-4">
+                                    <button onclick="reviewApplication('John Smith')" class="text-primary hover:text-primary-container font-medium">
+                                        Review
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-tertiary-container rounded-full flex items-center justify-center mr-3">
+                                            <span class="material-symbols-outlined text-tertiary text-sm">person</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-on-background">Emily Johnson</p>
+                                            <p class="text-sm text-on-surface-variant">emily.j@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div>
+                                        <p class="font-medium text-on-background">Harvard Business</p>
+                                        <p class="text-sm text-on-surface-variant">MBA Program</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 font-semibold text-primary">$45,000</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-tertiary-container text-tertiary">
+                                        Approved
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-on-surface-variant">5 hours ago</td>
+                                <td class="px-6 py-4">
+                                    <button onclick="viewApplication('Emily Johnson')" class="text-primary hover:text-primary-container font-medium">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-primary-container rounded-full flex items-center justify-center mr-3">
+                                            <span class="material-symbols-outlined text-primary text-sm">person</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-on-background">Michael Chen</p>
+                                            <p class="text-sm text-on-surface-variant">m.chen@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div>
+                                        <p class="font-medium text-on-background">Johns Hopkins</p>
+                                        <p class="text-sm text-on-surface-variant">Medical School</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 font-semibold text-primary">$35,000</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-container text-primary">
+                                        Document Verification
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-on-surface-variant">1 day ago</td>
+                                <td class="px-6 py-4">
+                                    <button onclick="verifyDocuments('Michael Chen')" class="text-primary hover:text-primary-container font-medium">
+                                        Verify
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- System Status & Performance -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- System Status -->
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-semibold text-on-background mb-4">System Status</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Application Processing</span>
+                        <span class="flex items-center">
+                            <span class="w-2 h-2 bg-tertiary rounded-full pulse-animation"></span>
+                            <span class="ml-2 text-sm text-tertiary font-medium">Operational</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Document Verification</span>
+                        <span class="flex items-center">
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+                            <span class="ml-2 text-sm text-tertiary font-medium">Operational</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Disbursement System</span>
+                        <span class="flex items-center">
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+                            <span class="ml-2 text-sm text-tertiary font-medium">Operational</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Analytics Engine</span>
+                        <span class="flex items-center">
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+                            <span class="ml-2 text-sm text-tertiary font-medium">Operational</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-semibold text-on-background mb-4">Performance Metrics</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Avg. Processing Time</span>
+                        <span class="text-sm font-bold text-tertiary">2.3 days</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Approval Rate</span>
+                        <span class="text-sm font-bold text-primary">78.4%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Customer Satisfaction</span>
+                        <span class="text-sm font-bold text-secondary">94.2%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-surface-container rounded-xl">
+                        <span class="text-sm text-on-surface-variant">Daily Applications</span>
+                        <span class="text-sm font-bold text-tertiary">156</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function() {
+            const bankData = localStorage.getItem('bank_user');
+            
+            if (!bankData) {
+                window.location.href = 'bank-login-new.html';
+                return;
+            }
+
+            const bank = JSON.parse(bankData);
+            
+            // Update user display
+            document.getElementById('bankUserDisplay').textContent = bank.email || 'bank@velocityfinance.com';
+            document.getElementById('bankIdDisplay').textContent = bank.bankId || 'BANK001';
+        });
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        function reviewApplication(studentName) {
+            showNotification(`Reviewing application for ${studentName}`, 'info');
+            setTimeout(() => {
+                window.location.href = 'bank-applications.html';
+            }, 1000);
+        }
+
+        function viewApplication(studentName) {
+            showNotification(`Viewing application for ${studentName}`, 'info');
+            setTimeout(() => {
+                window.location.href = 'bank-applications.html';
+            }, 1000);
+        }
+
+        function verifyDocuments(studentName) {
+            showNotification(`Verifying documents for ${studentName}`, 'info');
+            setTimeout(() => {
+                window.location.href = 'bank-verification.html';
+            }, 1000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout from the bank portal?')) {
+                localStorage.removeItem('bank_user');
+                showNotification('Logged out from bank portal successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index-new.html';
+                }, 1000);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-fade-in`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-tertiary-container', 'text-tertiary');
+            } else if (type === 'error') {
+                notification.classList.add('bg-error-container', 'text-error');
+            } else {
+                notification.classList.add('bg-primary-container', 'text-primary');
+            }
+
+            const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

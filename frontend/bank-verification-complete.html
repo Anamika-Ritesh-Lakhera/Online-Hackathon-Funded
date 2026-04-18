@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Student Verification - EduFinance Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005235",
+                        "surface-bright": "#f8f9fb",
+                        "on-secondary-fixed": "#001b3f",
+                        "surface-tint": "#0c56d0",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary": "#004e32",
+                        "secondary-container": "#0071e6",
+                        "surface-container-low": "#f3f4f6",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006844",
+                        "secondary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001848",
+                        "inverse-surface": "#2e3132",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-container": "#edeef0",
+                        "primary-container": "#0052cc",
+                        "tertiary-fixed": "#82f9be",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004590",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-fixed-dim": "#65dca4",
+                        "outline": "#737685",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary-container": "#72e9af",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-surface-variant": "#434654",
+                        "surface": "#f8f9fb",
+                        "background": "#f8f9fb",
+                        "primary": "#003d9b",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#0035a8",
+                        "secondary": "#0071e6",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#dfe1e4"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="light bg-background text-on-background">
+    <!-- Navigation Header -->
+    <header class="glass-effect border-b border-outline-variant sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-primary text-xl">account_balance</span>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-on-background">EduFinance Hub</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button onclick="navigateTo('bank-portal-dashboard.html')" class="text-sm text-primary hover:text-primary-container font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">dashboard</span>
+                        Dashboard
+                    </button>
+                    <span id="bankUserDisplay" class="text-sm text-on-secondary font-medium"></span>
+                    <button onclick="logout()" class="text-sm text-error hover:text-error-container font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <section class="mb-8 animate-fade-in">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-on-background mb-2">Student Verification</h1>
+                    <p class="text-on-surface-variant text-lg">Verify student documents and eligibility</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="exportVerification()" class="px-4 py-2 bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors flex items-center">
+                        <span class="material-symbols-outlined mr-2">download</span>
+                        Export Report
+                    </button>
+                    <button onclick="refreshVerification()" class="px-4 py-2 bg-primary-container text-primary rounded-lg hover:bg-primary transition-colors flex items-center">
+                        <span class="material-symbols-outlined mr-2">refresh</span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verification Stats -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Total Verifications</h3>
+                    <div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">verified_user</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-primary">89</p>
+                <p class="text-sm text-on-surface-variant">This month</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Pending Verification</h3>
+                    <div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary">pending</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-tertiary">12</p>
+                <p class="text-sm text-on-surface-variant">Requires attention</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Verified</h3>
+                    <div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-tertiary">67</p>
+                <p class="text-sm text-on-surface-variant">Successfully verified</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Rejected</h3>
+                    <div class="w-12 h-12 bg-error-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-error">cancel</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-error">10</p>
+                <p class="text-sm text-on-surface-variant">Failed verification</p>
+            </div>
+        </section>
+
+        <!-- Verification Queue -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Pending Verification -->
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-on-background">Pending Verification</h2>
+                    <span class="bg-tertiary-container text-tertiary px-3 py-1 rounded-full text-sm font-semibold">12</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-surface-container rounded-xl card-hover cursor-pointer" onclick="openVerification('VER-001')">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-primary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-primary text-sm">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">Michael Chen</p>
+                                    <p class="text-sm text-on-surface-variant">VER-001</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-tertiary">2 hours ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-on-surface-variant">Johns Hopkins - Medicine</span>
+                            <span class="text-xs bg-tertiary-container text-tertiary px-2 py-1 rounded">High Priority</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-surface-container rounded-xl card-hover cursor-pointer" onclick="openVerification('VER-002')">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-secondary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-on-secondary text-sm">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">Sarah Williams</p>
+                                    <p class="text-sm text-on-surface-variant">VER-002</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-tertiary">5 hours ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-on-surface-variant">MIT - Engineering</span>
+                            <span class="text-xs bg-primary-container text-primary px-2 py-1 rounded">Normal</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-surface-container rounded-xl card-hover cursor-pointer" onclick="openVerification('VER-003')">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-tertiary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-tertiary text-sm">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">David Kim</p>
+                                    <p class="text-sm text-on-surface-variant">VER-003</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-tertiary">1 day ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-on-surface-variant">Stanford - Computer Science</span>
+                            <span class="text-xs bg-primary-container text-primary px-2 py-1 rounded">Normal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In Progress -->
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-on-background">In Progress</h2>
+                    <span class="bg-primary-container text-primary px-3 py-1 rounded-full text-sm font-semibold">5</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-surface-container rounded-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-primary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-primary text-sm">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">Lisa Anderson</p>
+                                    <p class="text-sm text-on-surface-variant">VER-004</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-primary">Processing</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="flex items-center justify-between text-sm text-on-surface-variant mb-1">
+                                <span>Progress</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="w-full bg-surface-container-low rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-on-surface-variant">Harvard - Business School</p>
+                    </div>
+
+                    <div class="p-4 bg-surface-container rounded-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-secondary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-on-secondary text-sm">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">James Wilson</p>
+                                    <p class="text-sm text-on-surface-variant">VER-005</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-primary">Processing</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="flex items-center justify-between text-sm text-on-surface-variant mb-1">
+                                <span>Progress</span>
+                                <span>30%</span>
+                            </div>
+                            <div class="w-full bg-surface-container-low rounded-full h-2">
+                                <div class="bg-secondary h-2 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-on-surface-variant">Yale - Law School</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recently Completed -->
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-on-background">Recently Completed</h2>
+                    <span class="bg-tertiary-container text-tertiary px-3 py-1 rounded-full text-sm font-semibold">8</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-surface-container rounded-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-tertiary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">Robert Brown</p>
+                                    <p class="text-sm text-on-surface-variant">VER-006</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-tertiary">Verified</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-on-surface-variant">Princeton - Economics</span>
+                            <span class="text-xs text-tertiary">3 hours ago</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-surface-container rounded-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-error-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-error text-sm">cancel</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">Jennifer Lee</p>
+                                    <p class="text-sm text-on-surface-variant">VER-007</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-error">Rejected</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-on-surface-variant">Columbia - Journalism</span>
+                            <span class="text-xs text-error">5 hours ago</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-surface-container rounded-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-tertiary-container rounded-full flex items-center justify-center mr-3">
+                                    <span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-on-background">Thomas Garcia</p>
+                                    <p class="text-sm text-on-surface-variant">VER-008</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-tertiary">Verified</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-on-surface-variant">Duke - Medicine</span>
+                            <span class="text-xs text-tertiary">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Requirements -->
+        <section class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-on-background mb-6">Document Requirements Checklist</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-4 bg-surface-container rounded-xl">
+                    <div class="flex items-center mb-3">
+                        <span class="material-symbols-outlined text-primary mr-2">description</span>
+                        <h3 class="font-semibold text-on-background">Academic Records</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-on-surface-variant">
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            High School Diploma
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            College Transcripts
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Test Scores (SAT/GRE)
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-surface-container rounded-xl">
+                    <div class="flex items-center mb-3">
+                        <span class="material-symbols-outlined text-primary mr-2">badge</span>
+                        <h3 class="font-semibold text-on-background">Identity Documents</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-on-surface-variant">
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Government ID
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Passport
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Birth Certificate
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-surface-container rounded-xl">
+                    <div class="flex items-center mb-3">
+                        <span class="material-symbols-outlined text-primary mr-2">account_balance</span>
+                        <h3 class="font-semibold text-on-background">Financial Documents</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-on-surface-variant">
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Bank Statements
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Tax Returns
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Income Proof
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-surface-container rounded-xl">
+                    <div class="flex items-center mb-3">
+                        <span class="material-symbols-outlined text-primary mr-2">school</span>
+                        <h3 class="font-semibold text-on-background">University Documents</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-on-surface-variant">
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Admission Letter
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Enrollment Proof
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-tertiary mr-2 text-xs">check_circle</span>
+                            Course Schedule
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function() {
+            const bankData = localStorage.getItem('bank_user');
+            
+            if (!bankData) {
+                window.location.href = 'bank-login-new.html';
+                return;
+            }
+
+            const bank = JSON.parse(bankData);
+            document.getElementById('bankUserDisplay').textContent = bank.email || 'bank@velocityfinance.com';
+        });
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        function openVerification(verId) {
+            showNotification(`Opening verification ${verId}`, 'info');
+            // In a real app, this would open a detailed verification modal
+        }
+
+        function exportVerification() {
+            showNotification('Exporting verification report...', 'info');
+            // In a real app, this would generate and download a report
+        }
+
+        function refreshVerification() {
+            showNotification('Refreshing verification data...', 'info');
+            setTimeout(() => {
+                showNotification('Verification data refreshed', 'success');
+            }, 1000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('bank_user');
+                showNotification('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index-new.html';
+                }, 1000);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-fade-in`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-tertiary-container', 'text-tertiary');
+            } else if (type === 'error') {
+                notification.classList.add('bg-error-container', 'text-error');
+            } else {
+                notification.classList.add('bg-primary-container', 'text-primary');
+            }
+
+            const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

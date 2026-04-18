@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vault Academy | Financial Information</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#efdbff",
+                    "surface-container": "#1e2024",
+                    "on-primary-container": "#7687b2",
+                    "on-primary-fixed-variant": "#34466d",
+                    "surface-variant": "#333539",
+                    "primary-fixed-dim": "#b4c6f4",
+                    "surface-container-highest": "#333539",
+                    "secondary-fixed-dim": "#dcb8ff",
+                    "on-error": "#690005",
+                    "inverse-primary": "#4c5e86",
+                    "surface-bright": "#37393e",
+                    "inverse-on-surface": "#2f3035",
+                    "tertiary-container": "#002527",
+                    "error-container": "#93000a",
+                    "surface": "#111318",
+                    "on-surface": "#e2e2e8",
+                    "surface-container-lowest": "#0c0e12",
+                    "surface-container-low": "#1a1c20",
+                    "tertiary-fixed": "#63f7ff",
+                    "on-tertiary": "#003739",
+                    "surface-dim": "#111318",
+                    "secondary": "#dcb8ff",
+                    "on-tertiary-container": "#00979d",
+                    "error": "#ffb4ab",
+                    "surface-container-high": "#282a2e",
+                    "on-background": "#e2e2e8",
+                    "on-surface-variant": "#c5c6cf",
+                    "on-primary-fixed": "#041a3f",
+                    "on-primary": "#1d2f55",
+                    "outline": "#8f9099",
+                    "on-tertiary-fixed": "#002021",
+                    "on-secondary-fixed": "#2c0051",
+                    "background": "#111318",
+                    "primary-fixed": "#d9e2ff",
+                    "surface-tint": "#b4c6f4",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#00dce5",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "on-secondary": "#480081",
+                    "primary-container": "#0a1f44",
+                    "on-secondary-fixed-variant": "#6700b5",
+                    "primary": "#b4c6f4",
+                    "outline-variant": "#44464e",
+                    "on-secondary-container": "#dcb7ff",
+                    "inverse-surface": "#e2e2e8",
+                    "tertiary": "#00dce5",
+                    "secondary-container": "#7701d0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(30, 32, 36, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(0, 220, 229, 0.15);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #00dce5;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #111318;
+            box-shadow: 0 0 10px rgba(0, 220, 229, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-tertiary/30">
+<!-- TopNavBar (Shared Component) -->
+<nav class="flex justify-between items-center w-full px-12 py-4 max-w-[1440px] mx-auto fixed top-0 z-50 bg-[#111318]/40 backdrop-blur-3xl border-b border-[#b4c6f4]/15 shadow-[0_32px_64px_rgba(180,198,244,0.06)] font-['Manrope'] tracking-tight">
+<div class="text-xl font-bold tracking-tighter text-[#b4c6f4]">Vault Academy</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Curriculum</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Portfolio</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Mentors</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Vault</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#b4c6f4]/10 rounded-lg transition-all text-[#b4c6f4]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#b4c6f4]/10 rounded-lg transition-all text-[#b4c6f4]">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User avatar" data-alt="Close up portrait of a professional male with a neutral expression, soft studio lighting, professional headshot style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkiSob6YmXE8hQzlZ9fMgDVU7JF-LNx4_-rJD5_bqginGcoceiBJM86S98qbiuCVohMP0ac2QFM2LCJxwOJ3sCR6LEX7nKzKzXZYoP_AwjEa2vhD88WDxd7J2ll1F6WhxSakc7iNBgc7FvXVO7LRSyPLwGiaRguRgeV_6k1klnRxUDc1OKSFqsjG-nFlxE9ErQQL5_9w_DT-1Tfv1cY8Wo0cpAc5n3oqrD7Fh0RldawfQ6JRUACX7DxB_Q11-6UHuVwXyZVJ1aO8s"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 w-72 flex flex-col py-8 px-6 z-40 bg-[#1a1c20]/60 backdrop-blur-2xl rounded-r-3xl h-[calc(100vh-80px)] mt-20 shadow-xl font-['Inter'] uppercase tracking-[0.05em] text-[10px]">
+<div class="mb-8 px-2">
+<div class="text-[#e2e2e8]/60 mb-1">Onboarding</div>
+<div class="text-[#00dce5] text-xs font-bold">Step 2 of 5</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<div class="flex items-center gap-4 py-3 px-4 transition-all duration-300 ease-out text-[#e2e2e8]/40">
+<span class="material-symbols-outlined" data-icon="fingerprint">fingerprint</span>
+<span>Identity</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 transition-all duration-300 ease-out text-[#e2e2e8]/40">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span>Wealth Profile</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 transition-all duration-300 ease-out bg-gradient-to-r from-[#b4c6f4]/20 to-transparent border-l-2 border-[#00dce5] text-[#00dce5]">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span>Risk Assessment</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 transition-all duration-300 ease-out text-[#e2e2e8]/40 hover:text-[#b4c6f4] hover:bg-white/5 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Sync</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 transition-all duration-300 ease-out text-[#e2e2e8]/40 hover:text-[#b4c6f4] hover:bg-white/5 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span>Complete</span>
+</div>
+</div>
+<button class="mt-auto bg-primary-container text-tertiary text-xs font-bold py-3 rounded-xl border border-tertiary/20 flex items-center justify-center gap-2 hover:bg-primary-container/80 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="chat">chat</span>
+            Ask AI Assistant
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 pt-28 px-12 pb-12 min-h-screen">
+<div class="max-w-5xl mx-auto">
+<!-- Progress Header -->
+<div class="mb-12">
+<div class="flex justify-between items-end mb-4">
+<div>
+<span class="text-tertiary font-label text-xs tracking-widest uppercase mb-2 block">Application Progress</span>
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-surface">Financial Info</h1>
+</div>
+<div class="text-right">
+<span class="text-on-surface-variant font-label text-sm">Step 3 of 4</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-3/4 bg-gradient-to-r from-primary via-secondary to-tertiary rounded-full"></div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Form Section -->
+<div class="lg:col-span-7 space-y-8">
+<div class="glass-panel rounded-3xl p-8 border border-outline-variant/15">
+<form class="space-y-10">
+<!-- Family Income Slider -->
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<label class="text-sm font-medium text-on-surface-variant">Family Annual Income</label>
+<span class="text-2xl font-headline font-bold text-primary">$120,000</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer" max="500000" min="0" step="5000" type="range" value="120000"/>
+<div class="flex justify-between text-[10px] text-on-surface-variant/60 font-label uppercase tracking-wider">
+<span>$0</span>
+<span>$250k</span>
+<span>$500k+</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Current Savings -->
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Current Savings</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 pl-8 pr-4 text-on-surface focus:ring-1 focus:ring-tertiary/50 bg-opacity-50" type="text" value="15,000"/>
+</div>
+</div>
+<!-- Existing Loans -->
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Existing Loans</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 pl-8 pr-4 text-on-surface focus:ring-1 focus:ring-tertiary/50 bg-opacity-50" placeholder="0.00" type="text"/>
+</div>
+</div>
+</div>
+<!-- Scholarship Toggle -->
+<div class="flex items-center justify-between p-6 bg-surface-container-low/40 rounded-2xl border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<div class="text-sm font-medium">Scholarship status</div>
+<div class="text-xs text-on-surface-variant">Do you have any active scholarships?</div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+<!-- Actions -->
+<div class="flex gap-4 pt-4">
+<button class="flex-1 py-4 px-6 rounded-full border border-outline-variant/20 font-semibold text-on-surface hover:bg-white/5 transition-all flex items-center justify-center gap-2 group" type="button">
+<span class="material-symbols-outlined text-lg transition-transform group-hover:-translate-x-1" data-icon="arrow_back">arrow_back</span>
+                                    Back
+                                </button>
+<button class="flex-[2] py-4 px-6 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-bold shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 group" type="button">
+                                    Continue
+                                    <span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- AI Insight Panel -->
+<div class="lg:col-span-5 space-y-6">
+<!-- AI Insight Card -->
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-tertiary/40 to-secondary/40 rounded-[2rem] blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative glass-panel rounded-3xl p-8 border border-tertiary/20">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 rounded-lg bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="bolt">bolt</span>
+</div>
+<span class="text-xs font-label uppercase tracking-widest text-tertiary font-bold">AI Recommendation</span>
+</div>
+<p class="text-xl font-headline font-semibold text-on-surface leading-snug mb-6">
+                                "Your current profile qualifies for up to <span class="text-tertiary">$45k</span> in unsecured loans."
+                            </p>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="check_circle">check_circle</span>
+                                    Based on your current savings ratio
+                                </div>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="check_circle">check_circle</span>
+                                    Income stability index: High
+                                </div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10">
+<button class="w-full text-center text-xs font-label uppercase tracking-widest text-secondary hover:text-secondary-fixed transition-colors">
+                                    View detailed loan breakdown
+                                </button>
+</div>
+</div>
+</div>
+<!-- Decorative Data Visual -->
+<div class="glass-panel rounded-3xl p-6 border border-outline-variant/10 aspect-video flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="text-xs font-label uppercase tracking-widest text-on-surface-variant mb-1">Projected Growth</h3>
+<div class="text-2xl font-headline font-bold text-on-surface">Vault Asset Ratio</div>
+</div>
+<div class="absolute inset-0 top-1/2 opacity-20 bg-gradient-to-t from-primary/40 to-transparent">
+<!-- Visual curve representation -->
+<svg class="w-full h-full preserve-3d" viewbox="0 0 400 100">
+<path class="text-primary" d="M0,80 Q50,70 100,50 T200,30 T300,60 T400,20" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-tertiary opacity-50" d="M0,90 Q50,85 100,70 T200,50 T300,80 T400,40" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+<div class="relative z-10 flex justify-between items-end">
+<div class="text-[10px] text-on-surface-variant bg-surface-container-low px-2 py-1 rounded">Update live</div>
+<div class="text-right">
+<div class="text-lg font-bold text-primary">+12.4%</div>
+<div class="text-[10px] uppercase text-on-surface-variant">Potential Yield</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Background Decorative Elements -->
+<div class="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-tertiary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+</body></html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #f8fafc;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                            <div class="relative">
+                                <span class="text-xl font-bold text-white">F</span>
+                                <span class="absolute -bottom-1 -right-1 text-xs font-bold text-green-400">ed</span>
+                            </div>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userDisplay" class="text-sm text-gray-700 font-medium"></span>
+                    <button onclick="logout()" class="text-sm text-red-600 hover:text-red-700 font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="mb-8 animate-fade-in">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Loan Calculator</h1>
+                        <p class="text-blue-100 text-lg">Calculate your educational loan payments and eligibility</p>
+                    </div>
+                    <div class="hidden sm:block">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-xl px-6 py-3">
+                            <span class="text-white font-semibold">Smart Calculator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Calculator Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Loan Details</h2>
+                    
+                    <form id="loanCalculatorForm" class="space-y-6">
+                        <!-- Loan Amount -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">
+                                <span class="material-symbols-outlined mr-2 text-blue-600">payments</span>
+                                Loan Amount
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 font-semibold">$</span>
+                                <input 
+                                    type="number" 
+                                    id="loanAmount" 
+                                    min="1000" 
+                                    max="200000" 
+                                    step="1000"
+                                    value="25000"
+                                    class="w-full px-4 py-4 pl-10 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 font-semibold text-lg"
+                                    placeholder="Enter loan amount"
+                                >
+                            </div>
+                            <input type="range" id="loanAmountSlider" min="1000" max="200000" step="1000" value="25000" class="w-full mt-3">
+                            <div class="flex justify-between text-sm text-gray-600 mt-1">
+                                <span>$1,000</span>
+                                <span>$200,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Interest Rate -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">
+                                <span class="material-symbols-outlined mr-2 text-blue-600">percent</span>
+                                Annual Interest Rate
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="number" 
+                                    id="interestRate" 
+                                    min="1" 
+                                    max="20" 
+                                    step="0.1"
+                                    value="6.5"
+                                    class="w-full px-4 py-4 pr-10 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 font-semibold text-lg"
+                                    placeholder="Enter interest rate"
+                                >
+                                <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 font-semibold">%</span>
+                            </div>
+                            <input type="range" id="interestRateSlider" min="1" max="20" step="0.1" value="6.5" class="w-full mt-3">
+                            <div class="flex justify-between text-sm text-gray-600 mt-1">
+                                <span>1%</span>
+                                <span>20%</span>
+                            </div>
+                        </div>
+
+                        <!-- Loan Term -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">
+                                <span class="material-symbols-outlined mr-2 text-blue-600">date_range</span>
+                                Loan Term
+                            </label>
+                            <div class="grid grid-cols-4 gap-3">
+                                <button type="button" onclick="setLoanTerm(5)" class="loan-term-btn py-3 px-4 border border-gray-300 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition-all">5 years</button>
+                                <button type="button" onclick="setLoanTerm(10)" class="loan-term-btn py-3 px-4 border border-gray-300 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition-all">10 years</button>
+                                <button type="button" onclick="setLoanTerm(15)" class="loan-term-btn py-3 px-4 border border-gray-300 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition-all">15 years</button>
+                                <button type="button" onclick="setLoanTerm(20)" class="loan-term-btn py-3 px-4 border border-gray-300 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition-all">20 years</button>
+                            </div>
+                            <input type="hidden" id="loanTerm" value="10">
+                        </div>
+
+                        <!-- Additional Options -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Additional Options</h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" id="includeInsurance" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                                        <span class="ml-3 text-gray-700 font-medium">Include Loan Insurance</span>
+                                    </label>
+                                    <span class="text-sm text-gray-500">+0.5% rate</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" id="includeProcessing" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                                        <span class="ml-3 text-gray-700 font-medium">Processing Fee</span>
+                                    </label>
+                                    <span class="text-sm text-gray-500">+$250</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calculate Button -->
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-6 rounded-xl font-semibold text-lg shadow-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300">
+                            <span class="flex items-center justify-center">
+                                <span class="material-symbols-outlined mr-2">calculate</span>
+                                Calculate Loan
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 sticky top-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Calculation Results</h2>
+                    
+                    <div id="resultsSection" class="space-y-4">
+                        <!-- Monthly Payment -->
+                        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Monthly Payment</span>
+                                <span class="material-symbols-outlined text-blue-600">payments</span>
+                            </div>
+                            <div class="text-3xl font-bold text-blue-600" id="monthlyPayment">$0</div>
+                        </div>
+
+                        <!-- Total Interest -->
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Total Interest</span>
+                                <span class="material-symbols-outlined text-gray-600">trending_up</span>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-700" id="totalInterest">$0</div>
+                        </div>
+
+                        <!-- Total Payment -->
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Total Payment</span>
+                                <span class="material-symbols-outlined text-gray-600">account_balance</span>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-700" id="totalPayment">$0</div>
+                        </div>
+
+                        <!-- APR -->
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Effective APR</span>
+                                <span class="material-symbols-outlined text-gray-600">percent</span>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-700" id="effectiveAPR">0%</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-3 pt-4 border-t">
+                            <button onclick="applyForLoan()" class="w-full bg-green-600 text-white py-3 px-4 rounded-xl font-semibold hover:bg-green-700 transition-colors flex items-center justify-center">
+                                <span class="material-symbols-outlined mr-2">send</span>
+                                Apply for This Loan
+                            </button>
+                            <button onclick="saveCalculation()" class="w-full bg-gray-200 text-gray-700 py-3 px-4 rounded-xl font-semibold hover:bg-gray-300 transition-colors flex items-center justify-center">
+                                <span class="material-symbols-outlined mr-2">bookmark</span>
+                                Save Calculation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amortization Schedule -->
+        <div class="mt-8 bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Amortization Schedule</h2>
+            <div id="amortizationTable" class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b">
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Payment #</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Payment</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Principal</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Interest</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="amortizationBody">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('vf_user');
+            
+            if (!userData) {
+                window.location.href = 'student-login.html';
+                return;
+            }
+
+            const user = JSON.parse(userData);
+            document.getElementById('userDisplay').textContent = user.email || 'student@velocity.com';
+            
+            // Initialize calculator
+            initializeCalculator();
+        });
+
+        let selectedTerm = 10;
+
+        function initializeCalculator() {
+            // Sync sliders with inputs
+            const loanAmountInput = document.getElementById('loanAmount');
+            const loanAmountSlider = document.getElementById('loanAmountSlider');
+            const interestRateInput = document.getElementById('interestRate');
+            const interestRateSlider = document.getElementById('interestRateSlider');
+
+            loanAmountInput.addEventListener('input', function() {
+                loanAmountSlider.value = this.value;
+                calculateLoan();
+            });
+
+            loanAmountSlider.addEventListener('input', function() {
+                loanAmountInput.value = this.value;
+                calculateLoan();
+            });
+
+            interestRateInput.addEventListener('input', function() {
+                interestRateSlider.value = this.value;
+                calculateLoan();
+            });
+
+            interestRateSlider.addEventListener('input', function() {
+                interestRateInput.value = this.value;
+                calculateLoan();
+            });
+
+            // Set initial term
+            setLoanTerm(10);
+            
+            // Calculate initial loan
+            calculateLoan();
+        }
+
+        function setLoanTerm(years) {
+            selectedTerm = years;
+            document.getElementById('loanTerm').value = years;
+            
+            // Update button styles
+            document.querySelectorAll('.loan-term-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                btn.classList.add('border-gray-300');
+            });
+            
+            event.target.classList.remove('border-gray-300');
+            event.target.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            
+            calculateLoan();
+        }
+
+        function calculateLoan() {
+            const principal = parseFloat(document.getElementById('loanAmount').value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+            const years = selectedTerm;
+            
+            // Add additional fees
+            let adjustedRate = annualRate;
+            if (document.getElementById('includeInsurance').checked) {
+                adjustedRate += 0.5;
+            }
+            
+            const processingFee = document.getElementById('includeProcessing').checked ? 250 : 0;
+            const totalPrincipal = principal + processingFee;
+            
+            // Calculate monthly payment
+            const monthlyRate = adjustedRate / 100 / 12;
+            const numPayments = years * 12;
+            
+            let monthlyPayment;
+            if (monthlyRate === 0) {
+                monthlyPayment = totalPrincipal / numPayments;
+            } else {
+                monthlyPayment = totalPrincipal * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+            }
+            
+            const totalPayment = monthlyPayment * numPayments;
+            const totalInterest = totalPayment - principal;
+            
+            // Calculate effective APR
+            const effectiveAPR = adjustedRate + (processingFee / principal) * 100;
+            
+            // Update display
+            document.getElementById('monthlyPayment').textContent = '$' + monthlyPayment.toFixed(2);
+            document.getElementById('totalInterest').textContent = '$' + totalInterest.toFixed(2);
+            document.getElementById('totalPayment').textContent = '$' + totalPayment.toFixed(2);
+            document.getElementById('effectiveAPR').textContent = effectiveAPR.toFixed(2) + '%';
+            
+            // Generate amortization schedule
+            generateAmortizationSchedule(principal, monthlyRate, monthlyPayment, numPayments);
+        }
+
+        function generateAmortizationSchedule(principal, monthlyRate, monthlyPayment, numPayments) {
+            const tbody = document.getElementById('amortizationBody');
+            tbody.innerHTML = '';
+            
+            let balance = principal;
+            
+            for (let i = 1; i <= Math.min(numPayments, 12); i++) { // Show first 12 payments
+                const interestPayment = balance * monthlyRate;
+                const principalPayment = monthlyPayment - interestPayment;
+                balance -= principalPayment;
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td class="py-3 px-4">${i}</td>
+                    <td class="py-3 px-4">$${monthlyPayment.toFixed(2)}</td>
+                    <td class="py-3 px-4">$${principalPayment.toFixed(2)}</td>
+                    <td class="py-3 px-4">$${interestPayment.toFixed(2)}</td>
+                    <td class="py-3 px-4">$${Math.max(0, balance).toFixed(2)}</td>
+                `;
+            }
+            
+            if (numPayments > 12) {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td colspan="5" class="py-3 px-4 text-center text-gray-600">
+                        ... ${numPayments - 12} more payments ...
+                    </td>
+                `;
+            }
+        }
+
+        function applyForLoan() {
+            showNotification('Redirecting to loan application...', 'success');
+            setTimeout(() => {
+                window.location.href = 'apply-loan.html';
+            }, 1500);
+        }
+
+        function saveCalculation() {
+            const calculation = {
+                loanAmount: document.getElementById('loanAmount').value,
+                interestRate: document.getElementById('interestRate').value,
+                loanTerm: document.getElementById('loanTerm').value,
+                monthlyPayment: document.getElementById('monthlyPayment').textContent,
+                totalInterest: document.getElementById('totalInterest').textContent,
+                date: new Date().toISOString()
+            };
+            
+            let savedCalculations = JSON.parse(localStorage.getItem('savedCalculations') || '[]');
+            savedCalculations.push(calculation);
+            localStorage.setItem('savedCalculations', JSON.stringify(savedCalculations));
+            
+            showNotification('Calculation saved successfully!', 'success');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('vf_user');
+                showNotification('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index-attractive.html';
+                }, 1000);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-fade-in`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-500', 'text-white');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-500', 'text-white');
+            } else {
+                notification.classList.add('bg-blue-500', 'text-white');
+            }
+
+            const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Form submission
+        document.getElementById('loanCalculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateLoan();
+            showNotification('Loan calculated successfully!', 'success');
+        });
+
+        // Checkbox changes
+        document.getElementById('includeInsurance').addEventListener('change', calculateLoan);
+        document.getElementById('includeProcessing').addEventListener('change', calculateLoan);
+    </script>
+</body>
+</html>

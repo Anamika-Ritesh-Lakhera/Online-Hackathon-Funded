@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velocity Finance | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#000666",
+                    "surface-container": "#edecff",
+                    "surface-variant": "#e0e0ff",
+                    "surface-container-high": "#e6e6ff",
+                    "primary-container": "#1a237e",
+                    "on-tertiary-container": "#6294ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#001945",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#8690ee",
+                    "tertiary-container": "#002c6d",
+                    "tertiary-fixed": "#d9e2ff",
+                    "inverse-primary": "#bdc2ff",
+                    "inverse-on-surface": "#f1efff",
+                    "inverse-surface": "#1b247f",
+                    "surface-container-highest": "#e0e0ff",
+                    "secondary": "#006b5c",
+                    "on-surface-variant": "#454652",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#fbf8ff",
+                    "background": "#fbf8ff",
+                    "on-tertiary-fixed-variant": "#00429b",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#001943",
+                    "on-secondary-fixed": "#00201a",
+                    "secondary-fixed": "#68fadd",
+                    "on-primary-fixed-variant": "#343d96",
+                    "on-secondary-container": "#007261",
+                    "secondary-fixed-dim": "#44ddc1",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "surface-dim": "#d5d7ff",
+                    "primary-fixed": "#e0e0ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#fbf8ff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#000767",
+                    "tertiary-fixed-dim": "#b0c6ff",
+                    "surface-container-low": "#f4f2ff",
+                    "on-secondary-fixed-variant": "#005145",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-background": "#000767",
+                    "secondary-container": "#68fadd",
+                    "surface-tint": "#4c56af",
+                    "outline": "#767683",
+                    "on-primary-fixed": "#000767",
+                    "outline-variant": "#c6c5d4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fbf8ff]/80 dark:bg-[#000767]/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
+<div class="text-2xl font-black tracking-tighter text-[#000666] dark:text-[#fbf8ff]">
+                The Fluid Architect
+            </div>
+<nav class="hidden md:flex items-center gap-8 font-['Manrope'] font-semibold tracking-tight">
+<a class="text-[#000666] dark:text-[#68fadd] border-b-2 border-[#006b5c] pb-1" href="#">Home</a>
+<a class="text-[#000767]/60 dark:text-[#fbf8ff]/60 hover:text-[#000666] dark:hover:text-[#fbf8ff] transition-colors" href="#">Rewards</a>
+<a class="text-[#000767]/60 dark:text-[#fbf8ff]/60 hover:text-[#000666] dark:hover:text-[#fbf8ff] transition-colors" href="#">Goals</a>
+<a class="text-[#000767]/60 dark:text-[#fbf8ff]/60 hover:text-[#000666] dark:hover:text-[#fbf8ff] transition-colors" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#000666] hover:bg-[#f1eff7]/50 dark:hover:bg-[#1a237e]/50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#000666] hover:bg-[#f1eff7]/50 dark:hover:bg-[#1a237e]/50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+<div class="bg-[#f1eff7] dark:bg-[#1a237e] h-[1px] w-full"></div>
+</header>
+<main class="pt-28 pb-12 px-8 max-w-7xl mx-auto">
+<!-- Hero Section: Engagement & Stats -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+<!-- Engagement Streak Card -->
+<div class="lg:col-span-8 bg-surface-container-low rounded-xl p-8 relative overflow-hidden flex flex-col justify-between">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h2 class="text-3xl font-extrabold tracking-tight text-primary">14 Day Streak</h2>
+</div>
+<p class="text-on-surface-variant max-w-md">You're in the top 5% of Student Savers this month. Keep the momentum going!</p>
+</div>
+<div class="mt-8 z-10">
+<div class="flex justify-between items-end mb-4">
+<div class="grid grid-cols-7 gap-2 flex-1">
+<!-- Simple Activity Calendar Visual -->
+<div class="h-12 bg-secondary rounded-lg flex items-center justify-center text-white text-xs font-bold">M</div>
+<div class="h-12 bg-secondary rounded-lg flex items-center justify-center text-white text-xs font-bold">T</div>
+<div class="h-12 bg-secondary rounded-lg flex items-center justify-center text-white text-xs font-bold">W</div>
+<div class="h-12 bg-secondary rounded-lg flex items-center justify-center text-white text-xs font-bold">T</div>
+<div class="h-12 bg-secondary rounded-lg flex items-center justify-center text-white text-xs font-bold">F</div>
+<div class="h-12 bg-secondary/30 rounded-lg flex items-center justify-center text-secondary text-xs font-bold">S</div>
+<div class="h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary/40 text-xs font-bold">S</div>
+</div>
+</div>
+</div>
+<!-- Abstract Decorative Background -->
+<div class="absolute top-0 right-0 w-64 h-full opacity-10 pointer-events-none">
+<div class="w-full h-full bg-gradient-to-bl from-secondary to-transparent"></div>
+</div>
+</div>
+<!-- Velocity Points Card -->
+<div class="lg:col-span-4 bg-primary rounded-xl p-8 text-white flex flex-col justify-between shadow-xl shadow-primary/10">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="label-md font-medium tracking-widest text-on-primary-container uppercase">Velocity Points</span>
+<span class="material-symbols-outlined text-secondary-fixed">stars</span>
+</div>
+<div class="text-5xl font-black mb-2">2,450</div>
+<p class="text-on-primary-container text-sm">≈ $24.50 Redeemable</p>
+</div>
+<button class="w-full bg-gradient-to-r from-secondary to-secondary-container text-on-secondary font-bold py-4 rounded-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+                    Claim Daily +50
+                </button>
+</div>
+</div>
+<!-- Main Dashboard Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Gamification & Goals -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Financial Tier Card -->
+<section class="bg-surface-container-highest rounded-xl p-6">
+<h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">military_tech</span>
+                        Financial Tier
+                    </h3>
+<div class="text-center mb-6">
+<div class="text-sm font-bold text-secondary uppercase tracking-widest mb-1">Student Saver</div>
+<div class="text-4xl font-black text-primary">LVL 4</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold text-on-surface-variant">
+<span>1,200 XP</span>
+<span>2,000 XP to LVL 5</span>
+</div>
+<div class="h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[60%] rounded-full shadow-[0_0_12px_rgba(0,107,92,0.3)]"></div>
+</div>
+</div>
+</section>
+<!-- Create Your Goal Card -->
+<section class="bg-surface-container-low rounded-xl p-6">
+<h3 class="text-xl font-bold mb-4">Set a New Benchmark</h3>
+<p class="text-on-surface-variant text-sm mb-6">Define your trajectory. We'll handle the logistics.</p>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-tighter mb-2 ml-1">Goal Name</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 focus:ring-2 focus:ring-secondary text-primary font-medium placeholder:text-on-surface-variant/40" placeholder="e.g. Summer Internship Fund" type="text"/>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary-container transition-colors flex items-center justify-center gap-2">
+                            Start Setting Goals
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column: Recent Activity (Editorial List) -->
+<div class="lg:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-2xl font-extrabold tracking-tight text-primary">Recent Activity</h3>
+<button class="text-secondary font-bold text-sm hover:underline">View All Records</button>
+</div>
+<div class="space-y-2">
+<!-- Activity Item -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Campus Bookstore</div>
+<div class="text-sm text-on-surface-variant">Education • Oct 24</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-error">-$142.50</div>
+<div class="text-xs text-on-surface-variant">+14 Points</div>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed/30 flex items-center justify-center group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Scholarship</div>
+<div class="text-sm text-on-surface-variant">Inflow • Oct 22</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-secondary">+$1,500.00</div>
+<div class="text-xs text-on-surface-variant">+150 Points</div>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-primary">coffee</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">The Coffee Lab</div>
+<div class="text-sm text-on-surface-variant">Lifestyle • Oct 21</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-error">-$6.75</div>
+<div class="text-xs text-on-surface-variant">+1 Point</div>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-primary">directions_bus</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Campus Transit</div>
+<div class="text-sm text-on-surface-variant">Transport • Oct 20</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-error">-$2.25</div>
+<div class="text-xs text-on-surface-variant">+0 Points</div>
+</div>
+</div>
+</div>
+<!-- Bento-style Insights -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-6 bg-primary-container rounded-xl text-white">
+<div class="text-xs font-bold text-on-primary-container uppercase tracking-widest mb-2">Spending Insight</div>
+<p class="text-lg font-medium leading-tight mb-4">Your coffee spending is down 12% this week. Nice work!</p>
+<img class="w-full h-32 object-cover rounded-lg" data-alt="a minimalist shot of a single espresso cup on a clean white surface with morning light creating soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGrZNuhAxDhWzUmEW1ALjz9YqsnDZh-QHhwFuE7zaKr5ZgrN9iHHxvvcpZ10J9SqMd4Ja1B92LfQmjseJn2TwJu66d4y0Inp5tzE2gzZnytxYDPKETewCvFY2SSVuCNU10cJzgiJZY4zgsbpuFBftRcdogeWPn4Pz684zjGbtSsQYD11Y2mDTKJ7jIBa_TFPz-gZ4Fkve_fpNt4kbsFLnof8Kv-iPka48WvNevZxAmeKNfwRqXEqShJO7iWlPKrNeVYzpktmaYyw"/>
+</div>
+<div class="p-6 bg-surface-container rounded-xl flex flex-col justify-center border border-outline-variant/20">
+<div class="text-secondary mb-2">
+<span class="material-symbols-outlined text-4xl">trending_up</span>
+</div>
+<div class="text-2xl font-black text-primary mb-1">+4.2%</div>
+<div class="text-sm font-medium text-on-surface-variant">Growth in savings rate compared to last month.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-[#fbf8ff] dark:bg-[#000767] border-t border-[#f1eff7] dark:border-[#1a237e]">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-6 font-['Inter'] text-sm tracking-normal text-[#000767] dark:text-[#fbf8ff]">
+<div class="text-lg font-bold text-[#000666] dark:text-[#fbf8ff]">The Fluid Architect</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:text-[#000666] dark:hover:text-[#68fadd] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:text-[#000666] dark:hover:text-[#68fadd] transition-colors" href="#">Terms of Service</a>
+<a class="text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:text-[#000666] dark:hover:text-[#68fadd] transition-colors" href="#">Security</a>
+<a class="text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:text-[#000666] dark:hover:text-[#68fadd] transition-colors" href="#">Cookie Settings</a>
+</div>
+<div class="text-[#000767]/50 dark:text-[#fbf8ff]/50 text-xs md:text-sm text-center md:text-right">
+                © 2024 The Fluid Architect. All rights reserved. Member FDIC.
+            </div>
+</div>
+</footer>
+<!-- FAB Suppression: This is a Dashboard focused view, FAB suppressed to prioritize data visualization -->
+</body></html>

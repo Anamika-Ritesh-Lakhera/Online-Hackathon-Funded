@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#1d2f55",
+                    "tertiary-container": "#002527",
+                    "secondary-fixed-dim": "#dcb8ff",
+                    "inverse-surface": "#e2e2e8",
+                    "error-container": "#93000a",
+                    "outline": "#8f9099",
+                    "surface-dim": "#111318",
+                    "on-background": "#e2e2e8",
+                    "background": "#111318",
+                    "on-secondary-container": "#dcb7ff",
+                    "on-primary-fixed": "#041a3f",
+                    "tertiary-fixed-dim": "#00dce5",
+                    "primary-fixed": "#d9e2ff",
+                    "primary": "#b4c6f4",
+                    "on-error": "#690005",
+                    "on-tertiary": "#003739",
+                    "surface-variant": "#333539",
+                    "tertiary": "#00dce5",
+                    "on-tertiary-container": "#00979d",
+                    "on-tertiary-fixed": "#002021",
+                    "on-secondary-fixed": "#2c0051",
+                    "surface-container-highest": "#333539",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#b4c6f4",
+                    "on-secondary-fixed-variant": "#6700b5",
+                    "on-surface": "#e2e2e8",
+                    "surface-container-low": "#1a1c20",
+                    "on-primary-fixed-variant": "#34466d",
+                    "on-primary-container": "#7687b2",
+                    "primary-fixed-dim": "#b4c6f4",
+                    "surface-bright": "#37393e",
+                    "outline-variant": "#44464e",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#efdbff",
+                    "surface-container-lowest": "#0c0e12",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "secondary": "#dcb8ff",
+                    "tertiary-fixed": "#63f7ff",
+                    "on-surface-variant": "#c5c6cf",
+                    "primary-container": "#0a1f44",
+                    "surface-container": "#1e2024",
+                    "inverse-on-surface": "#2f3035",
+                    "surface": "#111318",
+                    "inverse-primary": "#4c5e86",
+                    "secondary-container": "#7701d0",
+                    "surface-container-high": "#282a2e",
+                    "on-secondary": "#480081"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 32, 36, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .bg-mesh {
+            background: radial-gradient(at 0% 0%, #0a1f44 0%, transparent 50%),
+                        radial-gradient(at 100% 0%, #480081 0%, transparent 50%),
+                        radial-gradient(at 50% 100%, #002527 0%, transparent 50%),
+                        #111318;
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(180, 198, 244, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(180, 198, 244, 0.4);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-hidden">
+<!-- Top Navigation Header (Suppressed as per rules for Auth, but maintaining identity) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-6 pointer-events-none">
+<div class="text-2xl font-bold tracking-tighter text-blue-50 dark:text-white font-headline pointer-events-auto">
+            EduVault AI
+        </div>
+<div class="flex gap-4 pointer-events-auto">
+<span class="material-symbols-outlined text-blue-200" data-icon="language">language</span>
+</div>
+</header>
+<main class="min-h-screen w-full flex bg-mesh">
+<!-- Left Side: Editorial Content -->
+<section class="hidden lg:flex w-1/2 relative flex-col justify-center px-20 overflow-hidden">
+<div class="relative z-10 max-w-xl">
+<div class="mb-8 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/30 border border-outline-variant/20">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-tertiary">Next Gen Education Finance</span>
+</div>
+<h1 class="font-headline text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    Your AI-powered journey to <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-secondary">global education</span>
+</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-12">
+                    Personalized career paths and seamless education financing in one place. Secure your future with intelligence.
+                </p>
+<!-- Data Visual Overlay -->
+<div class="grid grid-cols-2 gap-6">
+<div class="glass-panel p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary mb-3" data-icon="hub">hub</span>
+<div class="text-white font-headline font-bold text-xl">Global Nodes</div>
+<div class="text-on-surface-variant text-sm">Direct access to 400+ top-tier universities.</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3" data-icon="account_balance">account_balance</span>
+<div class="text-white font-headline font-bold text-xl">Vault Security</div>
+<div class="text-on-surface-variant text-sm">Military-grade encryption for your data.</div>
+</div>
+</div>
+</div>
+<!-- Background Asset -->
+<div class="absolute -right-20 top-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-40 mix-blend-screen pointer-events-none">
+<img alt="EduVault AI Illustration" class="w-full h-full object-contain" data-alt="Futuristic digital illustration of a student surrounded by glowing data nodes, floating educational icons, and geometric fintech symbols in deep blue and purple." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu-pnP-Dqwc06pBetdf5eDM-mYW4n9eo_7r7HGZuCm-6zEvknJpZMiEyOa3_tU3x0eeDOXAXczP61fHFKFCd2GuNo4b-U85JpIbh3frfEWdXRPMVPa6VovfbHrYrNtd1J3WWJd-NdE4KzO6c_fqjklwyTsbCK_MeOHS65R15ZhAz7F1_H00uwmkvEiuo5xEfOiCb0s9WCLk_-0yejS6zruESp3O1qD0_k8P5d_1ij3oFghuu2mKOTwpcKTYku3EwcL_XkfpRrq6GE"/>
+</div>
+</section>
+<!-- Right Side: Auth Card -->
+<section class="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-24">
+<div class="w-full max-w-md glass-panel p-10 rounded-[24px] border border-outline-variant/10 shadow-2xl">
+<!-- Tabs -->
+<div class="flex gap-8 mb-10 border-b border-outline-variant/20">
+<button class="pb-4 text-sm font-bold tracking-widest uppercase border-b-2 border-primary text-primary transition-all">Sign Up</button>
+<button class="pb-4 text-sm font-medium tracking-widest uppercase text-on-surface-variant hover:text-white transition-all">Login</button>
+</div>
+<!-- Form -->
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="relative group">
+<input class="peer w-full bg-surface-container-lowest border-none rounded-lg px-4 pt-6 pb-2 text-white focus:ring-1 focus:ring-tertiary transition-all placeholder-transparent" id="email" placeholder="Email Address" type="email"/>
+<label class="absolute left-4 top-2 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/70 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-[10px] transition-all pointer-events-none" for="email">
+                            Email Address
+                        </label>
+</div>
+<!-- Password Field -->
+<div class="relative group">
+<input class="peer w-full bg-surface-container-lowest border-none rounded-lg px-4 pt-6 pb-2 text-white focus:ring-1 focus:ring-tertiary transition-all placeholder-transparent" id="password" placeholder="Password" type="password"/>
+<label class="absolute left-4 top-2 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/70 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-[10px] transition-all pointer-events-none" for="password">
+                            Password
+                        </label>
+<span class="material-symbols-outlined absolute right-4 top-4 text-on-surface-variant text-sm cursor-pointer" data-icon="visibility">visibility</span>
+</div>
+<!-- Confirm Password -->
+<div class="relative group">
+<input class="peer w-full bg-surface-container-lowest border-none rounded-lg px-4 pt-6 pb-2 text-white focus:ring-1 focus:ring-tertiary transition-all placeholder-transparent" id="confirm_password" placeholder="Confirm Password" type="password"/>
+<label class="absolute left-4 top-2 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/70 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-[10px] transition-all pointer-events-none" for="confirm_password">
+                            Confirm Password
+                        </label>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-4 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-bold rounded-full glow-button uppercase tracking-widest text-xs mt-4" type="submit">
+                        Get Started
+                    </button>
+<!-- Divider -->
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-outline-variant/10"></div>
+<span class="flex-shrink mx-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Or Continue With</span>
+<div class="flex-grow border-t border-outline-variant/10"></div>
+</div>
+<!-- Social Auth -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 py-3 bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/20 rounded-xl transition-all" type="button">
+<img alt="Google" class="w-5 h-5" data-alt="Google company logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1o7jVV7ghbVLJBGK9tpqFbiQ4qTQDFHG6kvNvSMrD6bQGtl8LiklkAqqbXxKMAWln3U7e-EQ3DMZ_RhjZdf3wdSWp0cDzx4tyO2Sbcz9rTnHlshYPpfIGJGT4S78Ama9mePlt4xQQd59Fb_BEs7AvZ-WtVH9UhGuEDY-bp7iJxGjP50yr0xKrid2i71B6oVIB9vP4a2rl5MHhjUXxjwMV2UpqMn5ND3rQ2g_9YTbCaJXA14YczE6VpFNBVM9K3EWX35q4vtZHbXs"/>
+<span class="text-sm font-medium">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/20 rounded-xl transition-all" type="button">
+<img alt="LinkedIn" class="w-5 h-5" data-alt="LinkedIn company logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQBIS_t5kmoKai9GUWHaGBRhO9K96meDDGkAO6eR97H3cVQi_by_-D0TVdLqGLOLbw03fbpSmetObcWBqT7elKgw6hGibplCNGbkkGvXesmkdeq_hDF4Tnn-P9ggFXPwVQOveR2eRwyYdYr4_VAYIMqWor-g56F0z8UNBMAAg8LSZ3sJF-mLAwoe2fER9xOUx61Y2y8n4dRVbGoHmCs-HuUrm6fpZsM0q5-B-I75I_vXdgGy86Z_246vAaYRvDhlt-JZNUzlIzZpY"/>
+<span class="text-sm font-medium">LinkedIn</span>
+</button>
+</div>
+</form>
+<p class="mt-8 text-center text-xs text-on-surface-variant">
+                    By continuing, you agree to our <a class="text-primary hover:underline" href="#">Terms of Service</a> and <a class="text-primary hover:underline" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</section>
+</main>
+<!-- Footer Trust Badges -->
+<footer class="fixed bottom-0 w-full flex justify-between items-center px-12 py-8 pointer-events-none">
+<div class="flex gap-8 items-center pointer-events-auto">
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="verified_user">verified_user</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase text-blue-200">Secure SSL</span>
+</div>
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="account_balance">account_balance</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase text-blue-200">RBI Compliant</span>
+</div>
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="handshake">handshake</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase text-blue-200">NBFC Partnered</span>
+</div>
+</div>
+<div class="font-inter text-[10px] font-medium tracking-wide uppercase text-slate-500 pointer-events-auto">
+            © 2024 EduVault AI. All Rights Reserved.
+        </div>
+</footer>
+</body></html>

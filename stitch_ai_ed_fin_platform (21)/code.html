@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVault AI | Student Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#37393e",
+                        "on-background": "#e2e2e8",
+                        "surface-tint": "#b4c6f4",
+                        "on-primary": "#1d2f55",
+                        "primary-fixed-dim": "#b4c6f4",
+                        "on-surface-variant": "#c5c6cf",
+                        "on-primary-fixed-variant": "#34466d",
+                        "tertiary-fixed": "#63f7ff",
+                        "tertiary-container": "#002527",
+                        "on-secondary-fixed": "#2c0051",
+                        "surface-container-low": "#1a1c20",
+                        "inverse-on-surface": "#2f3035",
+                        "on-primary-container": "#7687b2",
+                        "outline": "#8f9099",
+                        "surface-variant": "#333539",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0c0e12",
+                        "surface-container": "#1e2024",
+                        "secondary-fixed": "#efdbff",
+                        "background": "#111318",
+                        "primary-fixed": "#d9e2ff",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#041a3f",
+                        "tertiary": "#00dce5",
+                        "surface-container-high": "#282a2e",
+                        "on-tertiary-container": "#00979d",
+                        "surface-container-highest": "#333539",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-tertiary-fixed": "#002021",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "on-tertiary": "#003739",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "inverse-surface": "#e2e2e8",
+                        "secondary": "#dcb8ff",
+                        "secondary-container": "#7701d0",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "outline-variant": "#44464e",
+                        "primary-container": "#0a1f44",
+                        "primary": "#b4c6f4",
+                        "surface-dim": "#111318",
+                        "surface": "#111318",
+                        "on-secondary-container": "#dcb7ff",
+                        "inverse-primary": "#4c5e86",
+                        "on-secondary": "#480081",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e2e2e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(30, 32, 36, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        body {
+            background-color: #111318;
+            color: #e2e2e8;
+            font-family: 'Inter', sans-serif;
+        }
+        .journey-line::before {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 40px;
+            bottom: 40px;
+            width: 2px;
+            background: linear-gradient(to bottom, #b4c6f4, #7701d0 50%, #1a1c20);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 left-0 top-0 fixed border-r border-slate-800/20 bg-slate-950/60 backdrop-blur-2xl flex flex-col py-8 z-[60] shadow-2xl shadow-black/40">
+<div class="px-8 mb-10">
+<h1 class="text-xl font-black text-blue-100 tracking-tighter">EduVault</h1>
+<p class="font-inter text-[10px] font-medium uppercase tracking-widest text-blue-300 opacity-70">AI Financial Mentor</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-500 p-4 mx-4 rounded-xl flex items-center space-x-3 hover:text-slate-300 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="bg-blue-600/10 text-blue-200 border-r-4 border-blue-400 p-4 mx-4 rounded-r-none flex items-center space-x-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_graph">auto_graph</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">Journey</span>
+</a>
+<a class="text-slate-500 p-4 mx-4 rounded-xl flex items-center space-x-3 hover:text-slate-300 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">Vault</span>
+</a>
+<a class="text-slate-500 p-4 mx-4 rounded-xl flex items-center space-x-3 hover:text-slate-300 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">AI Insights</span>
+</a>
+<a class="text-slate-500 p-4 mx-4 rounded-xl flex items-center space-x-3 hover:text-slate-300 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">Documents</span>
+</a>
+</nav>
+<div class="px-6 py-6">
+<button class="w-full py-3 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-bold rounded-full text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+                Apply for Funding
+            </button>
+</div>
+<div class="mt-auto border-t border-slate-800/20 pt-4">
+<a class="text-slate-500 p-4 mx-4 rounded-xl flex items-center space-x-3 hover:text-slate-300 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">Settings</span>
+</a>
+<a class="text-slate-500 p-4 mx-4 rounded-xl flex items-center space-x-3 hover:text-slate-300 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-inter text-sm font-medium uppercase tracking-widest">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-72 right-0 bg-slate-950/40 backdrop-blur-3xl z-50 flex justify-between items-center px-8 py-4 shadow-xl shadow-blue-500/5">
+<div class="flex items-center space-x-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400 group-focus-within:text-blue-300">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+</span>
+<input class="bg-slate-900/40 border-none rounded-full pl-10 pr-4 py-2 w-64 text-sm focus:ring-1 focus:ring-blue-400/50 text-blue-100 placeholder-slate-500 transition-all" placeholder="Search milestones..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex items-center space-x-4">
+<button class="relative p-2 text-slate-400 hover:text-blue-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="p-2 text-slate-400 hover:text-blue-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-800"></div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<p class="text-xs font-bold text-blue-100 leading-none">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Pro Scholar</p>
+</div>
+<img alt="Student avatar" class="w-10 h-10 rounded-full border-2 border-blue-400/30 object-cover" data-alt="Close-up portrait of a young male student with a confident smile in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ymk_dIX9LCt8uapVHi7BtOYJyK87O4SzBI6vklPtf2MRw4pwxXYkFh4w4Pr0qPgNuBylLCfswSzHQziPa26603gipMHDgml3_UEkkZwoxBCWkz9plyL3j2yL2FRNwBiADACEKKVm_YAngzZ3EKeHknqhvAqA1-bMoBfa1JH2rEdPS8fOQGh9ZBE0tG7ENvrGeOPtL2hKU3bgp8z7OShjy44KbbgjTF_tviB_FAtK86ISvIgqt7o3AOXfowS4aH5xxG1sMn-tOUI"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-72 pt-24 min-h-screen px-8 pb-12">
+<div class="max-w-7xl mx-auto grid grid-cols-12 gap-8">
+<!-- Journey Content -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Hero Section with Circular Progress -->
+<section class="glass-panel rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 border border-white/5">
+<div class="relative w-48 h-48 flex-shrink-0">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-800" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-blue-400 drop-shadow-[0_0_8px_rgba(180,198,244,0.6)]" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.9" stroke-dashoffset="165.8" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-headline font-extrabold text-blue-100">70%</span>
+<span class="text-[10px] uppercase tracking-widest text-slate-400">Application Ready</span>
+</div>
+</div>
+<div class="space-y-4">
+<h2 class="text-3xl font-headline font-bold text-blue-100 tracking-tight">Your EduVault Journey</h2>
+<div class="bg-secondary-container/20 border border-secondary-container/30 rounded-2xl p-4 flex items-start space-x-3">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<p class="text-sm font-medium text-blue-200">AI Nudge</p>
+<p class="text-sm text-slate-400">You're 70% ready for applications. Complete your <span class="text-secondary font-bold underline decoration-secondary/30 cursor-pointer">visa preference</span> to boost your score.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Timeline Summary -->
+<section class="glass-panel rounded-3xl p-8 border border-white/5 overflow-hidden">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-sm font-label uppercase tracking-[0.2em] text-slate-500">Timeline Summary</h3>
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[10px] uppercase tracking-wider text-tertiary">Live tracking</span>
+</div>
+</div>
+<div class="relative flex justify-between px-4">
+<!-- Connecting Line -->
+<div class="absolute top-5 left-10 right-10 h-0.5 bg-slate-800 -z-10"></div>
+<div class="absolute top-5 left-10 w-[65%] h-0.5 bg-blue-400 -z-10 shadow-[0_0_10px_rgba(180,198,244,0.5)]"></div>
+<!-- Milestone Dots -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-500/20 border-2 border-blue-400 flex items-center justify-center text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+<span class="material-symbols-outlined text-lg" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="text-[10px] font-bold text-blue-100 uppercase tracking-tighter">Profile</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-500/20 border-2 border-blue-400 flex items-center justify-center text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+<span class="material-symbols-outlined text-lg" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="text-[10px] font-bold text-blue-100 uppercase tracking-tighter">Shortlist</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-900 border-2 border-blue-400 flex items-center justify-center text-blue-200 relative">
+<div class="absolute inset-0 rounded-full animate-ping bg-blue-400/30"></div>
+<span class="material-symbols-outlined text-lg" data-icon="sync">sync</span>
+</div>
+<span class="text-[10px] font-bold text-blue-100 uppercase tracking-tighter">Applied</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-lg" data-icon="pending">pending</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter opacity-60">Admitted</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-lg" data-icon="account_balance">account_balance</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter opacity-60">Loan</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-lg" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter opacity-60">Visa</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-lg" data-icon="payments">payments</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter opacity-60">EMI</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-lg" data-icon="celebration">celebration</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter opacity-60">Completed</span>
+</div>
+</div>
+</section>
+<!-- Vertical Detailed Timeline -->
+<section class="space-y-6 relative journey-line">
+<!-- Milestone 1 -->
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-tertiary/10 border border-tertiary/20 flex items-center justify-center text-tertiary z-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="person_check" style="font-variation-settings: 'FILL' 1;">person_check</span>
+</div>
+<div class="glass-panel border border-white/5 rounded-2xl p-6 hover:bg-white/[0.08] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-blue-100 font-bold text-lg">Profile Created</h4>
+<p class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Completed on Oct 12, 2023</p>
+</div>
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border border-tertiary/20">Verified</span>
+</div>
+<div class="p-4 bg-slate-950/40 rounded-xl flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="description">description</span>
+<span class="text-sm text-slate-300">Academic records verified by AI</span>
+</div>
+<button class="text-xs font-bold text-blue-400 hover:underline">View Details</button>
+</div>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-tertiary/10 border border-tertiary/20 flex items-center justify-center text-tertiary z-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_balance" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="glass-panel border border-white/5 rounded-2xl p-6 hover:bg-white/[0.08] transition-all">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="text-blue-100 font-bold text-lg">Universities Shortlisted</h4>
+<p class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Completed on Nov 05, 2023</p>
+</div>
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border border-tertiary/20">3 Selected</span>
+</div>
+<div class="flex -space-x-3 mt-4">
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-xl object-cover" data-alt="University logo emblem on a stone wall with green ivy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHW75ry2CJJCyNZxZJgn3Jq-Rrhuk1FCiB9uqxx4eQrM3mTw0dXacBX7wQDeHNn2GHCFmpLC-NG7yv_29qf_jCNzdK3fN795s2s5Vo5mloEVWYjkHYz0rBDV9mG8VmWdQRzSqZuOK6exV5sJjPdQMX8RVYOvAbY4wt1zTvXKOVA70xxVSir_iq8vBrGjkCF4mDRS6YAUYz89MGdDlkM1ivtFh33FguU_OkFft_odGmdRESBxvnHoUG-xhwtvxywgK_5bzIsVWy8zQ"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-xl object-cover" data-alt="Modern university building facade with large glass windows and student silhouettes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqInS5aRDgpLfndDi1nf9b6pDtxopHTz1YJ7yJUCXWasullEHtnGOGexQSQrX9EuIHsZmQrjNXG1uQSaXx86lqAa32xSjd-Kg__U6WfWLo196spk59ZlH1jX_Fu98DRan75bH44rC1Rgvj13Hwxj4_FaHlF3kQWGdZsXfzeTP2NCnmc26oovv9g9RnJpsYlUAOgYzWbTcyC2jDFxUR8wtanG82znifWXK37UxRpln8G7utwp_dWf-DeQFQkFoIMAXHpKG4cFBg310"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-xl object-cover" data-alt="Classic brick university architecture with a clock tower and bright blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIWPg1vdA8U1exKN6SO974-07VILcQtIp0SDY7gWtGIx_gaaOc2YAPTw9hTLHihiXrcsLzZ8ZRKCiwl_qKj0Kvij8YknxRxanplBPUTVfpddPFmWfF-FFVip7fYbo1V11WakortKCkYHvkivFcI1UsHAMgKF1Vm-xz6lx59XH5cUdnDTMHre8u1rXH6cdzrHrnLFPoiOLiTOFzVMqne_4tnEnEZb-vQi2K94FyPS1GlogjaTOKVFav-PIKgb4cX_HkFDCzHC2VvHs"/>
+<div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-surface flex items-center justify-center text-[10px] font-bold text-slate-400">+2 More</div>
+</div>
+</div>
+</div>
+<!-- Milestone 3 (Active) -->
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400 flex items-center justify-center text-blue-400 z-10 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+<span class="material-symbols-outlined animate-pulse" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div class="glass-panel border-2 border-blue-400/30 rounded-2xl p-6 bg-gradient-to-br from-blue-500/5 to-transparent">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-blue-100 font-bold text-lg">Applications Submitted</h4>
+<p class="text-xs text-blue-400 mt-1 uppercase tracking-wider font-bold">Currently Active</p>
+</div>
+<span class="bg-blue-500/20 text-blue-200 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border border-blue-500/30">In Progress</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="text-slate-400">Processing with AI Review</span>
+<span class="text-blue-400 font-bold">85% Complete</span>
+</div>
+<div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-blue-400 rounded-full w-[85%] shadow-[0_0_10px_rgba(180,198,244,0.6)]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div class="p-3 bg-white/5 rounded-xl border border-white/5">
+<p class="text-[10px] uppercase text-slate-500 mb-1">Last Update</p>
+<p class="text-xs text-blue-100">LOU Review Stage</p>
+</div>
+<div class="p-3 bg-white/5 rounded-xl border border-white/5">
+<p class="text-[10px] uppercase text-slate-500 mb-1">Est. Completion</p>
+<p class="text-xs text-blue-100">48 Hours</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone 4 (Pending) -->
+<div class="relative pl-16 opacity-40 grayscale-[0.5]">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 z-10">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div class="glass-panel border border-white/5 rounded-2xl p-6">
+<h4 class="text-slate-400 font-bold text-lg">Admission Received</h4>
+<p class="text-xs text-slate-600 mt-1 uppercase tracking-wider">Estimated for Jan 2024</p>
+</div>
+</div>
+<!-- Milestone 5 (Pending) -->
+<div class="relative pl-16 opacity-40 grayscale-[0.5]">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 z-10">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div class="glass-panel border border-white/5 rounded-2xl p-6">
+<h4 class="text-slate-400 font-bold text-lg">Loan Approved</h4>
+<p class="text-xs text-slate-600 mt-1 uppercase tracking-wider">Awaiting admission offer</p>
+</div>
+</div>
+</section>
+</div>
+<!-- AI Insights Side Panel -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- AI Insights Card -->
+<div class="glass-panel rounded-3xl p-6 border border-secondary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="psychology">psychology</span>
+</div>
+<div class="flex items-center space-x-2 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+<h3 class="text-sm font-label uppercase tracking-widest text-secondary font-bold">AI Insights</h3>
+</div>
+<div class="space-y-5">
+<div class="group cursor-pointer p-4 bg-secondary/5 border border-secondary/10 rounded-2xl hover:border-secondary/30 transition-all">
+<p class="text-sm text-blue-100 font-medium leading-relaxed">Students like you usually choose <span class="text-secondary">Canada</span> for better ROI in Tech fields.</p>
+<div class="mt-3 flex items-center text-[10px] text-secondary font-bold uppercase tracking-wider">
+<span>Analyze Comparison</span>
+<span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="group cursor-pointer p-4 bg-white/5 border border-white/5 rounded-2xl hover:border-blue-400/30 transition-all">
+<p class="text-sm text-slate-300 leading-relaxed">Your profile strength for <span class="text-blue-300">University of Toronto</span> is in the top 15%.</p>
+<div class="mt-3 flex items-center text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+<span>View Probability</span>
+<span class="material-symbols-outlined text-sm ml-1" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="group cursor-pointer p-4 bg-white/5 border border-white/5 rounded-2xl hover:border-blue-400/30 transition-all">
+<p class="text-sm text-slate-300 leading-relaxed">Consider starting your loan application now to lock in lower interest rates.</p>
+<div class="mt-3 flex items-center text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+<span>Check Rates</span>
+<span class="material-symbols-outlined text-sm ml-1" data-icon="currency_exchange">currency_exchange</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-white/5 border border-white/10 text-slate-300 font-bold rounded-xl text-xs uppercase tracking-widest hover:bg-white/10 transition-colors">
+                        Ask EduVault AI
+                    </button>
+</div>
+<!-- Document Checklist -->
+<div class="glass-panel rounded-3xl p-6 border border-white/5">
+<h3 class="text-sm font-label uppercase tracking-widest text-slate-400 mb-6">Document Status</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm text-blue-100">Passport</span>
+</div>
+<span class="text-[10px] text-slate-500">Verified</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm text-blue-100">Transcripts</span>
+</div>
+<span class="text-[10px] text-slate-500">Verified</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-orange-400 text-lg" data-icon="error">error</span>
+<span class="text-sm text-blue-100">IELTS/TOEFL</span>
+</div>
+<span class="text-[10px] text-orange-400 font-bold">Needs Upload</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-slate-600 text-lg" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="text-sm text-slate-400">Statement of Purpose</span>
+</div>
+<span class="text-[10px] text-slate-600">Pending</span>
+</div>
+</div>
+</div>
+<!-- Ad/Resource Card -->
+<div class="relative rounded-3xl overflow-hidden aspect-video group cursor-pointer border border-white/5">
+<img alt="Group of diverse students studying together in a modern library" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Group of diverse, happy university students studying together in a sunlit modern library with blurred books in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5GWPeSHdwuJZoUhrqL8X1gF2-aYFLorGfnJZVaT2CzwmW7f5V20Sx6ui82qszdKbCgv79_78szLv1C3svPQnRrxjGLZf3c6wQv-zF_wzo4SZaXxdOSIzpF1BTfzSICiMxzD1eO7fAdjY-PCw97Za7Xt8cbQVG8soWeLn-PW_blWnU4ZhBjJpAvz8uPoOxnbnMZifm6JBJlSCYksYIBicb8QYVz7uvKd1lzzKK6mQ_Tcz9sAv6PI6bv6ZHqJFmEPwQieYzCXUzIMM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<span class="bg-blue-400 text-on-primary-fixed text-[10px] font-black px-2 py-0.5 rounded uppercase mb-2 inline-block">Webinar</span>
+<h4 class="text-blue-100 font-bold">Financing your Master's in 2024</h4>
+<p class="text-xs text-slate-300 mt-1">Live with Industry Experts</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating AI Bubble (Decorative/Interactive) -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-tertiary flex items-center justify-center text-on-primary shadow-2xl shadow-blue-500/40 hover:scale-110 active:scale-90 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</button>
+</div>
+</body></html>

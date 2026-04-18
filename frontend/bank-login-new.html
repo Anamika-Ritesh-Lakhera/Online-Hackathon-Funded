@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Login | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+            min-height: 100vh;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-field {
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.2);
+        }
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl p-12 w-full max-w-md animate-slide-up">
+        <!-- Logo Section -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl mb-6 shadow-2xl">
+                <span class="material-symbols-outlined text-white text-4xl">account_balance</span>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Bank Portal</h1>
+            <p class="text-gray-600">EduFinance Hub - Partner Access</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="bankLoginForm" class="space-y-6">
+            <!-- Bank ID Field -->
+            <div>
+                <label for="bankId" class="block text-sm font-semibold text-gray-700 mb-3">
+                    <span class="material-symbols-outlined mr-2 text-blue-600">business</span>
+                    Bank ID
+                </label>
+                <input 
+                    type="text" 
+                    id="bankId" 
+                    name="bankId" 
+                    required
+                    class="input-field w-full px-4 py-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    placeholder="Enter your bank ID"
+                >
+            </div>
+
+            <!-- Email Field -->
+            <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-3">
+                    <span class="material-symbols-outlined mr-2 text-blue-600">mail</span>
+                    Email Address
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    class="input-field w-full px-4 py-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    placeholder="bank@velocityfinance.com"
+                >
+            </div>
+
+            <!-- Password Field -->
+            <div>
+                <label for="password" class="block text-sm font-semibold text-gray-700 mb-3">
+                    <span class="material-symbols-outlined mr-2 text-blue-600">lock</span>
+                    Password
+                </label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required
+                        class="input-field w-full px-4 py-4 pr-12 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                        placeholder="Enter your secure password"
+                    >
+                    <button 
+                        type="button" 
+                        id="togglePassword"
+                        class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                    >
+                        <span class="material-symbols-outlined" id="eyeIcon">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="flex items-center justify-between">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    <span class="ml-3 text-sm font-medium text-gray-700">Remember this device</span>
+                </label>
+                <a href="#" class="text-sm font-semibold text-blue-600 hover:text-blue-700">Need help?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button 
+                type="submit" 
+                class="btn-primary w-full py-4 px-6 rounded-xl text-white font-semibold text-lg shadow-lg"
+            >
+                <span class="flex items-center justify-center">
+                    <span class="material-symbols-outlined mr-2">login</span>
+                    Sign In to Bank Portal
+                </span>
+            </button>
+        </form>
+
+        <!-- Security Notice -->
+        <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
+            <div class="flex items-start space-x-3">
+                <span class="material-symbols-outlined text-blue-600 mt-1">security</span>
+                <div>
+                    <p class="text-sm font-semibold text-blue-900 mb-1">Secure Banking Portal</p>
+                    <p class="text-xs text-blue-700">This is a restricted access system for authorized bank partners only. All activities are monitored and logged.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-white text-gray-500 font-medium">QUICK ACCESS</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <button type="button" class="w-full flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-sm">
+                <span class="material-symbols-outlined mr-2 text-blue-600">support_agent</span>
+                <span class="text-gray-700 font-medium">Support</span>
+            </button>
+            <button type="button" class="w-full flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-sm">
+                <span class="material-symbols-outlined mr-2 text-green-600">verified_user</span>
+                <span class="text-gray-700 font-medium">Demo Access</span>
+            </button>
+        </div>
+
+        <!-- Back to Role Selection -->
+        <div class="text-center mt-8">
+            <a href="index-new.html" class="text-gray-500 hover:text-gray-700 font-medium flex items-center justify-center">
+                <span class="material-symbols-outlined mr-2">arrow_back</span>
+                Back to Role Selection
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggle
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+        });
+
+        // Form submission
+        document.getElementById('bankLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const bankId = document.getElementById('bankId').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Validation
+            if (!bankId || !email || !password) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('Password must be at least 8 characters', 'error');
+                return;
+            }
+
+            // Store bank user data
+            const bankData = {
+                bankId: bankId,
+                email: email,
+                loginTime: new Date().toISOString(),
+                sessionId: generateSessionId(),
+                userType: 'bank',
+                permissions: ['application_review', 'student_verification', 'disbursement_management', 'analytics_access']
+            };
+            
+            localStorage.setItem('bank_user', JSON.stringify(bankData));
+            
+            showNotification('Bank login successful! Redirecting to dashboard...', 'success');
+            
+            // Redirect to bank dashboard
+            setTimeout(() => {
+                window.location.href = 'bank-portal-dashboard.html';
+            }, 1500);
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function generateSessionId() {
+            return 'bank_sess_' + Math.random().toString(36).substr(2, 16);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotification = document.querySelector('.notification-toast');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification-toast fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-slide-up`;
+            
+            if (type === 'error') {
+                notification.classList.add('bg-red-500', 'text-white');
+            } else if (type === 'success') {
+                notification.classList.add('bg-green-500', 'text-white');
+            } else {
+                notification.classList.add('bg-blue-500', 'text-white');
+            }
+
+            const icon = type === 'error' ? 'error' : type === 'success' ? 'check_circle' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Check if bank user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const existingBankUser = localStorage.getItem('bank_user');
+            if (existingBankUser) {
+                const bankData = JSON.parse(existingBankUser);
+                window.location.href = 'bank-portal-dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

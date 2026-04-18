@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Finance | AI Blogs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#000666",
+              "surface-container": "#edecff",
+              "surface-variant": "#e0e0ff",
+              "surface-container-high": "#e6e6ff",
+              "primary-container": "#1a237e",
+              "on-primary-container": "#8690ee",
+              "secondary": "#006b5c",
+              "on-surface-variant": "#454652",
+              "surface": "#fbf8ff",
+              "background": "#fbf8ff",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-surface": "#000767",
+              "surface-container-low": "#f4f2ff"
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+
+<header class="fixed top-0 w-full z-50 bg-[#fbf8ff]/80 backdrop-blur-xl shadow-sm">
+    <div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
+        <div class="text-2xl font-black tracking-tighter text-primary cursor-pointer" onclick="window.location.href='dashboard.html'">
+            The Fluid Architect
+        </div>
+        <nav class="hidden md:flex items-center gap-6 font-semibold tracking-tight font-headline">
+            <a href="dashboard.html" class="text-on-surface/60 hover:text-primary transition-colors">Home</a>
+            <a href="student-info.html" class="text-on-surface/60 hover:text-primary transition-colors">Profile</a>
+            <a href="apply-loan.html" class="text-on-surface/60 hover:text-primary transition-colors">Loans</a>
+            <a href="future-simulator.html" class="text-on-surface/60 hover:text-primary transition-colors">Simulator</a>
+            <a href="ai-blogs.html" class="text-primary border-b-2 border-secondary pb-1">AI Blogs</a>
+            <a href="game-login.html" class="text-on-surface/60 hover:text-cyan-500 font-bold transition-colors flex items-center gap-1"><span class="text-lg">🎮</span> TradeVerse</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <button class="p-2 text-primary hover:bg-surface-container rounded-lg transition-all" onclick="window.location.href='dashboard.html'"><span class="material-symbols-outlined">close</span></button>
+        </div>
+    </div>
+    <div class="bg-surface-container-high h-[1px] w-full"></div>
+</header>
+
+<main class="pt-28 pb-12 px-8 max-w-5xl mx-auto min-h-screen">
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-black text-primary tracking-tight mb-4 headline">AI Insights & Newsletters</h1>
+        <p class="text-on-surface-variant text-lg max-w-2xl mx-auto">Get personalized AI-generated blogs, financial newsletters, and market updates tailored specifically to your data profile.</p>
+    </div>
+
+    <div class="flex flex-col gap-8">
+        <!-- Main Newsletter Banner -->
+        <div class="bg-gradient-to-r from-primary to-primary-container p-8 rounded-3xl shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center gap-8 justify-between">
+            <div class="relative z-10 text-white max-w-lg">
+                <span class="px-3 py-1 bg-white/20 text-xs font-bold rounded-full uppercase tracking-widest backdrop-blur shadow mb-4 inline-block">Latest Issue</span>
+                <h2 class="text-3xl font-bold mb-4 headline">How AI is Shaping Future Job Markets in Tech</h2>
+                <p class="text-on-primary-container text-sm mb-6 leading-relaxed">Generated exclusively for your 'Information Technology' career goal. Read our deep dive into the expected job saturation and growth sectors.</p>
+                <button class="px-6 py-3 bg-secondary text-white font-bold rounded-lg hover:bg-secondary/90 transition-colors shadow-lg">Read Full Article</button>
+            </div>
+            <div class="relative z-10 w-full md:w-1/3 aspect-square bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20">
+                <span class="material-symbols-outlined text-red-300 text-6xl">newspaper</span>
+            </div>
+            <div class="absolute -right-32 -bottom-32 w-96 h-96 bg-secondary/30 rounded-full blur-[100px] z-0"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Secondary Blog -->
+            <div class="p-6 bg-surface-container-low rounded-2xl border border-surface-container-high group cursor-pointer hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-secondary mb-3">
+                    <span class="material-symbols-outlined text-sm">trending_up</span>
+                    <span class="text-xs font-bold uppercase">Trend Analysis</span>
+                </div>
+                <h3 class="text-xl font-bold headline text-primary mb-2 group-hover:text-secondary transition-colors">Interest Rates & Student Loans: 2024 Outlook</h3>
+                <p class="text-sm text-on-surface-variant mb-4">An automated summary of central bank statements and how they could affect your upcoming loan terms.</p>
+                <span class="text-xs font-bold text-outline uppercase tracking-wider">3 Min Read</span>
+            </div>
+
+            <!-- Secondary Blog -->
+            <div class="p-6 bg-surface-container-low rounded-2xl border border-surface-container-high group cursor-pointer hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-primary mb-3">
+                    <span class="material-symbols-outlined text-sm">school</span>
+                    <span class="text-xs font-bold uppercase">University Highlights</span>
+                </div>
+                <h3 class="text-xl font-bold headline text-primary mb-2 group-hover:text-secondary transition-colors">Top 10 Campuses for Fintech Recruitment</h3>
+                <p class="text-sm text-on-surface-variant mb-4">Our recommendation engine parsed 5,000 recent graduate surveys to find out where banks are hiring from.</p>
+                <span class="text-xs font-bold text-outline uppercase tracking-wider">5 Min Read</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-secondary text-white rounded-full flex items-center justify-center shadow-lg shadow-secondary/40 hover:scale-105 active:scale-95 transition-all z-50 group" data-action="chatbot">
+    <span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation Progress Tracking | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-xl">account_balance</span>
+                        </div>
+                        <span class="ml-2 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="navigateTo('dashboard-fixed.html')" class="text-sm text-blue-600 hover:text-blue-500">Dashboard</button>
+                    <button data-logout="student" class="text-sm text-red-600 hover:text-red-500">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">Simulation Progress Tracking</h1>
+                <p>Track your financial simulation progress and achieve your goals</p>
+            </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Overall Progress Card -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Overall Progress</h2>
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="relative">
+                            <svg class="w-32 h-32">
+                                <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="12" fill="none"></circle>
+                                <circle id="progressRing" class="progress-ring" cx="64" cy="64" r="56" stroke="#8b5cf6" stroke-width="12" fill="none"
+                                    stroke-dasharray="351.86" stroke-dashoffset="88"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span id="overallPercentage" class="text-2xl font-bold text-gray-900">75%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Modules Completed</span>
+                            <span class="font-medium text-gray-900">6/8</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Total Time Spent</span>
+                            <span class="font-medium text-gray-900">12h 34m</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Achievement Points</span>
+                            <span class="font-medium text-gray-900">850</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Simulation -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Current Simulation</h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-medium text-purple-900">Investment Portfolio Builder</h3>
+                                <span class="text-xs bg-purple-200 text-purple-800 px-2 py-1 rounded-full">In Progress</span>
+                            </div>
+                            <p class="text-sm text-purple-700 mb-3">Learn to build a diversified investment portfolio</p>
+                            <div class="w-full bg-purple-200 rounded-full h-2">
+                                <div class="bg-purple-600 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                            <p class="text-xs text-purple-600 mt-2">65% Complete</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Started</span>
+                                <span class="font-medium text-gray-900">2 days ago</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Estimated Completion</span>
+                                <span class="font-medium text-gray-900">1 day left</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Difficulty</span>
+                                <span class="font-medium text-orange-600">Intermediate</span>
+                            </div>
+                        </div>
+                        <button onclick="continueSimulation()" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 font-medium">
+                            Continue Simulation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Recent Achievements</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-yellow-600">emoji_events</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Budget Master</p>
+                                <p class="text-xs text-gray-500">Completed budget planning module</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-green-600">trending_up</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Smart Investor</p>
+                                <p class="text-xs text-gray-500">Achieved 15% ROI in simulation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-blue-600">school</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Quick Learner</p>
+                                <p class="text-xs text-gray-500">Completed 5 modules in one week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-purple-600">stars</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Perfect Score</p>
+                                <p class="text-xs text-gray-500">100% on risk assessment quiz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Progress -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-900">Module Progress</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Module 1 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Financial Basics</h3>
+                            <p class="text-sm text-gray-600 mb-3">Understand fundamental financial concepts</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">100% Complete</p>
+                        </div>
+
+                        <!-- Module 2 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Budget Planning</h3>
+                            <p class="text-sm text-gray-600 mb-3">Create and manage personal budgets</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">100% Complete</p>
+                        </div>
+
+                        <!-- Module 3 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Investment Basics</h3>
+                            <p class="text-sm text-gray-600 mb-3">Learn about stocks, bonds, and mutual funds</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">100% Complete</p>
+                        </div>
+
+                        <!-- Module 4 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Risk Management</h3>
+                            <p class="text-sm text-gray-600 mb-3">Understand and manage financial risks</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">100% Complete</p>
+                        </div>
+
+                        <!-- Module 5 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Credit Management</h3>
+                            <p class="text-sm text-gray-600 mb-3">Build and maintain good credit</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">100% Complete</p>
+                        </div>
+
+                        <!-- Module 6 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-purple-600 text-sm">pending</span>
+                                </div>
+                                <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">In Progress</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Portfolio Building</h3>
+                            <p class="text-sm text-gray-600 mb-3">Create a diversified investment portfolio</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-600 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">65% Complete</p>
+                        </div>
+
+                        <!-- Module 7 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-gray-600 text-sm">lock</span>
+                                </div>
+                                <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded-full">Locked</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Advanced Trading</h3>
+                            <p class="text-sm text-gray-600 mb-3">Options, futures, and advanced strategies</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gray-400 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Complete Module 6 to unlock</p>
+                        </div>
+
+                        <!-- Module 8 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-gray-600 text-sm">lock</span>
+                                </div>
+                                <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded-full">Locked</span>
+                            </div>
+                            <h3 class="font-medium text-gray-900 mb-2">Financial Planning</h3>
+                            <p class="text-sm text-gray-600 mb-3">Comprehensive financial life planning</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gray-400 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Complete Module 7 to unlock</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Statistics -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Study Streak</p>
+                            <p class="text-2xl font-bold text-gray-900">12 days</p>
+                            <p class="text-sm text-green-600">Personal best!</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-orange-600 text-xl">local_fire_department</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Quiz Average</p>
+                            <p class="text-2xl font-bold text-gray-900">87%</p>
+                            <p class="text-sm text-blue-600">Above average</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">quiz</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Simulations Run</p>
+                            <p class="text-2xl font-bold text-gray-900">24</p>
+                            <p class="text-sm text-purple-600">This month</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-purple-600 text-xl">computer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Certificates</p>
+                            <p class="text-2xl font-bold text-gray-900">5</p>
+                            <p class="text-sm text-green-600">3 new this week</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-green-600 text-xl">workspace_premium</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth-system.js"></script>
+    <script>
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('vf_user'));
+        if (!user) {
+            window.location.href = 'login-fixed.html';
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        function continueSimulation() {
+            alert('Continuing Investment Portfolio Builder simulation...');
+            // Navigate to simulation page
+            window.location.href = 'game-trade.html';
+        }
+
+        // Initialize progress tracking
+        function initializeProgress() {
+            // Load saved progress from localStorage
+            const savedProgress = JSON.parse(localStorage.getItem('simulation_progress') || '{}');
+            
+            // Update UI with saved progress
+            if (savedProgress.overallPercentage) {
+                document.getElementById('overallPercentage').textContent = savedProgress.overallPercentage + '%';
+                const circumference = 2 * Math.PI * 56;
+                const offset = circumference - (savedProgress.overallPercentage / 100) * circumference;
+                document.getElementById('progressRing').style.strokeDashoffset = offset;
+            }
+        }
+
+        // Save progress function
+        function saveProgress(progress) {
+            localStorage.setItem('simulation_progress', JSON.stringify(progress));
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', initializeProgress);
+
+        // Simulate real-time progress updates
+        setInterval(() => {
+            const currentProgress = parseInt(document.getElementById('overallPercentage').textContent);
+            if (currentProgress < 100) {
+                const newProgress = Math.min(currentProgress + 1, 100);
+                document.getElementById('overallPercentage').textContent = newProgress + '%';
+                const circumference = 2 * Math.PI * 56;
+                const offset = circumference - (newProgress / 100) * circumference;
+                document.getElementById('progressRing').style.strokeDashoffset = offset;
+                saveProgress({ overallPercentage: newProgress });
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>

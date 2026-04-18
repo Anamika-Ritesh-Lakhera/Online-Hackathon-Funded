@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Loan Center | Premium Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e2e2e8",
+                        "on-primary-container": "#7687b2",
+                        "surface-dim": "#111318",
+                        "surface-container-high": "#282a2e",
+                        "on-surface-variant": "#c5c6cf",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-fixed-dim": "#b4c6f4",
+                        "on-tertiary-fixed": "#002021",
+                        "on-secondary": "#480081",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#111318",
+                        "primary": "#b4c6f4",
+                        "primary-container": "#0a1f44",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "primary-fixed": "#d9e2ff",
+                        "on-primary": "#1d2f55",
+                        "on-primary-fixed": "#041a3f",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-primary-fixed-variant": "#34466d",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "secondary": "#dcb8ff",
+                        "surface-variant": "#333539",
+                        "tertiary-fixed": "#63f7ff",
+                        "surface-container": "#1e2024",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4c5e86",
+                        "on-secondary-container": "#dcb7ff",
+                        "outline-variant": "#44464e",
+                        "inverse-on-surface": "#2f3035",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1a1c20",
+                        "tertiary": "#00dce5",
+                        "surface-container-highest": "#333539",
+                        "outline": "#8f9099",
+                        "inverse-surface": "#e2e2e8",
+                        "tertiary-container": "#002527",
+                        "background": "#111318",
+                        "on-tertiary": "#003739",
+                        "surface-tint": "#b4c6f4",
+                        "on-background": "#e2e2e8",
+                        "on-tertiary-container": "#00979d",
+                        "surface-bright": "#37393e",
+                        "secondary-container": "#7701d0",
+                        "secondary-fixed": "#efdbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(40, 42, 46, 0.4);
+            backdrop-filter: blur(24px);
+        }
+        .neon-border-bottom {
+            box-shadow: 0 2px 0 0 #00dce5;
+        }
+        .tonal-shift {
+            background: linear-gradient(180deg, #111318 0%, #1a1c20 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-tertiary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#111318]/40 backdrop-blur-3xl shadow-2xl shadow-[#b4c6f4]/5">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-[#b4c6f4] active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-[#b4c6f4] font-manrope tracking-tighter font-bold text-2xl">Loan Center</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#b4c6f4] font-medium transition-all duration-300" href="#">Marketplace</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#b4c6f4] transition-all duration-300" href="#">Calculator</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#b4c6f4] transition-all duration-300" href="#">My Loans</a>
+</nav>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 overflow-hidden">
+<img alt="User Profile" data-alt="professional portrait of a confident man in a dark suit against a minimalist grey background with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC2T0byMwps9gZCWZ_D7rujd253uGVjwmhNN6dvwGB_W8pOnX-Uhj-FZTR2zOrS660o_dPQDR221rikeXCv6HpjWAejTw689otEZ0yTZHBlUQ8Yyrljt73bIusU8h6ne9MOjycRoeNYBlqDj4zq29nWVNPocR7p6riglcpumISX-aPfHphOr_Oqk64EJnkmX1RZGraAxhtOYFL4eTbjr7lZz4LPdrRuiSlz1U_yKFRqs5Atql3jDcONMHnuWu8yTP70Evybe9rTRs"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-28 pb-32 px-4 md:px-8 max-w-7xl mx-auto space-y-8">
+<!-- Hero: Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Loan Eligibility Score (Bento Main) -->
+<section class="lg:col-span-7 glass-card rounded-3xl p-8 border border-outline-variant/10 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-tertiary/5 blur-[120px] rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-10">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-tertiary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="100" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-headline font-bold text-on-surface tracking-tighter">820</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-tertiary-container">Exceptional</span>
+</div>
+</div>
+<div class="flex-1 space-y-4">
+<div class="bg-secondary-container/20 px-3 py-1 rounded-full inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-xs font-medium text-secondary tracking-wide uppercase">AI Insight</span>
+</div>
+<h2 class="text-3xl font-headline font-extrabold tracking-tight text-on-surface">You're in the Top 2% of borrowers.</h2>
+<p class="text-on-surface-variant leading-relaxed">Your credit profile qualifies for <span class="text-tertiary font-semibold">Priority Approval</span> and base interest rates. We've pre-approved 4 institutional offers for you today.</p>
+<div class="flex gap-3">
+<div class="px-4 py-2 bg-surface-container-low rounded-xl border border-outline-variant/5">
+<p class="text-[10px] uppercase text-outline tracking-wider">Inquiries</p>
+<p class="font-bold text-on-surface">Low</p>
+</div>
+<div class="px-4 py-2 bg-surface-container-low rounded-xl border border-outline-variant/5">
+<p class="text-[10px] uppercase text-outline tracking-wider">Utilization</p>
+<p class="font-bold text-on-surface">12%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Document Checklist (Bento Side) -->
+<section class="lg:col-span-5 bg-surface-container-low rounded-3xl p-8 border border-outline-variant/5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold text-xl">Verification Stack</h3>
+<span class="text-xs font-label text-tertiary bg-tertiary/10 px-2 py-1 rounded">75% Complete</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl border-l-4 border-tertiary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-semibold text-sm">Identity (PAN/Aadhar)</p>
+<p class="text-xs text-on-surface-variant">Verified on 12 Oct</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="verified_user">verified_user</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl border-l-4 border-secondary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="pending">pending</span>
+<div>
+<p class="font-semibold text-sm">Bank Statement (6mo)</p>
+<p class="text-xs text-on-surface-variant">Upload Required</p>
+</div>
+</div>
+<button class="text-xs font-bold text-secondary uppercase hover:underline">Upload</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest/50 rounded-2xl opacity-60">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="circle">circle</span>
+<div>
+<p class="font-semibold text-sm text-outline">Salary Slips</p>
+<p class="text-xs text-outline/60">Awaiting Bank Upload</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- EMI Calculator Section -->
+<section class="glass-card rounded-3xl p-8 md:p-12 border border-outline-variant/10">
+<div class="flex flex-col lg:flex-row gap-12">
+<div class="flex-1 space-y-10">
+<div>
+<h2 class="text-3xl font-headline font-extrabold tracking-tight mb-2">Simulate Your Wealth</h2>
+<p class="text-on-surface-variant">Adjust your parameters to find the optimal repayment structure.</p>
+</div>
+<div class="space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-[10px] font-label uppercase tracking-widest text-outline">Loan Amount</label>
+<span class="text-2xl font-headline font-bold text-on-surface">$ 45,000</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-tertiary" max="100000" min="5000" step="1000" type="range" value="45000"/>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-[10px] font-label uppercase tracking-widest text-outline">Tenure (Months)</label>
+<span class="text-2xl font-headline font-bold text-on-surface">36 Months</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-secondary" max="60" min="6" step="6" type="range" value="36"/>
+</div>
+</div>
+</div>
+<div class="lg:w-96 bg-primary-container/30 rounded-3xl p-8 flex flex-col justify-between border border-primary/10 relative overflow-hidden">
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/10 blur-[80px] rounded-full"></div>
+<div class="space-y-1">
+<p class="text-[10px] font-label uppercase tracking-widest text-on-primary-container">Estimated EMI</p>
+<p class="text-5xl font-headline font-black text-primary tracking-tighter">$ 1,420<span class="text-xl font-normal opacity-60">/mo</span></p>
+</div>
+<div class="space-y-4 pt-8">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Interest Rate</span>
+<span class="font-semibold text-on-surface">8.45% p.a.</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Total Payable</span>
+<span class="font-semibold text-on-surface">$ 51,120</span>
+</div>
+<div class="h-px bg-outline-variant/10 my-2"></div>
+<p class="text-[10px] text-center text-on-surface-variant leading-relaxed italic">EMI calculated based on your Credit Score of 820.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Marketplace: Personalized Offers -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-2xl font-headline font-bold">Recommended for Alex</h3>
+<button class="text-tertiary text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
+                    View All 12 Offers <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Offer Card 1: HDFC -->
+<div class="group bg-surface-container-low rounded-3xl p-6 border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-2">
+<img alt="Bank Logo" data-alt="minimalist blue and white banking institution corporate logo icon on white square background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4MMx0cebDmHzdU5Bp4uj_85CSGg3xH-w1UQZKhLNrKpO08K1BMDLDX3hn88NzRa933RjBfPO5s4XkMRCe2e2-Eo6EuVrZQuMCeGUV-Cbx8Bu06LI9fisEbqZ_DpY59r1L3OhLKc9Y1nu_hDhZLOxckb2z33dTlGLuIu-E13wBBrgUOFHbGa1wdnk2Wal5lN38XUXzMRuvXShdeQhn7-BSI_oD7jpxQZoCTl2IUxHuFlXkQSp8iENsFqPH8DhzXZzMuMalvaxhXuE"/>
+</div>
+<div class="bg-tertiary/10 text-tertiary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Fastest Approval</div>
+</div>
+<h4 class="text-xl font-bold mb-1">HDFC Premium Plus</h4>
+<p class="text-on-surface-variant text-xs mb-6">Pre-approved Personal Loan</p>
+<div class="grid grid-cols-2 gap-y-4 mb-8">
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Interest</p>
+<p class="font-bold text-on-surface">8.40%</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">EMI</p>
+<p class="font-bold text-on-surface">$ 1,415</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Proc. Fee</p>
+<p class="font-bold text-on-surface">0.5%</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Disbursement</p>
+<p class="font-bold text-on-surface">4 Hours</p>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary text-on-primary-fixed font-bold rounded-2xl hover:shadow-[0_0_20px_rgba(180,198,244,0.3)] active:scale-[0.98] transition-all">Apply Now</button>
+</div>
+<!-- Offer Card 2: ICICI -->
+<div class="group bg-surface-container-low rounded-3xl p-6 border border-outline-variant/10 hover:border-secondary/30 transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-2">
+<img alt="Bank Logo" data-alt="abstract professional financial brand logo with orange and blue tones on clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV5V4GLpCz2Tle78LHAKOBjduyUE1OrxbD2zroOluPRYHfYIa-yK9KlyGkKB6Wq-6VVCTvEdFnT2d9lzAv6hTssdaWVuEOMAP7nrVLSPafhAVPoAq8WtvzoDau4oVPe_SupVmgjT1Iw38WZMHXPMKvKwQqYvot1nZoEElaevye-Tk68wHc7ojLfyxsB7pgWG9T7QERVtYPbdGsyaZ2Vq-VbxVREKwcsP0U1B5zTPc7qH9V8j12mddeaL3SbF2lh1nOBPzkZXXvIEs"/>
+</div>
+<div class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Best Rate</div>
+</div>
+<h4 class="text-xl font-bold mb-1">ICICI InstaWealth</h4>
+<p class="text-on-surface-variant text-xs mb-6">Exclusive Member Rates</p>
+<div class="grid grid-cols-2 gap-y-4 mb-8">
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Interest</p>
+<p class="font-bold text-on-surface">8.25%</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">EMI</p>
+<p class="font-bold text-on-surface">$ 1,398</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Proc. Fee</p>
+<p class="font-bold text-on-surface">$ 99 Flat</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Disbursement</p>
+<p class="font-bold text-on-surface">24 Hours</p>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-surface-container-highest text-on-surface font-bold rounded-2xl border border-outline-variant/20 hover:bg-surface-bright transition-all">Apply Now</button>
+</div>
+<!-- Offer Card 3: Avanse -->
+<div class="group bg-surface-container-low rounded-3xl p-6 border border-outline-variant/10 hover:border-tertiary/30 transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-2">
+<img alt="Bank Logo" data-alt="modern corporate architectural logo icon representing stability and growth on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU0pcU85WOPvPprPNiUBU1zkI4GHn6IlC7xGwuvaEZ_w1V-vGTisTEyiILphnKE1npLVqzm3WFpiEixUryzVQxi0J277kvl_fWo-T8hlA-QP3Rt3W3WPBnKxiWZURXuTnAWd3kkXzzn4q364Pey54TOJx2rKavlhnkBSK_hj-hsU3Kr62mtzfqff3CJl4bwf6MILyuB3GC1kQJw--Gg_MDVlC46APIds_FNr6TRKyZBu_n4uHOLss0HqvxkDJ0WoShDE_H3HKYOAc"/>
+</div>
+</div>
+<h4 class="text-xl font-bold mb-1">Avanse Flexi-Tenure</h4>
+<p class="text-on-surface-variant text-xs mb-6">Education &amp; Growth Focus</p>
+<div class="grid grid-cols-2 gap-y-4 mb-8">
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Interest</p>
+<p class="font-bold text-on-surface">9.10%</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">EMI</p>
+<p class="font-bold text-on-surface">$ 1,480</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Proc. Fee</p>
+<p class="font-bold text-on-surface">Nil</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline tracking-wider">Disbursement</p>
+<p class="font-bold text-on-surface">48 Hours</p>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-surface-container-highest text-on-surface font-bold rounded-2xl border border-outline-variant/20 hover:bg-surface-bright transition-all">Apply Now</button>
+</div>
+</div>
+</section>
+<!-- Comparison Table Section -->
+<section class="bg-surface-container-low/50 rounded-3xl p-8 border border-outline-variant/5">
+<h3 class="text-2xl font-headline font-bold mb-8">Feature Comparison</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] font-label uppercase tracking-widest text-outline border-b border-outline-variant/10">
+<th class="pb-4 font-medium">Key Features</th>
+<th class="pb-4 font-medium">HDFC Plus</th>
+<th class="pb-4 font-medium">ICICI Insta</th>
+<th class="pb-4 font-medium">Avanse Flexi</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-outline-variant/5">
+<td class="py-5 text-on-surface-variant">Grace Period</td>
+<td class="py-5 font-semibold">15 Days</td>
+<td class="py-5 font-semibold">10 Days</td>
+<td class="py-5 font-semibold text-tertiary">30 Days</td>
+</tr>
+<tr class="border-b border-outline-variant/5">
+<td class="py-5 text-on-surface-variant">Collateral Required</td>
+<td class="py-5 font-semibold">No</td>
+<td class="py-5 font-semibold">No</td>
+<td class="py-5 font-semibold">No</td>
+</tr>
+<tr class="border-b border-outline-variant/5">
+<td class="py-5 text-on-surface-variant">Prepayment Penalty</td>
+<td class="py-5 font-semibold">2% after 1yr</td>
+<td class="py-5 font-semibold text-tertiary">Nil</td>
+<td class="py-5 font-semibold">1% flat</td>
+</tr>
+<tr>
+<td class="py-5 text-on-surface-variant">Approval Speed</td>
+<td class="py-5 font-semibold">Real-time</td>
+<td class="py-5 font-semibold">4 Hours</td>
+<td class="py-5 font-semibold">Instant</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Navigation Shells -->
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-[#111318]/40 backdrop-blur-3xl z-50 rounded-t-3xl border-t border-[#b4c6f4]/10 shadow-[0_-8px_32px_rgba(180,198,244,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#b4c6f4] bg-[#b4c6f4]/10 rounded-2xl px-4 py-2 ring-1 ring-[#00dce5]/20" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-inter text-[10px] font-medium tracking-[0.05em] uppercase mt-1">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#e2e2e8]/40 px-4 py-2 hover:text-[#b4c6f4] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+<span class="font-inter text-[10px] font-medium tracking-[0.05em] uppercase mt-1">Calculator</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#e2e2e8]/40 px-4 py-2 hover:text-[#b4c6f4] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-inter text-[10px] font-medium tracking-[0.05em] uppercase mt-1">My Loans</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#e2e2e8]/40 px-4 py-2 hover:text-[#b4c6f4] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-inter text-[10px] font-medium tracking-[0.05em] uppercase mt-1">Support</span>
+</a>
+</nav>
+<!-- FAB (Suppressed on this marketplace view to prioritize selection) -->
+</body></html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVault AI | Precision Learning Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#00dce5",
+                        "on-tertiary": "#003739",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "on-secondary-fixed": "#2c0051",
+                        "inverse-surface": "#e2e2e8",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "primary": "#b4c6f4",
+                        "tertiary-container": "#002527",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#efdbff",
+                        "on-background": "#e2e2e8",
+                        "surface-container-highest": "#333539",
+                        "surface-bright": "#37393e",
+                        "surface-variant": "#333539",
+                        "surface-container-high": "#282a2e",
+                        "on-surface-variant": "#c5c6cf",
+                        "on-surface": "#e2e2e8",
+                        "tertiary-fixed": "#63f7ff",
+                        "surface-tint": "#b4c6f4",
+                        "inverse-on-surface": "#2f3035",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-fixed-dim": "#b4c6f4",
+                        "background": "#111318",
+                        "outline-variant": "#44464e",
+                        "surface": "#111318",
+                        "surface-container": "#1e2024",
+                        "on-primary-fixed-variant": "#34466d",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-dim": "#111318",
+                        "primary-container": "#0a1f44",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-tertiary-container": "#00979d",
+                        "on-primary": "#1d2f55",
+                        "on-primary-fixed": "#041a3f",
+                        "secondary": "#dcb8ff",
+                        "on-secondary": "#480081",
+                        "inverse-primary": "#4c5e86",
+                        "secondary-container": "#7701d0",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#dcb7ff",
+                        "on-primary-container": "#7687b2",
+                        "tertiary": "#00dce5",
+                        "surface-container-low": "#1a1c20",
+                        "outline": "#8f9099",
+                        "on-tertiary-fixed": "#002021"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .glass-card {
+            background: rgba(40, 42, 46, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(180, 198, 244, 0.1);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(180, 198, 244, 0.15);
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, transparent, rgba(180, 198, 244, 0.05), transparent);
+            background-size: 200% 100%;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #111318; }
+        ::-webkit-scrollbar-thumb { background: #282a2e; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar (Predicted Component) -->
+<aside class="flex flex-col h-full py-8 px-4 h-screen w-64 fixed left-0 top-0 border-r border-[#1a1c20] bg-[#111318] dark:bg-[#111318] z-50">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-bold text-[#b4c6f4] tracking-tighter font-manrope">EduVault AI</h1>
+<p class="font-inter uppercase tracking-wider text-[11px] text-[#e2e2e8]/40">Precision Learning</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#b4c6f4] font-bold border-r-2 border-[#b4c6f4] bg-[#1a1c20] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e2e2e8]/60 hover:text-[#e2e2e8] hover:bg-[#1a1c20] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">Career Modules</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e2e2e8]/60 hover:text-[#e2e2e8] hover:bg-[#1a1c20] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">University Finder</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e2e2e8]/60 hover:text-[#e2e2e8] hover:bg-[#1a1c20] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e2e2e8]/60 hover:text-[#e2e2e8] hover:bg-[#1a1c20] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-8 border-t border-outline-variant/20">
+<div class="px-4 py-4 mb-4 rounded-xl bg-primary-container/30 border border-primary/10">
+<p class="text-[10px] uppercase tracking-widest text-primary/60 mb-2">Access</p>
+<button class="w-full py-2 bg-primary text-on-primary-fixed font-bold text-xs rounded-full hover:scale-95 duration-150 active:opacity-80">Premium Access</button>
+</div>
+<a class="flex items-center gap-3 px-4 py-2 text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="font-inter uppercase tracking-wider text-[11px]">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Predicted Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#111318]/40 backdrop-blur-xl flex justify-between items-center h-20 px-8 ml-64 shadow-2xl shadow-[#b4c6f4]/5">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 text-sm font-inter text-on-surface placeholder:text-on-surface-variant/50 focus:ring-1 focus:ring-primary/30 transition-all" placeholder="Ask AI about programs, visas, or funding..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-8">
+<button class="relative p-2 text-[#e2e2e8]/70 hover:bg-[#282a2e]/50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full border-2 border-background"></span>
+</button>
+<button class="p-2 text-[#e2e2e8]/70 hover:bg-[#282a2e]/50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">bolt</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-sm font-semibold text-on-surface">Anamika 👋</p>
+<p class="text-[10px] text-on-surface-variant">Standard Plan</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/50 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a confident young professional woman with a friendly smile in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0l2hvoGZJN58_R3R8e4_ZMw7kTwfBdu8vRQYxBsHNldbP5C0jma95oh6aqAfFLaotH9L9lYodAEbfL4pZg8sgqyUHDwdPh5hjnmgBVgk-ZBBi4BLpOAx8sD8Ljd2kVR76YepeAxAIAjuPoi-ZpKhxqC_7-Z0iVrarmP4m3cRCR4R4eeS8oO2uYyf0yXko03HpbPYSsWJQlfKylmko_C8cMbbnXl8FQtXp2ClAJFEaqWPMU8KGZ48IIspTcz4epdlSyxh27EuDtm0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<!-- Hero Section -->
+<section class="mb-10 relative">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 relative overflow-hidden rounded-3xl p-8 flex flex-col justify-end min-h-[320px] group">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="abstract cosmic digital data flow with deep blue and purple nebula lighting and glowing neural network connections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ47HgRmklDAbbard1jRmvoEe7u0qNdVxMuV6W0DsUjU-t8UuFX5oX9Nzfi-bWB5quhvWS7tNtuTTdC9ga92_DsBXzc2jd_w_4Vn5iIbVFFrW-ZX7m_KAZP0_1L-TyZri1zVHAiKpwtTCqkNNKKO8RHQScUjYO6dTtxhfLrs4hgCcLhGNQo-lDlgvGFwhb6ckZff71n5h11KYReBfDRYCaaadNvNqzvSc8BgclSFKYvZ6rrtWa_aYV6RcXqjAojZ2x-qEDu8_LDOc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10">
+<h2 class="text-4xl font-extrabold text-white mb-2 tracking-tight">Hi Anamika 👋</h2>
+<p class="text-on-surface-variant max-w-md text-lg leading-relaxed">Your journey to the United States starts here. We've updated your trajectory based on today's latest admission trends.</p>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-8 flex flex-col border-l-4 border-primary">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="font-label uppercase tracking-widest text-xs font-bold text-primary">AI Navigator</span>
+</div>
+<h3 class="text-xl font-bold mb-4 leading-tight">USA MS in Data Science is a <span class="text-tertiary">92% Match</span> for you.</h3>
+<p class="text-on-surface-variant text-sm mb-6">Based on your GRE (324) and Research Publication in ML, top-tier public universities are currently high-probability targets.</p>
+<button class="mt-auto w-full py-3 rounded-xl bg-primary/10 text-primary font-bold text-sm hover:bg-primary hover:text-on-primary transition-all">Explore Trajectory</button>
+</div>
+</div>
+</section>
+<!-- Insight Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+<!-- Admission Probability -->
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10 relative group hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-label text-[10px] uppercase tracking-widest">Admission Prob.</span>
+<span class="material-symbols-outlined text-tertiary text-sm">trending_up</span>
+</div>
+<div class="flex items-end gap-2 mb-4">
+<span class="text-3xl font-bold font-headline">84%</span>
+<span class="text-xs text-tertiary mb-1">+2.4%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-tertiary h-full w-[84%] rounded-full"></div>
+</div>
+</div>
+<!-- ROI Prediction -->
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10 relative group hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-label text-[10px] uppercase tracking-widest">ROI Prediction</span>
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+</div>
+<div class="flex items-end gap-2 mb-2">
+<span class="text-3xl font-bold font-headline">2.8x</span>
+<span class="text-xs text-on-surface-variant mb-1">5yr yield</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-8 w-full flex items-end gap-1">
+<div class="bg-primary/20 h-[30%] w-full rounded-t-sm"></div>
+<div class="bg-primary/20 h-[50%] w-full rounded-t-sm"></div>
+<div class="bg-primary/40 h-[40%] w-full rounded-t-sm"></div>
+<div class="bg-primary/60 h-[70%] w-full rounded-t-sm"></div>
+<div class="bg-primary h-full w-full rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Loan Eligibility -->
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10 relative group hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-label text-[10px] uppercase tracking-widest">Loan Score</span>
+<span class="material-symbols-outlined text-secondary text-sm">verified</span>
+</div>
+<div class="flex items-end gap-2 mb-4">
+<span class="text-3xl font-bold font-headline">780</span>
+<span class="text-xs text-secondary mb-1">Excellent</span>
+</div>
+<p class="text-[10px] text-on-surface-variant/70 leading-tight">Pre-approved for up to $65k with partner banks at 8.2% APR.</p>
+</div>
+<!-- Profile Strength -->
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10 relative group hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-label text-[10px] uppercase tracking-widest">Profile Strength</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">shield_person</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-bold font-headline">Tier 1</span>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-primary flex items-center justify-center text-[10px] text-on-primary font-bold">GRE</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-secondary flex items-center justify-center text-[10px] text-on-secondary font-bold">GPA</div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Modules & University Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+<!-- Universities List -->
+<div class="lg:col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold font-headline">Top University Matches</h2>
+<button class="text-primary text-sm font-medium hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Uni Card 1 -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center gap-6 border border-outline-variant/10 hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-xl bg-white p-2 flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="minimalist official logo of a prestigious technical university in white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmOqmJCV19gNE6KvZjPUDxbgD8tXvy6lYD9q7QbWmMrOI5Kwh3GuDnuHwcXQsBokJQYxkk37T664V9Nn3lAyC1nzLLOJFd3LnrNyiFB94FtPXHVOOUBS2qM9EZL2hH8sNFthwcxLe-YH9G10DEXV1iZ1FFCL4wPlkffzbYA1lmffD-0yhXHOD-kjpT06I3_EIIevroSDOaymwColbHDGlL55xZUs0j-YVqKvxqdGj5R3zO7OpK9wgTq_mGjYmzosS_49tmDbi1E_o"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-bold text-lg">Georgia Institute of Technology</h4>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container text-[10px] font-bold">96% MATCH</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span>USA</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">workspace_premium</span>QS #38</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant mb-1">Annual Tuition</p>
+<p class="font-bold">$33,750</p>
+</div>
+<button class="p-3 rounded-full hover:bg-primary/20 text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Uni Card 2 -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center gap-6 border border-outline-variant/10 hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-xl bg-white p-2 flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="minimalist architectural icon for a major university with a clean crest design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdH4np_r4x3xq8ERYf-_TuODlik3lofvCWQ82e-gqjZEV0GJpjABZPOmTuU3XEvQ8ejRT5VQZcfNDOZfw6KVAPMAajhqM9qJ2sccxF7l0_ro7JI0JXlj8VKBjL_tsWn-b9RKyoQYmJ66Og_Uy3eYUvhPPZjwwbp326lXgQcMgXOWfdHooRgeJcJvTn7uA3teuGW-KUsnpqiOrNqzCzj_vPKh_F9m94453eA3EMKEpdnOKv15KsOuLYXe3ZINYoEGtYVegyXkx3Qbk"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-bold text-lg">Carnegie Mellon University</h4>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">89% MATCH</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span>USA</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">workspace_premium</span>QS #52</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant mb-1">Annual Tuition</p>
+<p class="font-bold">$48,200</p>
+</div>
+<button class="p-3 rounded-full hover:bg-primary/20 text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Uni Card 3 -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center gap-6 border border-outline-variant/10 hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-xl bg-white p-2 flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="modern crest or logo for a global education institution with bold typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6-3f9KMLmncAEL1n8LlCeNFIqKNs68feqYBBlAAISgKHWgba_15Y_yO8qZGfwfRaZMYu8gztQLDVFxZDd9-ujGks19cMPw3XGnDEHUuRGiIUbb5DS5FCM6VXluh8RS98xL_06SQeo6OIFUGxeQTpLV8HH9Lkx5aPStv8AucySb8TuBPXPCg8PzCeDJDN6eOTw28AKbhDMe65JTqxNsPs5Td-e23NammyApYI_Q94-hhUf8oUeTjZNee1aYk1fhgBOugwgerxrTPo"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-bold text-lg">ETH Zurich</h4>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold">82% MATCH</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span>Switzerland</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">workspace_premium</span>QS #7</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant mb-1">Annual Tuition</p>
+<p class="font-bold">$1,500</p>
+</div>
+<button class="p-3 rounded-full hover:bg-primary/20 text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- AI Sidebar Actions -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Chatbot Preview -->
+<div class="bg-surface-container-low rounded-3xl border border-outline-variant/10 overflow-hidden flex flex-col h-[380px]">
+<div class="p-5 border-b border-outline-variant/10 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="font-bold text-sm">EduVault Assistant</span>
+</div>
+<div class="flex-1 p-5 space-y-4 overflow-y-auto">
+<div class="bg-surface-container-high p-3 rounded-2xl rounded-tl-none text-xs max-w-[85%] text-on-surface-variant">
+                            Hello Anamika! I've analyzed 400+ F1 Visa interview transcripts for Georgia Tech. Want to know the most common questions?
+                        </div>
+<div class="bg-primary/10 p-3 rounded-2xl rounded-tr-none text-xs max-w-[85%] ml-auto text-primary border border-primary/20">
+                            Yes, specifically for Data Science applicants.
+                        </div>
+<div class="bg-surface-container-high p-3 rounded-2xl rounded-tl-none text-xs max-w-[85%] text-on-surface-variant">
+                            Great choice. Top 3 questions involve: 1. Why this specific curriculum? 2. Post-study plans...
+                        </div>
+</div>
+<div class="p-4 bg-background/50">
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-3 pl-4 pr-12 text-xs focus:ring-1 focus:ring-primary/30" placeholder="Ask anything..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Engagement Section -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-2xl p-4 border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xl">🔥</span>
+<span class="text-xs font-bold text-on-surface-variant">STREAK</span>
+</div>
+<p class="text-2xl font-bold">12 Days</p>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xl">💰</span>
+<span class="text-xs font-bold text-on-surface-variant">REWARDS</span>
+</div>
+<p class="text-2xl font-bold">2.4k</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Referral & Completion CTA -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-20">
+<div class="relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-primary-container to-background border border-primary/20">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold mb-2">Refer &amp; Earn Education Credits</h3>
+<p class="text-on-surface-variant text-sm mb-6 max-w-sm">Unlock premium mentorship sessions for every 3 friends who join EduVault.</p>
+<div class="flex items-center gap-4">
+<div class="bg-background/80 px-4 py-2 rounded-lg border border-outline-variant/30 text-xs font-mono">EDUA-993-PRO</div>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-full text-xs font-bold hover:shadow-lg hover:shadow-primary/20 transition-all">Copy Link</button>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] text-primary/5 select-none" style="font-variation-settings: 'FILL' 1;">group_add</span>
+</div>
+<div class="relative overflow-hidden rounded-3xl p-8 bg-surface-container-high border border-tertiary/20 flex flex-col justify-center">
+<div class="flex items-start justify-between mb-4">
+<div>
+<h3 class="text-2xl font-bold mb-2">Profile at 65%</h3>
+<p class="text-on-surface-variant text-sm max-w-xs">Complete your profile to unlock accurate scholarship and loan matches.</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-tertiary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="61.5" stroke-width="6"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold">65%</span>
+</div>
+</div>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-bold rounded-xl hover:scale-98 transition-transform">Complete Your Profile</button>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only on relevant screens) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_spark</span>
+</button>
+</body></html>

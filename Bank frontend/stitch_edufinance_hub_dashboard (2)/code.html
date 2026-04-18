@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bank Partners - EduFinance Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-fixed-variant": "#005235",
+                "surface-bright": "#f8f9fb",
+                "on-secondary-fixed": "#001b3f",
+                "surface-tint": "#0c56d0",
+                "outline-variant": "#c3c6d6",
+                "tertiary": "#004e32",
+                "secondary-container": "#0071e6",
+                "surface-container-low": "#f3f4f6",
+                "on-primary": "#ffffff",
+                "on-error-container": "#93000a",
+                "tertiary-container": "#006844",
+                "secondary-fixed-dim": "#abc7ff",
+                "on-primary-fixed": "#001848",
+                "inverse-surface": "#2e3132",
+                "on-background": "#191c1e",
+                "on-tertiary-fixed": "#002113",
+                "surface-container": "#edeef0",
+                "primary-container": "#0052cc",
+                "tertiary-fixed": "#82f9be",
+                "on-error": "#ffffff",
+                "surface-dim": "#d9dadc",
+                "on-secondary": "#ffffff",
+                "on-secondary-fixed-variant": "#004590",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-container": "#c4d2ff",
+                "primary-fixed-dim": "#b2c5ff",
+                "tertiary-fixed-dim": "#65dca4",
+                "outline": "#737685",
+                "inverse-on-surface": "#f0f1f3",
+                "on-tertiary-container": "#72e9af",
+                "primary-fixed": "#dae2ff",
+                "surface-container-high": "#e7e8ea",
+                "on-surface-variant": "#434654",
+                "surface": "#f8f9fb",
+                "surface-container-highest": "#e1e2e4",
+                "on-secondary-container": "#fefcff",
+                "error-container": "#ffdad6",
+                "on-primary-fixed-variant": "#0040a2",
+                "primary": "#003d9b",
+                "on-surface": "#191c1e",
+                "error": "#ba1a1a",
+                "background": "#f8f9fb",
+                "inverse-primary": "#b2c5ff",
+                "on-tertiary": "#ffffff",
+                "secondary": "#0059b8",
+                "secondary-fixed": "#d7e2ff",
+                "surface-variant": "#e1e2e4"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.5rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .glass-effect {
+        backdrop-filter: blur(24px);
+        background: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none flex justify-between items-center w-full px-8 h-16 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-blue-900 dark:text-white tracking-tighter">EduFinance Hub</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors font-inter tracking-tight" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 font-semibold border-b-2 border-blue-700 transition-colors font-inter tracking-tight" href="#">Bank Partners</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors font-inter tracking-tight" href="#">My Applications</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/40 w-64" placeholder="Search partners..." type="text"/>
+</div>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full ring-2 ring-surface-container" data-alt="professional portrait of a young male financial advisor in a clean office setting, soft daylight, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZXY9dkgBT0T96XFScNwBXSnSBBoVa8ty-jvGh_RGoQ_WHlp5CddxbDeyw2bOqrJuCIkRCEMAMxo-3P6YxXPYWc4NvEFoQxdrbKjI43pu-SSDXwV4m0Fcc_vSoEgF7Az9x3p8GohJuV6lTGpmFdEDNy3j3rGasNK-4ILE1IaDcBSDfSctSijM1NwlPWlS-d2wJ3664F7bF6GaLNBokKRTFT1cfq1liCLb5p-ud40gUQ65MXERpvq1PYLdom2E_9UaRi54XnLY_2_k"/>
+</div>
+</nav>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col gap-2 w-64 h-[calc(100vh-4rem)] bg-slate-50 dark:bg-slate-950 sticky top-16 left-0 pt-8 shrink-0">
+<div class="px-6 mb-6">
+<p class="text-[10px] uppercase tracking-widest font-bold text-outline mb-1">Student Portal</p>
+<p class="text-lg font-bold text-primary">EduFinance</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-6 py-3 hover:text-blue-600 dark:hover:text-blue-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-6 py-3 hover:text-blue-600 dark:hover:text-blue-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="add_chart">add_chart</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">Apply for Loan</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-6 py-3 hover:text-blue-600 dark:hover:text-blue-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">EMI Tracker</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-6 py-3 hover:text-blue-600 dark:hover:text-blue-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">My Applications</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 rounded-l-full ml-4 shadow-sm px-6 py-3 scale-98 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">Bank Partners</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-6 py-3 hover:text-blue-600 dark:hover:text-blue-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">Documents</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-6 py-3 hover:text-blue-600 dark:hover:text-blue-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="label-md uppercase tracking-wider font-semibold text-xs">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-y-auto">
+<header class="mb-12">
+<h1 class="headline-md font-bold tracking-tighter text-4xl text-on-surface mb-2">Explore Bank Partners</h1>
+<p class="text-on-surface-variant max-w-2xl">Compare 10+ premium lending partners specialized in education financing with competitive rates and fast-track approvals.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Partners Grid -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Partner Card Template -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">account_balance</span>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary px-3 py-1 rounded-full text-xs font-semibold">98% Success</span>
+</div>
+<h3 class="text-lg font-bold mb-4">Bajaj Finance</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-outline">Interest Rate</span>
+<span class="font-semibold text-on-surface">9.5% - 13.5%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Max Amount</span>
+<span class="font-semibold text-on-surface">₹50,00,000</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Approval Time</span>
+<span class="font-semibold text-tertiary">24 - 48 Hours</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-gradient-to-br from-primary to-primary-container text-on-primary py-2.5 rounded-lg font-semibold text-sm active:scale-95 transition-all">Apply Now</button>
+<button class="px-4 py-2.5 rounded-lg font-semibold text-sm text-primary hover:bg-surface-container-high transition-colors">View Details</button>
+</div>
+</div>
+<!-- Partner Card 2: Chola -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">corporate_fare</span>
+</div>
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full text-xs font-semibold">Flexible EMI</span>
+</div>
+<h3 class="text-lg font-bold mb-4">Chola Mandalam</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-outline">Interest Rate</span>
+<span class="font-semibold text-on-surface">10.2% - 14%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Max Amount</span>
+<span class="font-semibold text-on-surface">₹45,00,000</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Approval Time</span>
+<span class="font-semibold text-tertiary">3 - 5 Days</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-gradient-to-br from-primary to-primary-container text-on-primary py-2.5 rounded-lg font-semibold text-sm active:scale-95 transition-all">Apply Now</button>
+<button class="px-4 py-2.5 rounded-lg font-semibold text-sm text-primary hover:bg-surface-container-high transition-colors">View Details</button>
+</div>
+</div>
+<!-- Partner Card 3: Tata Capital -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">token</span>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary px-3 py-1 rounded-full text-xs font-semibold">Instant Approval</span>
+</div>
+<h3 class="text-lg font-bold mb-4">Tata Capital</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-outline">Interest Rate</span>
+<span class="font-semibold text-on-surface">8.9% - 12.5%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Max Amount</span>
+<span class="font-semibold text-on-surface">₹75,00,000</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Approval Time</span>
+<span class="font-semibold text-tertiary">Under 24 Hours</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-gradient-to-br from-primary to-primary-container text-on-primary py-2.5 rounded-lg font-semibold text-sm active:scale-95 transition-all">Apply Now</button>
+<button class="px-4 py-2.5 rounded-lg font-semibold text-sm text-primary hover:bg-surface-container-high transition-colors">View Details</button>
+</div>
+</div>
+<!-- Partner Card 4: ICICI -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">domain</span>
+</div>
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full text-xs font-semibold">Global Coverage</span>
+</div>
+<h3 class="text-lg font-bold mb-4">ICICI Bank</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-outline">Interest Rate</span>
+<span class="font-semibold text-on-surface">9.75% - 15%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Max Amount</span>
+<span class="font-semibold text-on-surface">₹1,00,00,000</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">Approval Time</span>
+<span class="font-semibold text-tertiary">2 - 4 Days</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-gradient-to-br from-primary to-primary-container text-on-primary py-2.5 rounded-lg font-semibold text-sm active:scale-95 transition-all">Apply Now</button>
+<button class="px-4 py-2.5 rounded-lg font-semibold text-sm text-primary hover:bg-surface-container-high transition-colors">View Details</button>
+</div>
+</div>
+<!-- Additional Partner Slots (Condensed) -->
+<div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4">
+<div class="bg-surface-container p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<span class="font-semibold text-sm">HDFC Credila</span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="font-semibold text-sm">SBI Global</span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">shield_with_heart</span>
+<span class="font-semibold text-sm">Avanse</span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="font-semibold text-sm">Auxilo</span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">currency_exchange</span>
+<span class="font-semibold text-sm">InCred</span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="font-semibold text-sm">Axis Bank</span>
+</div>
+</div>
+</div>
+<!-- Application Form Sidebar -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest rounded-2xl shadow-lg p-8 border border-primary/10">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+                            Quick Application
+                        </h2>
+<form class="space-y-6">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-outline mb-2">Select Preferred Bank</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>Tata Capital (9.5% IR)</option>
+<option>Bajaj Finance (10.2% IR)</option>
+<option>ICICI Bank (9.75% IR)</option>
+<option>HDFC Credila (10.5% IR)</option>
+</select>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="text-xs font-bold uppercase tracking-wider text-outline">Loan Amount</label>
+<span class="text-primary font-bold">₹25,00,000</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="10000000" min="500000" step="100000" type="range"/>
+<div class="flex justify-between text-[10px] text-outline mt-2">
+<span>₹5L</span>
+<span>₹1Cr</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-outline mb-2">Repayment Tenure</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 border border-primary text-primary rounded-lg text-sm font-semibold bg-primary/5" type="button">5 Yrs</button>
+<button class="py-2 border border-outline-variant text-on-surface-variant rounded-lg text-sm hover:bg-surface-container-high" type="button">10 Yrs</button>
+<button class="py-2 border border-outline-variant text-on-surface-variant rounded-lg text-sm hover:bg-surface-container-high" type="button">15 Yrs</button>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-outline mb-2">Required Documents</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 text-center hover:border-primary/40 transition-colors cursor-pointer bg-surface-container-low/30">
+<span class="material-symbols-outlined text-outline text-3xl mb-2">cloud_upload</span>
+<p class="text-xs text-on-surface-variant">Upload PAN &amp; Aadhar (PDF/JPG)</p>
+<p class="text-[10px] text-outline mt-1">Maximum file size: 10MB</p>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-4 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:translate-y-[-2px] transition-all">
+                                Generate Pre-Approval
+                            </button>
+</form>
+</div>
+<!-- Bank Policy Accordion -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="p-4 bg-surface-container-high flex justify-between items-center cursor-pointer">
+<h4 class="font-bold text-sm">Standard Bank Policy</h4>
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+<p class="text-xs text-on-surface-variant">Moratorium period available up to 12 months after course completion.</p>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+<p class="text-xs text-on-surface-variant">Zero processing fee for premier institutions (Group A).</p>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+<p class="text-xs text-on-surface-variant">Tax benefits under Section 80E of Income Tax Act.</p>
+</div>
+</div>
+</div>
+<!-- Trust Banner -->
+<div class="relative overflow-hidden rounded-2xl h-40 flex items-end p-6 group">
+<img alt="Trust and Security" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern high-rise office building reflection in glass, blue tones, professional atmosphere, financial district morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdGUd4BPLGBVZBplDGvDOHBHCldBJuG1t3MoKNhPNKN29JHOhob270NvQaQ0kUY0a5Qlkeb0Gu1ZpFllTZbeKVqUza-vJiDBk0OICg_AwnTEX2HacvwnywJlL9ldecUgQotw5-lJDKC4cu145jKCu3nImC7bDJiIzm1mL8CptVIlDp0aXykL4pI6CN7n26gkHa4Xp_JPg3HSk6OCupsbPjsEO4qK1cJiWf-0ye_obNBlqW8bULnD6x6XfSmx9VYlXlJEIPRe8AKMo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
+<div class="relative z-10">
+<p class="text-on-primary font-bold text-lg leading-tight">Secured by 256-bit AES Encryption</p>
+<p class="text-on-primary-container text-xs opacity-80">Your data privacy is our top priority.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg flex justify-around items-center h-16 z-50 border-t border-outline-variant/10">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="text-[10px] font-bold">BANKS</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] font-bold">FILES</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">PROFILE</span>
+</button>
+</nav>
+<script>
+  document.querySelectorAll('a[href="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      event.preventDefault();
+      const label = (anchor.textContent || "").toLowerCase();
+      if (label.includes("login")) window.location.href = "../../frontend/login.html";
+      else if (label.includes("register") || label.includes("account")) window.location.href = "../../frontend/register.html";
+      else window.location.href = "../../frontend/dashboard.html";
+    });
+  });
+</script>
+</body></html>

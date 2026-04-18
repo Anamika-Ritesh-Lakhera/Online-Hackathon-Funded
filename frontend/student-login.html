@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-field {
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.2);
+        }
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl p-12 w-full max-w-md animate-slide-up">
+        <!-- Logo Section -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl mb-6 shadow-2xl">
+                <span class="material-symbols-outlined text-white text-4xl">school</span>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Student Portal</h1>
+            <p class="text-gray-600 mb-8">Empowering education through smart financing</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="studentLoginForm" class="space-y-6">
+            <!-- Email Field -->
+            <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-3">
+                    <span class="material-symbols-outlined mr-2 text-blue-600">mail</span>
+                    Email Address
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    class="input-field w-full px-4 py-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    placeholder="student@university.edu"
+                >
+            </div>
+
+            <!-- Password Field -->
+            <div>
+                <label for="password" class="block text-sm font-semibold text-gray-700 mb-3">
+                    <span class="material-symbols-outlined mr-2 text-blue-600">lock</span>
+                    Password
+                </label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required
+                        class="input-field w-full px-4 py-4 pr-12 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                        placeholder="Enter your secure password"
+                    >
+                    <button 
+                        type="button" 
+                        id="togglePassword"
+                        class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                    >
+                        <span class="material-symbols-outlined" id="eyeIcon">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="flex items-center justify-between">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    <span class="ml-3 text-xl font-bold text-gray-900">FundEd</span>Remember me for 30 days</span>
+                </label>
+                <a href="#" class="text-sm font-semibold text-blue-600 hover:text-blue-700">Forgot password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button 
+                type="submit" 
+                class="btn-primary w-full py-4 px-6 rounded-xl text-white font-semibold text-lg shadow-lg"
+            >
+                <span class="flex items-center justify-center">
+                    <span class="material-symbols-outlined mr-2">login</span>
+                    Sign In to Student Portal
+                </span>
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-white text-gray-500 font-medium">OR CONTINUE WITH</span>
+            </div>
+        </div>
+
+        <!-- Social Login -->
+        <div class="grid grid-cols-2 gap-4">
+            <button type="button" class="w-full flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-sm">
+                <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.57-1.29-1.48-1.48H18V4.48c0-.91.65-1.48-1.48-1.48H9.44c-.91 0-1.48.57-1.48 1.48v6.71H6.72c-.88 0-1.43.57-1.43 1.43v6.72c0 .88.57 1.43 1.43h3.44v3.44c0 .88.57 1.43 1.43h3.44c.88 0 1.43-.57 1.43-1.43v-3.44h3.44c.88 0 1.43.57 1.43 1.43v3.44c0 .88-.57 1.48-1.48 1.48h3.44c.88 0 1.48-.57 1.48-1.48V12.25c0 .78.57 1.29 1.48 1.48z"/>
+                </svg>
+                <span class="text-gray-700 font-medium">Google</span>
+            </button>
+            <button type="button" class="w-full flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-sm">
+                <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 1.24H9.53c-.88 0-1.58.7-1.58 1.58v3.5c0 .83.7 1.58 1.58h5.18c.88 0 1.58-.7 1.58v-3.5c0-.83-.7-1.58-1.58H9.53c-.88 0-1.58.7-1.58 1.58v3.5c0 .83.7 1.58 1.58h5.18c.88 0 1.58-.7 1.58 1.58v-3.5c0-.83-.7-1.58-1.58H9.53c-.88 0-1.58.7-1.58 1.58v3.5c0 .83.7 1.58 1.58h5.18c.88 0 1.58-.7 1.58 1.58z"/>
+                </svg>
+                <span class="text-gray-700 font-medium">Apple ID</span>
+            </button>
+        </div>
+
+        <!-- Register Link -->
+        <div class="text-center mt-8">
+            <p class="text-gray-600">
+                New to FundEd? 
+                <a href="student-register.html" class="font-semibold text-blue-600 hover:text-blue-700">Create Account</a>
+            </p>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center mt-6">
+            <a href="index-new.html" class="text-gray-500 hover:text-gray-700 font-medium flex items-center justify-center">
+                <span class="material-symbols-outlined mr-2">arrow_back</span>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggle
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+        });
+
+        // Form submission
+        document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Validation
+            if (!email || !password) {
+                showNotification('Please enter both email and password', 'error');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            // Store user data
+            const userData = {
+                email: email,
+                name: email.split('@')[0] || 'Student',
+                loginTime: new Date().toISOString(),
+                sessionId: generateSessionId(),
+                userType: 'student'
+            };
+            
+            localStorage.setItem('vf_user', JSON.stringify(userData));
+            
+            showNotification('Login successful! Redirecting to dashboard...', 'success');
+            
+            // Redirect to dashboard
+            setTimeout(() => {
+                window.location.href = 'student-dashboard.html';
+            }, 1500);
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function generateSessionId() {
+            return 'sess_' + Math.random().toString(36).substr(2, 16);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotification = document.querySelector('.notification-toast');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification-toast fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-slide-up`;
+            
+            if (type === 'error') {
+                notification.classList.add('bg-red-500', 'text-white');
+            } else if (type === 'success') {
+                notification.classList.add('bg-green-500', 'text-white');
+            } else {
+                notification.classList.add('bg-blue-500', 'text-white');
+            }
+
+            const icon = type === 'error' ? 'error' : type === 'success' ? 'check_circle' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const existingUser = localStorage.getItem('vf_user');
+            if (existingUser) {
+                const userData = JSON.parse(existingUser);
+                if (userData.userType === 'student') {
+                    window.location.href = 'student-dashboard.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

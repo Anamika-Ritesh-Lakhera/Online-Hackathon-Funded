@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>University &amp; Study Info | Fluid Architect</title>
+<!-- Google Fonts: Manrope for Headlines, Inter for Body -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#00201a",
+                    "on-primary-container": "#8690ee",
+                    "secondary-fixed": "#68fadd",
+                    "tertiary-fixed": "#d9e2ff",
+                    "inverse-on-surface": "#f1efff",
+                    "surface-container": "#edecff",
+                    "outline": "#767683",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bdc2ff",
+                    "background": "#fbf8ff",
+                    "surface-variant": "#e0e0ff",
+                    "tertiary-container": "#002c6d",
+                    "surface-dim": "#d5d7ff",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "primary-fixed": "#e0e0ff",
+                    "secondary-fixed-dim": "#44ddc1",
+                    "on-tertiary-fixed-variant": "#00429b",
+                    "on-tertiary-fixed": "#001945",
+                    "outline-variant": "#c6c5d4",
+                    "on-surface": "#000767",
+                    "on-secondary-fixed-variant": "#005145",
+                    "surface-tint": "#4c56af",
+                    "on-secondary-container": "#007261",
+                    "primary": "#000666",
+                    "surface-container-high": "#e6e6ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "inverse-surface": "#1b247f",
+                    "on-tertiary-container": "#6294ff",
+                    "surface-container-low": "#f4f2ff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#000767",
+                    "primary-container": "#1a237e",
+                    "surface": "#fbf8ff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#000767",
+                    "tertiary-fixed-dim": "#b0c6ff",
+                    "secondary-container": "#68fadd",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e0e0ff",
+                    "surface-bright": "#fbf8ff",
+                    "on-primary-fixed-variant": "#343d96",
+                    "tertiary": "#001943",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#006b5c",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 z-50 w-full flex justify-between items-center px-8 py-4 bg-white/80 dark:bg-[#000767]/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="text-xl font-black font-headline text-[#000666] dark:text-[#fbf8ff] tracking-tighter">
+            Fluid Architect
+        </div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#000767]/70 dark:text-[#fbf8ff]/70 font-inter text-sm font-medium hover:text-[#006b5c] transition-colors" href="dashboard.html">Dashboard</a>
+<a class="text-[#006b5c] dark:text-[#68fadd] font-bold font-inter text-sm transition-colors" href="student-info.html">Profile Setup</a>
+<a class="text-[#000767]/70 dark:text-[#fbf8ff]/70 font-inter text-sm font-medium hover:text-[#006b5c] transition-colors" href="feedback.html">Support</a>
+</nav>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#000666]/70 cursor-pointer p-2 rounded-full hover:bg-surface-container transition-all" onclick="window.location.href='feedback.html'">help_outline</span>
+<span class="material-symbols-outlined text-[#000666]/70 cursor-pointer p-2 rounded-full hover:bg-surface-container transition-all">notifications</span>
+<span class="material-symbols-outlined text-[#000666] cursor-pointer p-2 rounded-full bg-surface-container-high transition-all" onclick="window.location.href='login.html'" title="Logout">logout</span>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-20">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-24 pb-8 h-screen w-72 rounded-r-3xl overflow-hidden bg-[#fbf8ff] dark:bg-[#000767] shadow-[32px_0_64px_rgba(0,7,103,0.04)] z-40">
+<div class="px-8 mb-10">
+<h2 class="text-lg font-headline font-bold text-[#000666] dark:text-[#fbf8ff]">Profile Setup</h2>
+<div class="mt-2 flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[65%] bg-secondary rounded-full"></div>
+</div>
+<span class="text-xs font-semibold text-secondary">65%</span>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Personal Details (Completed) -->
+<a class="flex items-center gap-4 px-8 py-4 text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:bg-[#1a237e]/5 transition-all duration-300 font-inter text-sm font-medium cursor-pointer" href="student-info.html">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    Student Profile
+                </a>
+<!-- Education (Active) -->
+<a class="flex items-center gap-4 px-8 py-4 text-[#006b5c] dark:text-[#68fadd] font-bold border-r-4 border-[#006b5c] dark:border-[#68fadd] bg-[#006b5c]/5 font-inter text-sm translate-x-1 transition-transform cursor-pointer" href="university-info.html">
+<span class="material-symbols-outlined">school</span>
+                    Education
+                </a>
+<!-- Financial Profile -->
+<a class="flex items-center gap-4 px-8 py-4 text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:bg-[#1a237e]/5 transition-all duration-300 font-inter text-sm font-medium cursor-pointer" href="financial-conditions.html">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                    Financial Details
+                </a>
+<!-- Career Goals -->
+<a class="flex items-center gap-4 px-8 py-4 text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:bg-[#1a237e]/5 transition-all duration-300 font-inter text-sm font-medium cursor-pointer" href="career-goals.html">
+<span class="material-symbols-outlined">work</span>
+                    Career Goals
+                </a>
+<!-- Future Goals -->
+<a class="flex items-center gap-4 px-8 py-4 text-[#000767]/50 dark:text-[#fbf8ff]/50 hover:bg-[#1a237e]/5 transition-all duration-300 font-inter text-sm font-medium cursor-pointer" href="set-goal.html">
+<span class="material-symbols-outlined">rocket_launch</span>
+                    Future Goals
+                </a>
+</nav>
+<div class="px-8 mt-auto">
+<div class="p-4 rounded-xl bg-surface-container-low text-xs text-on-surface-variant leading-relaxed">
+<p class="font-semibold mb-1 text-primary">Security Verified</p>
+                    Data is encrypted using bank-level AES-256 protocols.
+                </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72 px-12 py-12">
+<div class="max-w-5xl mx-auto grid grid-cols-12 gap-12">
+<!-- Form Section -->
+<section class="col-span-12 lg:col-span-8">
+<div class="mb-10">
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold tracking-wider mb-4">STEP 2 OF 5</span>
+<h1 class="text-4xl font-headline font-extrabold text-primary tracking-tight mb-3">University &amp; Study Info</h1>
+<p class="text-body-lg text-on-surface-variant leading-relaxed max-w-xl">
+                            Provide your current academic standing. This information helps us curate specialized financial aid and student loan options tailored to your degree path.
+                        </p>
+</div>
+<div class="space-y-8">
+<!-- University Name -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">University Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-secondary transition-colors">school</span>
+<input class="w-full pl-12 pr-6 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/20 focus:bg-surface-container-lowest transition-all text-on-surface font-medium placeholder:text-outline-variant" placeholder="e.g. Stanford University" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Degree / Major -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">Degree / Major</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-secondary transition-colors">description</span>
+<input class="w-full pl-12 pr-6 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/20 focus:bg-surface-container-lowest transition-all text-on-surface font-medium placeholder:text-outline-variant" placeholder="e.g. Computer Science" type="text"/>
+</div>
+</div>
+<!-- Current Year of Study -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">Current Year of Study</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-secondary transition-colors">event_repeat</span>
+<select class="w-full pl-12 pr-6 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/20 focus:bg-surface-container-lowest appearance-none transition-all text-on-surface font-medium">
+<option>Freshman (Year 1)</option>
+<option>Sophomore (Year 2)</option>
+<option selected="">Junior (Year 3)</option>
+<option>Senior (Year 4)</option>
+<option>Graduate / Ph.D.</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- GPA and Academic Achievement -->
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">Cumulative GPA</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-secondary transition-colors">grade</span>
+<input class="w-full pl-12 pr-6 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-secondary/20 focus:bg-surface-container-lowest transition-all text-on-surface font-medium placeholder:text-outline-variant" max="4.0" min="0" placeholder="e.g. 3.85" step="0.01" type="number"/>
+</div>
+</div>
+<div class="flex items-center pt-8">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="text-sm font-medium text-on-surface-variant group-hover:text-primary transition-colors">I am a transfer student</span>
+</label>
+</div>
+</div>
+<!-- Fields of Interest -->
+<div class="space-y-4 pt-4 border-t border-surface-variant">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">Academic & Technical Fields of Interest <span class="font-normal text-xs">(Select all that apply)</span></label>
+<div class="flex flex-wrap gap-3">
+<label class="cursor-pointer">
+<input type="checkbox" class="peer hidden" checked />
+<div class="px-4 py-2 rounded-xl text-sm font-semibold text-primary bg-surface-container-high border border-transparent peer-checked:bg-secondary/10 peer-checked:border-secondary transition-all">Machine Learning</div>
+</label>
+<label class="cursor-pointer">
+<input type="checkbox" class="peer hidden" />
+<div class="px-4 py-2 rounded-xl text-sm font-semibold text-primary bg-surface-container-high border border-transparent peer-checked:bg-secondary/10 peer-checked:border-secondary transition-all">Cybersecurity</div>
+</label>
+<label class="cursor-pointer">
+<input type="checkbox" class="peer hidden" checked />
+<div class="px-4 py-2 rounded-xl text-sm font-semibold text-primary bg-surface-container-high border border-transparent peer-checked:bg-secondary/10 peer-checked:border-secondary transition-all">Quantitative Finance</div>
+</label>
+<label class="cursor-pointer">
+<input type="checkbox" class="peer hidden" />
+<div class="px-4 py-2 rounded-xl text-sm font-semibold text-primary bg-surface-container-high border border-transparent peer-checked:bg-secondary/10 peer-checked:border-secondary transition-all">Data Science</div>
+</label>
+<label class="cursor-pointer">
+<input type="checkbox" class="peer hidden" />
+<div class="px-4 py-2 rounded-xl text-sm font-semibold text-primary bg-surface-container-high border border-transparent peer-checked:bg-secondary/10 peer-checked:border-secondary transition-all">Web3 & Blockchain</div>
+</label>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-between pt-10">
+<button class="px-8 py-4 rounded-xl text-primary font-bold hover:bg-surface-container transition-all flex items-center gap-2" onclick="window.location.href='student-info.html'">
+<span class="material-symbols-outlined">arrow_back</span>
+                                Previous Step
+                            </button>
+<button class="px-10 py-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-bold shadow-lg shadow-primary/10 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-3" onclick="window.location.href='financial-conditions.html'">
+                                Save &amp; Continue
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Sidebar Context Column -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Quick Tip Card -->
+<div class="p-8 rounded-3xl bg-surface-container-low shadow-[0_32px_64px_rgba(0,7,103,0.04)] relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary-fixed/20 rounded-full blur-3xl group-hover:bg-secondary-fixed/40 transition-all"></div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h3 class="text-xl font-headline font-extrabold text-primary mb-3">Quick Tip: GPA Benefits</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                            High academic performance can unlock merit-based interest rate reductions. Tracking your progress ensures you're eligible for the most competitive financial products available.
+                        </p>
+<div class="p-4 rounded-xl bg-surface-container-lowest border-none flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim shrink-0">info</span>
+<p class="text-xs font-medium text-on-surface-variant">Students with a GPA above 3.5 save an average of $2,400 over the life of their loan.</p>
+</div>
+</div>
+<!-- Visual Context Card -->
+<div class="rounded-3xl overflow-hidden shadow-sm relative group aspect-[4/3] bg-primary">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="modern minimalist university library interior with large glass windows and sunlight streaming through onto studying students" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB1IJwopsp5FullBrCyo0FrzT6APhaMYaIBYb1hwm_7QgQqVRzLjryncIJIvWeYwGUpg3mbFsh-UFf9FqCVR6lJ2uw3NX7EebjMF7VNowKaXy11Ryszf0D1Z1DwhsEV5Wjzt12X-EVRx3IB8zlFbmugwgFuTlautnTZxEEdTttLS3-OAcKUbqLuK-ajan5eu2PJiNRzwj5oJBJRyCBNsIZTLwsBTJln4pfQU5D-eW4LKpikQMr_lwJ73FxI7HyyzW6qhQzopSt3Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent flex flex-col justify-end p-8">
+<div class="flex items-center gap-2 text-secondary-fixed mb-2">
+<span class="material-symbols-outlined text-sm">security</span>
+<span class="text-[10px] font-bold tracking-widest uppercase">Verified Institution</span>
+</div>
+<h4 class="text-white font-headline font-bold text-lg">95% Institutional Match</h4>
+<p class="text-white/70 text-xs mt-1">We automatically verify your enrollment details with your Registrar office.</p>
+</div>
+</div>
+<!-- Help Widget -->
+<div class="p-6 rounded-2xl bg-surface-container flex items-center justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-primary leading-none">Need assistance?</h5>
+<p class="text-xs text-on-surface-variant mt-1">Chat with a student advisor</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 -z-10 w-[600px] h-[600px] bg-secondary-fixed/5 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-primary-container/5 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2"></div>
+<script src="app.js"></script>
+</body></html>

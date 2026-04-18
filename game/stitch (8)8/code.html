@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TradeVerse Game Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#0b5800",
+                        "surface-bright": "#262c36",
+                        "primary-fixed": "#00e3fd",
+                        "primary": "#81ecff",
+                        "on-surface-variant": "#a8abb3",
+                        "error-dim": "#d7383b",
+                        "surface-dim": "#0a0e14",
+                        "secondary-fixed-dim": "#ebadff",
+                        "on-tertiary-fixed": "#064200",
+                        "on-surface": "#f1f3fc",
+                        "primary-fixed-dim": "#00d4ec",
+                        "secondary-container": "#6e208c",
+                        "on-background": "#f1f3fc",
+                        "secondary": "#dd8bfb",
+                        "on-primary-fixed": "#003840",
+                        "inverse-on-surface": "#51555d",
+                        "on-primary": "#005762",
+                        "on-secondary": "#4c0068",
+                        "secondary-fixed": "#f2c1ff",
+                        "primary-container": "#00e3fd",
+                        "tertiary": "#8eff71",
+                        "primary-dim": "#00d4ec",
+                        "tertiary-dim": "#2be800",
+                        "on-error": "#490006",
+                        "inverse-surface": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#792c97",
+                        "background": "#0a0e14",
+                        "on-primary-container": "#004d57",
+                        "on-error-container": "#ffa8a3",
+                        "tertiary-fixed": "#2ff801",
+                        "on-secondary-container": "#f1bfff",
+                        "outline": "#72757d",
+                        "error": "#ff716c",
+                        "tertiary-fixed-dim": "#2be800",
+                        "error-container": "#9f0519",
+                        "on-primary-fixed-variant": "#005762",
+                        "surface-container-highest": "#20262f",
+                        "surface": "#0a0e14",
+                        "surface-container-low": "#0f141a",
+                        "surface-container": "#151a21",
+                        "outline-variant": "#44484f",
+                        "on-tertiary-fixed-variant": "#0d6200",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-high": "#1b2028",
+                        "secondary-dim": "#ce7eec",
+                        "on-secondary-fixed": "#580078",
+                        "on-tertiary": "#0d6100",
+                        "inverse-primary": "#006976",
+                        "surface-tint": "#81ecff",
+                        "tertiary-container": "#2ff801",
+                        "surface-variant": "#20262f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #0a0e14; }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel { backdrop-filter: blur(24px); }
+        .text-gradient-primary { background: linear-gradient(135deg, #81ecff 0%, #00e3fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-gradient-primary { background: linear-gradient(135deg, #81ecff 0%, #00e3fd 100%); }
+        .glow-cyan { box-shadow: 0 0 20px rgba(0, 227, 253, 0.25); }
+        .glow-tertiary { box-shadow: 0 0 15px rgba(47, 248, 1, 0.3); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-white/10 bg-slate-900/60 backdrop-blur-xl shadow-[0_0_40px_rgba(0,229,255,0.08)] flex flex-col py-8 px-4 z-50">
+<div class="mb-12 px-2">
+<span class="text-2xl font-bold bg-gradient-to-br from-cyan-400 to-cyan-600 bg-clip-text text-transparent font-headline">TradeVerse</span>
+<div class="flex items-center gap-3 mt-8 p-2 rounded-xl bg-white/5 border border-white/5">
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed" data-alt="Cyberpunk style digital avatar profile picture with neon highlights and futuristic visor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjdcV_P139eKAzOrc_D-xYBFBXFDqB2r_-U4k-6ftZB8_rWZB6jOaA0IETiWZ3ANoRiFdkmgqIYpfdsdkC-IK51kLCG770VnkwCDHjwWUenvGdD4GK3TU6jDVcVQ-f9YX-q1seciwQ0VbosekHeAoNUUdCghDAl2MsKtXHSPCU0-918K_GnUJt6bSyApsq96X3-oSPbih7hzzow_nGm2EZvkGwFnNK3t1tKxjCOaIQc0MCbV1h4PUi74PLtqliVxlHO1Zy9z7DX9yx"/>
+<div>
+<p class="text-on-surface font-bold text-sm">Level 42 Elite</p>
+<p class="text-on-surface-variant text-[10px] uppercase tracking-wider">Active Participant</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 p-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-headline text-sm tracking-tight">Home</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined">candlestick_chart</span>
+<span class="font-headline text-sm tracking-tight">Trade</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-cyan-400 border-r-2 border-cyan-400 font-bold bg-cyan-400/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-headline text-sm tracking-tight">Game Hub</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-headline text-sm tracking-tight">Profile</span>
+</a>
+</nav>
+<button class="mt-auto bg-gradient-primary text-on-primary-fixed py-3 px-4 rounded-xl font-headline font-bold text-sm flex items-center justify-center gap-2 glow-cyan scale-98 active:opacity-80 transition-all">
+            Trade Now
+            <span class="material-symbols-outlined text-sm">trending_up</span>
+</button>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 z-40 bg-slate-950/40 backdrop-blur-md flex items-center justify-between px-8 w-full border-b border-white/5">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-cyan-400/50 text-on-surface" placeholder="Search Missions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end">
+<span class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter">XP Earned</span>
+<span class="text-primary-fixed font-headline font-bold">12,450</span>
+</div>
+<button class="bg-surface-container-high border border-primary/20 px-4 py-2 rounded-full text-xs font-headline font-bold text-primary hover:bg-primary/10 transition-colors">
+                    Connect Wallet
+                </button>
+</div>
+<div class="flex items-center gap-3 border-l border-white/10 pl-6">
+<button class="text-slate-300 hover:text-cyan-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-slate-300 hover:text-cyan-300 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 left-64 h-8 z-50 bg-slate-950/80 flex items-center px-8 gap-6">
+<span class="font-['Manrope'] text-[10px] uppercase tracking-widest text-cyan-500">System Status: Operational</span>
+<span class="font-['Manrope'] text-[10px] uppercase tracking-widest text-slate-500">Market Connectivity: 14ms</span>
+<span class="font-['Manrope'] text-[10px] uppercase tracking-widest text-slate-500">Live Feed: Active</span>
+</footer>
+<!-- Main Content -->
+<main class="ml-64 pt-16 pb-12 px-8 overflow-y-auto min-h-screen">
+<div class="max-w-7xl mx-auto py-8">
+<!-- Season Pass Section -->
+<section class="mb-12">
+<div class="flex items-end justify-between mb-4">
+<div>
+<h1 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-1">Season 04: Neon Horizon</h1>
+<p class="text-on-surface-variant font-label text-sm">24 days remaining in the current cycle</p>
+</div>
+<div class="text-right">
+<span class="text-label-md text-on-surface-variant uppercase tracking-widest text-xs">Tier progress</span>
+<p class="text-2xl font-headline font-bold text-primary-fixed">Tier 68 <span class="text-on-surface-variant text-sm font-normal">/ 100</span></p>
+</div>
+</div>
+<div class="relative h-4 bg-surface-container-highest rounded-full overflow-hidden p-0.5 border border-white/5">
+<div class="h-full bg-gradient-primary rounded-full relative glow-cyan" style="width: 68%;">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.3)_50%,transparent_100%)] animate-pulse"></div>
+</div>
+</div>
+<div class="flex justify-between mt-3 px-2">
+<span class="text-[10px] text-primary/60 font-bold uppercase">Reward at Tier 70: Elite Badge</span>
+<span class="text-[10px] text-secondary font-bold uppercase">Premium Pass Active</span>
+</div>
+</section>
+<!-- Main Dashboard Grid -->
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- Left Column: Missions & Leaderboard -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Leaderboard Podium -->
+<div class="bg-surface-container rounded-xl p-8 border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 blur-[80px] rounded-full"></div>
+<h2 class="text-xl font-headline font-bold text-on-surface mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">leaderboard</span>
+                            Daily Top Performers
+                        </h2>
+<div class="flex items-end justify-center gap-4 pt-12 pb-4">
+<!-- 2nd Place -->
+<div class="flex flex-col items-center group">
+<div class="relative mb-4">
+<img alt="Rank 2" class="w-16 h-16 rounded-full border-2 border-slate-400 group-hover:scale-110 transition-transform" data-alt="Profile portrait of a digital runner in a city landscape with silver metallic armor and neon blue eyes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0QcrUd9vWD323CoTy-Lpy8CKetx7u9v5hxvhjQXS8msLdF3slJI14X4n8pmwEBhqEdVed3ZSYw_fUO3-G8VZp7ifAZ9zRL2THVNKq7y4n0X_9FPgPPvuvot8RiR-shXhy81k7Cvk9gz6zuyiEJv3W7ATyMMh8bJMORbCGmsl9aiw9Q6_9hSDjLOyyAsNC6cndnAQIFGsSDsYzGlL7sjesAMNwCRPSZAQFU5x5jwFQ6DRKYH0a342j-0DxTN7nTWVPVVa3MwNYvisy"/>
+<div class="absolute -bottom-2 -right-2 bg-slate-400 text-on-primary-fixed text-[10px] font-bold px-1.5 py-0.5 rounded-full">2nd</div>
+</div>
+<p class="font-headline font-bold text-sm text-on-surface">ViperX</p>
+<p class="text-xs text-on-surface-variant mb-4">8,920 XP</p>
+<div class="w-24 h-24 bg-surface-container-high rounded-t-xl border-x border-t border-white/10 flex items-center justify-center">
+<span class="text-slate-500 font-bold text-2xl">2</span>
+</div>
+</div>
+<!-- 1st Place -->
+<div class="flex flex-col items-center group z-10 -translate-y-4">
+<div class="relative mb-4">
+<div class="absolute -inset-2 bg-primary/20 blur-xl rounded-full"></div>
+<img alt="Rank 1" class="w-20 h-20 rounded-full border-4 border-primary-fixed relative group-hover:scale-110 transition-transform" data-alt="Futuristic cyborg warrior portrait with glowing gold elements and crown-like headpiece on deep black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7fIvPucRFl13O4x-AlXzxvhTdCORbOs8_tnp7dci25mGcmTOJ9M19BShRXXWPruY8ckiHvBNBGSbR3wzOiKsOJCQMd_v4-up62pDT1BY7Ey53XmLbe1d0HyOqrMPDzAb_c8a0ZQZKPYrU8ZuNv6OTCM-vz-z_Kel-mobxOQzdx0P8YKNFPBX0eijs7jINtHvn3I1IySBxR6vi3lf8srdYps24y7PPsYlCcljNB4sIP4NofmAO3skHhhtPR8s1_FEGkByV73bkEdtX"/>
+<div class="absolute -bottom-2 -right-2 bg-primary-fixed text-on-primary-fixed text-xs font-bold px-2 py-0.5 rounded-full shadow-lg">1st</div>
+</div>
+<p class="font-headline font-bold text-lg text-primary-fixed">NeoTrader</p>
+<p class="text-xs text-on-surface-variant mb-4">12,450 XP</p>
+<div class="w-32 h-40 bg-surface-container-highest rounded-t-xl border-x border-t border-primary/20 flex items-center justify-center shadow-[0_-10px_30px_rgba(129,236,255,0.1)]">
+<span class="text-primary-fixed font-bold text-5xl">1</span>
+</div>
+</div>
+<!-- 3rd Place -->
+<div class="flex flex-col items-center group">
+<div class="relative mb-4">
+<img alt="Rank 3" class="w-16 h-16 rounded-full border-2 border-orange-400 group-hover:scale-110 transition-transform" data-alt="Cyberpunk character profile with orange tinted glasses and mechanical facial augmentations in a hazy environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqkmk31pjkEhuO0d4izUK6gHPChu1Mzp_GUeugFXuQfnbMiS-Z3LmqnPAA16N37tjgu6NW-AS4oVSHJxfYG8DcI4D_dXte0nj0ncP5C8kh2YQaMkAyiWKzZFzMa7I51O9E7ZWNnyJqbgpwaYwRZhDwnkBAYR3JlbTr2A-QhcL8C87PuOPRLaCotmle9WySjLnwT1uRABzMlug6K9x5NfIfHu3_ofJXPUgDWLtSHeCh8XZzNSedvKSvT4u9Eor5Qm_XfHIXLMdv9Jho"/>
+<div class="absolute -bottom-2 -right-2 bg-orange-400 text-on-primary-fixed text-[10px] font-bold px-1.5 py-0.5 rounded-full">3rd</div>
+</div>
+<p class="font-headline font-bold text-sm text-on-surface">Glitch01</p>
+<p class="text-xs text-on-surface-variant mb-4">7,140 XP</p>
+<div class="w-24 h-16 bg-surface-container-high rounded-t-xl border-x border-t border-white/10 flex items-center justify-center">
+<span class="text-orange-400/50 font-bold text-xl">3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Missions Bento Grid -->
+<div>
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-headline font-bold text-on-surface">Active Missions</h2>
+<button class="text-xs font-bold text-primary hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Mission Card 1 -->
+<div class="bg-surface-container-low p-5 rounded-xl border border-white/5 hover:border-primary/30 transition-all group relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<span class="px-2 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded uppercase">Daily</span>
+</div>
+<h3 class="font-headline font-bold text-on-surface mb-2">Moonbound Velocity</h3>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Execute 5 trades with a total volume over 1 ETH to unlock velocity bonuses.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-bold uppercase text-on-surface-variant">
+<span>Progress</span>
+<span class="text-on-surface">3 / 5</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 60%;"></div>
+</div>
+</div>
+</div>
+<!-- Mission Card 2 -->
+<div class="bg-surface-container-low p-5 rounded-xl border border-white/5 hover:border-secondary/30 transition-all group relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<span class="px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded uppercase">Weekly</span>
+</div>
+<h3 class="font-headline font-bold text-on-surface mb-2">The Iron Wall</h3>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Maintain a positive portfolio balance for 7 consecutive days without liquidation.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-bold uppercase text-on-surface-variant">
+<span>Progress</span>
+<span class="text-on-surface">4 / 7 Days</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 57%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Wallet & Mini-games -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Rewards Wallet -->
+<div class="bg-surface-container-highest rounded-xl p-6 border border-white/10 glow-cyan relative overflow-hidden">
+<div class="absolute -top-4 -left-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+<h2 class="text-sm font-label font-bold text-on-surface-variant uppercase tracking-widest mb-6">Rewards Wallet</h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-medium">Player XP</p>
+<p class="text-xl font-headline font-bold text-on-surface">12,450</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-bold text-primary-fixed bg-primary/10 px-2 py-1 rounded">+250 today</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">toll</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-medium">TV Coins</p>
+<p class="text-xl font-headline font-bold text-on-surface">3,205</p>
+</div>
+</div>
+<button class="bg-white/5 hover:bg-white/10 border border-white/10 p-2 rounded-lg transition-all">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container-high rounded-xl border border-white/5 font-headline font-bold text-sm text-on-surface hover:bg-surface-container transition-all">
+                            Redeem Rewards
+                        </button>
+</div>
+<!-- Lucky Spin Widget -->
+<div class="bg-slate-900/40 backdrop-blur-xl rounded-xl border border-white/5 p-6 overflow-hidden relative">
+<div class="absolute -right-12 -bottom-12 w-32 h-32 bg-secondary/20 blur-[60px] rounded-full"></div>
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline font-bold text-on-surface">Lucky Spin</h3>
+<span class="px-2 py-1 bg-error-dim/20 text-error text-[10px] font-bold rounded">1 SPIN FREE</span>
+</div>
+<div class="relative flex justify-center py-4 mb-8">
+<!-- Spinning Wheel Graphic -->
+<div class="w-40 h-40 rounded-full border-8 border-surface-container-highest relative flex items-center justify-center bg-surface-container shadow-2xl">
+<div class="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#81ecff,#00e3fd,#dd8bfb,#8eff71,#81ecff)] opacity-20"></div>
+<div class="w-1 h-20 bg-primary absolute top-0 origin-bottom rounded-full shadow-[0_0_10px_#81ecff]"></div>
+<div class="w-8 h-8 rounded-full bg-on-background z-10 border-4 border-surface-container-highest flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+<!-- Indicator -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">arrow_drop_down</span>
+</div>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-secondary to-secondary-container rounded-xl font-headline font-extrabold text-on-secondary-container shadow-[0_0_20px_rgba(221,139,251,0.3)] hover:scale-[1.02] transition-transform">
+                            SPIN NOW
+                        </button>
+<p class="text-center mt-4 text-[10px] text-on-surface-variant font-medium">Next free spin in 14h 22m</p>
+</div>
+<!-- Mini Games Promo -->
+<div class="rounded-xl overflow-hidden relative h-40 group cursor-pointer border border-white/5">
+<img alt="New Games Promo" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Dynamic futuristic video game scene with spaceships flying through a neon canyon at night with heavy motion blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDekjmgwLmzEUhbgZNlDNYsAmWll1VoIr83l23c5saHuC_TjrnYO-a1GhUlNnypAF-PV7x2qgVzTvi9Qulm3OOtqxGwbqKmeHpOrna7OEW7p20fFBimzALVMcNPuiE5hynzh4ynhlQ0hoCpticz37YzEzvmH-hi8zu8KayICq7oPYuCsbNRwdWq0DEsZrM5J5Rrop3itiXpV39074IJluBDw3t3qKQ2zJUL5dO9xYtzHcpe9ExkjV2hZdzrkM7thfV_XO9pTNoq1wAq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<p class="text-[10px] text-primary-fixed font-bold uppercase tracking-widest mb-1">Coming Soon</p>
+<p class="text-lg font-headline font-bold text-on-surface">Void Runner Arena</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

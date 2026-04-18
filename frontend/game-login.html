@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TradeVerse | Secure Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#0a0e14",
+                    "surface-container-highest": "#20262f",
+                    "surface-container-lowest": "#000000",
+                    "on-background": "#f1f3fc",
+                    "on-primary-fixed": "#003840",
+                    "primary-container": "#00e3fd",
+                    "on-surface": "#f1f3fc",
+                    "error": "#ff716c",
+                    "secondary-fixed-dim": "#ebadff",
+                    "on-primary-container": "#004d57",
+                    "surface-bright": "#262c36",
+                    "error-dim": "#d7383b",
+                    "on-secondary-container": "#f1bfff",
+                    "secondary-fixed": "#f2c1ff",
+                    "on-secondary": "#4c0068",
+                    "background": "#0a0e14",
+                    "surface-container-low": "#0f141a",
+                    "surface-container-high": "#1b2028",
+                    "surface-variant": "#20262f",
+                    "on-secondary-fixed": "#580078",
+                    "tertiary": "#8eff71",
+                    "primary-fixed": "#00e3fd",
+                    "on-error": "#490006",
+                    "primary": "#81ecff",
+                    "outline-variant": "#44484f",
+                    "surface-container": "#151a21",
+                    "inverse-on-surface": "#51555d",
+                    "secondary-container": "#6e208c",
+                    "surface": "#0a0e14",
+                    "on-error-container": "#ffa8a3",
+                    "primary-fixed-dim": "#00d4ec",
+                    "surface-tint": "#81ecff",
+                    "on-secondary-fixed-variant": "#792c97",
+                    "on-tertiary-fixed-variant": "#0d6200",
+                    "on-tertiary-container": "#0b5800",
+                    "primary-dim": "#00d4ec",
+                    "secondary": "#dd8bfb",
+                    "on-primary": "#005762",
+                    "tertiary-dim": "#2be800",
+                    "secondary-dim": "#ce7eec",
+                    "on-tertiary": "#0d6100",
+                    "tertiary-fixed-dim": "#2be800",
+                    "on-surface-variant": "#a8abb3",
+                    "outline": "#72757d",
+                    "on-primary-fixed-variant": "#005762",
+                    "on-tertiary-fixed": "#064200",
+                    "error-container": "#9f0519",
+                    "tertiary-fixed": "#2ff801",
+                    "inverse-surface": "#f8f9ff",
+                    "tertiary-container": "#2ff801",
+                    "inverse-primary": "#006976"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(32, 38, 47, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(0, 227, 253, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen selection:bg-primary/30">
+<!-- Top Navigation Anchor (Non-Interactive for Auth Flow) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#0a0e14]/60 backdrop-blur-xl">
+<div class="text-xl font-bold bg-gradient-to-br from-[#81ecff] to-[#00e3fd] bg-clip-text text-transparent font-headline tracking-tight">
+            TradeVerse
+        </div>
+<div class="hidden md:flex items-center gap-6">
+<span class="text-slate-400 text-sm font-medium">Market Pulse: <span class="text-tertiary">Live</span></span>
+</div>
+</header>
+<main class="relative min-h-screen flex items-center justify-center p-4 pt-20">
+<!-- Background Decoration -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/10 rounded-full blur-[120px]"></div>
+</div>
+<div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+<!-- Left Side: Editorial Content -->
+<div class="hidden lg:flex flex-col space-y-8 pr-12">
+<div class="space-y-4">
+<span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest border border-primary/20">
+                        Join the Elite
+                    </span>
+<h1 class="text-6xl font-headline font-bold leading-tight tracking-tight">
+                        The Future of <br/>
+<span class="bg-gradient-to-r from-primary via-primary-container to-secondary bg-clip-text text-transparent">Liquid Assets</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-md leading-relaxed">
+                        Experience the next generation of digital asset trading with near-zero latency and institution-grade security.
+                    </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 rounded-xl glass-panel border border-white/5 space-y-2">
+<span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+<h3 class="font-headline font-bold text-xl">30ms</h3>
+<p class="text-on-surface-variant text-xs uppercase tracking-wider font-semibold">Execution Speed</p>
+</div>
+<div class="p-6 rounded-xl glass-panel border border-white/5 space-y-2">
+<span class="material-symbols-outlined text-secondary text-3xl">shield_lock</span>
+<h3 class="font-headline font-bold text-xl">AES-256</h3>
+<p class="text-on-surface-variant text-xs uppercase tracking-wider font-semibold">Cold Storage</p>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden aspect-video neon-glow-primary">
+<img class="object-cover w-full h-full grayscale opacity-60 hover:grayscale-0 transition-all duration-700" data-alt="Futuristic trading interface with holographic graphs and blue neon light elements in a dark high-tech room environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFzhmIMqvF53tI9QZQDVKm3KNkH3MKAFwPWB0Gm60uzhWacQovcO4klWbWwX0bc9vqxDWYWwde-muaGn3sffc-HFwaA5z6oG14OqPTPoUO7LLaXgWdg8DGcHM_QUbLKNhHHuNywSTigbTFyGJoVxGoMDv0cAXDOUn3ZU5ZhexGnABC4452sQr-UCoVdcY11K0re0u3UCtgbVZQuetFtSu4q-qt4AvVRyCfPWXGY646BSSvLi6tENYBwFBJUb4egCEgxVmwrKpUPfuW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-surface-container-highest"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-primary"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-secondary"></div>
+</div>
+<span class="text-xs font-semibold text-white/80">Join 24k+ active traders</span>
+</div>
+</div>
+</div>
+<!-- Right Side: Auth Form -->
+<div class="flex flex-col items-center">
+<div class="w-full max-w-md glass-panel p-8 md:p-10 rounded-[2.5rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+<div class="mb-8 text-center">
+<h2 class="text-3xl font-headline font-bold mb-2">Initialize Session</h2>
+<p class="text-on-surface-variant">Enter your credentials to access the terminal</p>
+</div>
+<form data-auth="game-login" class="space-y-5">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">alternate_email</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-outline transition-all" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-outline transition-all" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-white" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Referral Code (Optional)</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">confirmation_number</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-outline transition-all uppercase" placeholder="REF-XXXXX" type="text"/>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full py-4 rounded-xl font-bold bg-gradient-to-br from-[#81ecff] to-[#00e3fd] text-[#003840] hover:shadow-[0_0_25px_rgba(0,227,253,0.4)] transition-all transform active:scale-[0.98]" type="submit">
+                                CREATE ACCOUNT
+                            </button>
+</div>
+</form>
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/10"></div></div>
+<div class="relative flex justify-center text-xs uppercase font-bold tracking-widest"><span class="bg-surface-container-highest/80 px-4 text-on-surface-variant backdrop-blur-md rounded-full">Or connect with</span></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors">
+<img class="w-5 h-5 opacity-80" data-alt="Google colorful G logo icon simple aesthetic on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRT6HaHqo6TBniUs-SN6aH-jo0vUtN3GoyslqWxk6PLWfn-ugGM0ssAkM0mNRoPgL6IblltYzdRqOv7uuVtnaoqppYiPZ6AO62F1Hi9KtuRB2Y4Dv0SUxlqL3IuDogJK1TBVu7Cs0xnqkhjER4n3zOPA5KviHzg5rUosHyVf0_wMc_iAkGILebddEmqVBacUXbFH2Bwo3cnwvy5KhAqAv7yuWEDfF2uZeDyDyaqJ-iHe3kWHGesQdy4yvf_0-hYSObMpwr3rR06GBn"/>
+<span class="text-sm font-semibold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors">
+<svg class="w-5 h-5 fill-white/80" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+<span class="text-sm font-semibold">GitHub</span>
+</button>
+</div>
+<div class="mt-10 text-center">
+<p class="text-on-surface-variant text-sm">
+                            Already part of the network? 
+                            <a class="text-primary font-bold hover:underline ml-1" href="game-home.html">Access Terminal</a>
+</p>
+</div>
+</div>
+<!-- Legal/Trust Badges -->
+<div class="mt-8 flex gap-8 opacity-40">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">ISO 27001</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">PCI COMPLIANT</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">diversity_3</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">24/7 SUPPORT</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Grain Overlay -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-overlay">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<filter id="noiseFilter">
+<feturbulence basefrequency="0.65" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence>
+</filter>
+<rect filter="url(#noiseFilter)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Hidden Navigation Suppressed per "The Destination Rule" - Login is focused task -->
+<script src="app.js"></script>
+</body></html>

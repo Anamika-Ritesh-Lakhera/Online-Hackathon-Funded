@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Finder | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #f8fafc;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .badge-gold {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+        }
+        .badge-silver {
+            background: linear-gradient(135deg, #C0C0C0, #808080);
+            color: white;
+        }
+        .badge-bronze {
+            background: linear-gradient(135deg, #CD7F32, #8B4513);
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                            <div class="relative">
+                                <span class="text-xl font-bold text-white">F</span>
+                                <span class="absolute -bottom-1 -right-1 text-xs font-bold text-green-400">ed</span>
+                            </div>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userDisplay" class="text-sm text-gray-700 font-medium"></span>
+                    <button onclick="logout()" class="text-sm text-red-600 hover:text-red-700 font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="mb-8 animate-fade-in">
+            <div class="bg-gradient-to-r from-green-600 to-teal-600 rounded-2xl p-8 text-white shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Scholarship Finder</h1>
+                        <p class="text-green-100 text-lg">Discover scholarships that match your profile</p>
+                    </div>
+                    <div class="hidden sm:block">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-xl px-6 py-3">
+                            <span class="text-white font-semibold">2,847 Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Find Your Perfect Scholarship</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Search -->
+                <div class="lg:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <span class="material-symbols-outlined mr-2 text-green-600">search</span>
+                        Search Scholarships
+                    </label>
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        placeholder="Search by name, field, or keyword..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    >
+                </div>
+
+                <!-- Field of Study -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <span class="material-symbols-outlined mr-2 text-green-600">psychology</span>
+                        Field of Study
+                    </label>
+                    <select id="fieldFilter" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">All Fields</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business</option>
+                        <option value="medicine">Medicine</option>
+                        <option value="law">Law</option>
+                        <option value="arts">Arts & Humanities</option>
+                        <option value="science">Science</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                </div>
+
+                <!-- Amount Range -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <span class="material-symbols-outlined mr-2 text-green-600">payments</span>
+                        Amount Range
+                    </label>
+                    <select id="amountFilter" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">Any Amount</option>
+                        <option value="0-5000">$0 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000-25000">$10,000 - $25,000</option>
+                        <option value="25000+">$25,000+</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Additional Filters -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <!-- Education Level -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <span class="material-symbols-outlined mr-2 text-green-600">school</span>
+                        Education Level
+                    </label>
+                    <select id="levelFilter" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">All Levels</option>
+                        <option value="undergraduate">Undergraduate</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="phd">PhD</option>
+                        <option value="postdoc">Postdoctoral</option>
+                    </select>
+                </div>
+
+                <!-- Deadline -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <span class="material-symbols-outlined mr-2 text-green-600">event</span>
+                        Deadline
+                    </label>
+                    <select id="deadlineFilter" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">Any Deadline</option>
+                        <option value="30">Next 30 Days</option>
+                        <option value="60">Next 60 Days</option>
+                        <option value="90">Next 90 Days</option>
+                        <option value="180">Next 6 Months</option>
+                    </select>
+                </div>
+
+                <!-- Eligibility -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <span class="material-symbols-outlined mr-2 text-green-600">verified_user</span>
+                        Eligibility
+                    </label>
+                    <select id="eligibilityFilter" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">All Students</option>
+                        <option value="merit">Merit-Based</option>
+                        <option value="need">Need-Based</option>
+                        <option value="minority">Minority Students</option>
+                        <option value="international">International Students</option>
+                        <option value="disability">Students with Disabilities</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-center">
+                <button onclick="searchScholarships()" class="bg-gradient-to-r from-green-600 to-teal-600 text-white py-3 px-8 rounded-xl font-semibold hover:from-green-700 hover:to-teal-700 transition-all duration-300 flex items-center">
+                    <span class="material-symbols-outlined mr-2">search</span>
+                    Search Scholarships
+                </button>
+            </div>
+        </div>
+
+        <!-- Featured Scholarships -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Featured Scholarships</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Featured Scholarship 1 -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <div class="relative">
+                        <div class="badge-gold absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold">
+                            FEATURED
+                        </div>
+                        <div class="h-32 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-5xl text-white">emoji_events</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Excellence in Engineering</h3>
+                        <p class="text-gray-600 mb-4">For outstanding engineering students with leadership potential</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">payments</span>
+                                <span class="font-semibold">$25,000</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">event</span>
+                                <span>Deadline: Dec 31, 2024</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">school</span>
+                                <span>Undergraduate/Graduate</span>
+                            </div>
+                        </div>
+                        <button onclick="viewScholarship('ENG-001')" class="w-full bg-green-600 text-white py-2 px-4 rounded-xl font-semibold hover:bg-green-700 transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Scholarship 2 -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <div class="relative">
+                        <div class="badge-silver absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold">
+                            POPULAR
+                        </div>
+                        <div class="h-32 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-5xl text-white">business_center</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Future Business Leaders</h3>
+                        <p class="text-gray-600 mb-4">Supporting tomorrow's business innovators and entrepreneurs</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">payments</span>
+                                <span class="font-semibold">$15,000</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">event</span>
+                                <span>Deadline: Nov 30, 2024</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">school</span>
+                                <span>Graduate Students</span>
+                            </div>
+                        </div>
+                        <button onclick="viewScholarship('BUS-001')" class="w-full bg-green-600 text-white py-2 px-4 rounded-xl font-semibold hover:bg-green-700 transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Scholarship 3 -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <div class="relative">
+                        <div class="badge-bronze absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold">
+                            NEW
+                        </div>
+                        <div class="h-32 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-5xl text-white">psychology</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">STEM Innovation Grant</h3>
+                        <p class="text-gray-600 mb-4">For innovative projects in Science, Technology, Engineering, and Math</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">payments</span>
+                                <span class="font-semibold">$10,000</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">event</span>
+                                <span>Deadline: Jan 15, 2025</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-700">
+                                <span class="material-symbols-outlined mr-2 text-green-600">school</span>
+                                <span>All Levels</span>
+                            </div>
+                        </div>
+                        <button onclick="viewScholarship('STEM-001')" class="w-full bg-green-600 text-white py-2 px-4 rounded-xl font-semibold hover:bg-green-700 transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div id="searchResults" class="hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Search Results</h2>
+            <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+
+        <!-- Application Tips -->
+        <div class="bg-gradient-to-r from-green-50 to-teal-50 rounded-2xl p-8 mt-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Scholarship Application Tips</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="material-symbols-outlined text-green-600 mt-1">tips_and_updates</span>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Start Early</h3>
+                            <p class="text-gray-600">Begin your scholarship search at least 6-12 months before you need funding</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="material-symbols-outlined text-green-600 mt-1">tips_and_updates</span>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Tailor Your Applications</h3>
+                            <p class="text-gray-600">Customize each application to match the scholarship's specific requirements</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="material-symbols-outlined text-green-600 mt-1">tips_and_updates</span>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Highlight Achievements</h3>
+                            <p class="text-gray-600">Showcase academic excellence, leadership, and community involvement</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="material-symbols-outlined text-green-600 mt-1">tips_and_updates</span>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Get Strong Recommendations</h3>
+                            <p class="text-gray-600">Choose recommenders who know you well and can speak to your abilities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('vf_user');
+            
+            if (!userData) {
+                window.location.href = 'student-login.html';
+                return;
+            }
+
+            const user = JSON.parse(userData);
+            document.getElementById('userDisplay').textContent = user.email || 'student@velocity.com';
+        });
+
+        function searchScholarships() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const field = document.getElementById('fieldFilter').value;
+            const amount = document.getElementById('amountFilter').value;
+            const level = document.getElementById('levelFilter').value;
+            const deadline = document.getElementById('deadlineFilter').value;
+            const eligibility = document.getElementById('eligibilityFilter').value;
+
+            // Show loading state
+            showNotification('Searching for scholarships...', 'info');
+
+            // Simulate search results
+            setTimeout(() => {
+                displaySearchResults();
+                showNotification('Found 24 matching scholarships!', 'success');
+            }, 1500);
+        }
+
+        function displaySearchResults() {
+            const resultsSection = document.getElementById('searchResults');
+            const resultsGrid = document.getElementById('resultsGrid');
+            
+            // Sample search results
+            const scholarships = [
+                {
+                    id: 'SCH-001',
+                    name: 'Academic Excellence Award',
+                    amount: '$8,000',
+                    deadline: 'Dec 15, 2024',
+                    level: 'Undergraduate',
+                    field: 'All Fields'
+                },
+                {
+                    id: 'SCH-002',
+                    name: 'Community Service Scholarship',
+                    amount: '$5,000',
+                    deadline: 'Jan 31, 2025',
+                    level: 'All Levels',
+                    field: 'All Fields'
+                },
+                {
+                    id: 'SCH-003',
+                    name: 'Technology Innovation Grant',
+                    amount: '$12,000',
+                    deadline: 'Feb 28, 2025',
+                    level: 'Graduate',
+                    field: 'Technology'
+                }
+            ];
+
+            resultsGrid.innerHTML = scholarships.map(scholarship => `
+                <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">${scholarship.name}</h3>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-700">
+                            <span class="material-symbols-outlined mr-2 text-green-600">payments</span>
+                            <span class="font-semibold">${scholarship.amount}</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-700">
+                            <span class="material-symbols-outlined mr-2 text-green-600">event</span>
+                            <span>Deadline: ${scholarship.deadline}</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-700">
+                            <span class="material-symbols-outlined mr-2 text-green-600">school</span>
+                            <span>${scholarship.level}</span>
+                        </div>
+                    </div>
+                    <button onclick="viewScholarship('${scholarship.id}')" class="w-full bg-green-600 text-white py-2 px-4 rounded-xl font-semibold hover:bg-green-700 transition-colors">
+                        View Details
+                    </button>
+                </div>
+            `).join('');
+
+            resultsSection.classList.remove('hidden');
+        }
+
+        function viewScholarship(scholarshipId) {
+            showNotification(`Opening scholarship ${scholarshipId} details...`, 'info');
+            // In a real app, this would navigate to scholarship details
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('vf_user');
+                showNotification('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index-attractive.html';
+                }, 1000);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-fade-in`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-500', 'text-white');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-500', 'text-white');
+            } else {
+                notification.classList.add('bg-blue-500', 'text-white');
+            }
+
+            const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

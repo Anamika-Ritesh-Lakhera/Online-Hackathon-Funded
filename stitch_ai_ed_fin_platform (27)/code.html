@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVault AI | Automation Lifecycle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(51, 53, 57, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .neon-glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 220, 229, 0.2);
+        }
+        .neon-glow-purple {
+            box-shadow: 0 0 15px rgba(220, 184, 255, 0.2);
+        }
+        body {
+            background-color: #111318;
+            color: #e2e2e8;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#003739",
+                      "tertiary-fixed-dim": "#00dce5",
+                      "secondary-container": "#7701d0",
+                      "background": "#111318",
+                      "surface": "#111318",
+                      "surface-container-highest": "#333539",
+                      "error-container": "#93000a",
+                      "inverse-on-surface": "#2f3035",
+                      "primary": "#b4c6f4",
+                      "on-primary": "#1d2f55",
+                      "on-secondary-fixed": "#2c0051",
+                      "surface-container": "#1e2024",
+                      "outline": "#8f9099",
+                      "on-primary-fixed-variant": "#34466d",
+                      "tertiary-container": "#002527",
+                      "primary-fixed-dim": "#b4c6f4",
+                      "surface-container-lowest": "#0c0e12",
+                      "on-primary-container": "#7687b2",
+                      "surface-container-high": "#282a2e",
+                      "inverse-primary": "#4c5e86",
+                      "outline-variant": "#44464e",
+                      "on-error": "#690005",
+                      "surface-dim": "#111318",
+                      "secondary-fixed": "#efdbff",
+                      "tertiary": "#00dce5",
+                      "inverse-surface": "#e2e2e8",
+                      "surface-variant": "#333539",
+                      "primary-container": "#0a1f44",
+                      "on-secondary-container": "#dcb7ff",
+                      "on-surface-variant": "#c5c6cf",
+                      "on-background": "#e2e2e8",
+                      "error": "#ffb4ab",
+                      "primary-fixed": "#d9e2ff",
+                      "on-surface": "#e2e2e8",
+                      "tertiary-fixed": "#63f7ff",
+                      "surface-bright": "#37393e",
+                      "on-tertiary-fixed-variant": "#004f53",
+                      "on-tertiary-container": "#00979d",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed": "#041a3f",
+                      "on-secondary": "#480081",
+                      "surface-container-low": "#1a1c20",
+                      "on-tertiary-fixed": "#002021",
+                      "on-secondary-fixed-variant": "#6700b5",
+                      "secondary-fixed-dim": "#dcb8ff",
+                      "surface-tint": "#b4c6f4",
+                      "secondary": "#dcb8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="antialiased">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full z-50 px-4 py-8 bg-slate-950/40 backdrop-blur-3xl h-full w-64 border-r border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-tertiary"></div>
+<div>
+<div class="text-xl font-bold tracking-tighter text-blue-100 headline">EduVault AI</div>
+<div class="text-[10px] uppercase tracking-widest text-slate-400">Precision Finance</div>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-blue-300 bg-blue-500/10 rounded-lg border-r-2 border-blue-400 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="text-sm font-medium">Acquisition</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-sm font-medium">Engagement</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-sm font-medium">Personalization</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-sm font-medium">Conversion</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-10 mb-6">
+<button class="w-full py-3 bg-primary text-on-primary-fixed font-bold rounded-xl text-sm scale-95 active:scale-90 transition-all">
+                New Pipeline
+            </button>
+</div>
+<div class="mt-auto pt-10 border-t border-white/5 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 flex justify-between items-center px-8 h-20 z-40 bg-slate-950/60 backdrop-blur-2xl flat no shadows">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-2 pl-10 pr-4 text-sm text-on-surface-variant focus:ring-1 focus:ring-tertiary" placeholder="Query Intelligence Layer..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-tertiary/10 rounded-full border border-tertiary/20">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-xs font-bold text-tertiary">AI Agent Active</span>
+</div>
+<div class="flex items-center gap-2 text-slate-300 text-sm hover:text-cyan-300 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>Pipeline Syncing</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer" data-icon="notifications_active">notifications_active</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="Professional male portrait in sharp lighting, sophisticated executive aesthetic for admin profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe_6CcAoGzLWpcHF1QNEkwKHR98prWwazCJoXvHTUdzaaS3tlAvoI-efMo5U3K1oN_UFdXaY8jXXlJfw77XEljY0PRQKQ5LDrjJ3xH8DoT-0hbw7iR4KyMnOfH0HjtZ3HU7HiNldMqiAm6_RIDS3qhn8FZA5YTp9HYur6NrkxWFnsYUv_Z49SAxvwNkfakx5pyjVtQA1FiavFzXqIJvi6US9KXBcmgUVgru3nUGdQzwOVzul_kkX2YNkOCuNThCIgyWWxJhJTJA5U"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<!-- Efficiency Metrics Headline -->
+<div class="grid grid-cols-3 gap-6 mb-8">
+<div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Human Intervention</p>
+<h3 class="text-5xl font-extrabold text-white headline tracking-tighter">0<span class="text-primary">.0</span></h3>
+<p class="text-xs text-on-surface-variant mt-2">Zero-touch lifecycle active</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Automation Rate</p>
+<h3 class="text-5xl font-extrabold text-tertiary-fixed-dim headline tracking-tighter">99.8%</h3>
+<p class="text-xs text-on-surface-variant mt-2">Current epoch efficiency</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Cost Savings</p>
+<h3 class="text-5xl font-extrabold text-secondary headline tracking-tighter">$240<span class="text-secondary/50">k/mo</span></h3>
+<p class="text-xs text-on-surface-variant mt-2">Cumulative operational delta</p>
+</div>
+</div>
+<!-- Lifecycle Flow Visualization -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold tracking-tight headline text-white">Lifecycle Flow</h2>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[10px] uppercase tracking-widest font-bold">Real-time Stream</span>
+</div>
+</div>
+<div class="relative py-12 px-8 glass-panel rounded-3xl border border-white/10 flex justify-between items-center overflow-hidden">
+<!-- Connective Neon Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-primary via-tertiary to-secondary opacity-30 -translate-y-1/2"></div>
+<!-- Stage 1: Acquisition -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center neon-glow-cyan mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="ads_click">ads_click</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-white">Acquisition</p>
+<p class="text-[10px] text-primary">AI Ad-Buying Active</p>
+</div>
+<div class="mt-4 bg-surface-container-lowest p-2 rounded-lg border border-white/5 min-w-[120px]">
+<div class="flex justify-between text-[9px] text-slate-400 mb-1">
+<span>CPM</span><span>$4.12</span>
+</div>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<span class="material-symbols-outlined text-slate-600 relative z-10" data-icon="arrow_forward">arrow_forward</span>
+<!-- Stage 2: Engagement -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-tertiary/20 border border-tertiary/30 flex items-center justify-center neon-glow-cyan mb-4">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-white">Engagement</p>
+<p class="text-[10px] text-tertiary">Chatbot Pings (24ms)</p>
+</div>
+<div class="mt-4 flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[8px] text-tertiary">AI</div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[8px] text-tertiary">SMS</div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[8px] text-tertiary">EML</div>
+</div>
+</div>
+<!-- Arrow -->
+<span class="material-symbols-outlined text-slate-600 relative z-10" data-icon="arrow_forward">arrow_forward</span>
+<!-- Stage 3: Personalization -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-secondary/20 border border-secondary/30 flex items-center justify-center neon-glow-purple mb-4">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="psychology">psychology</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-white">Personalization</p>
+<p class="text-[10px] text-secondary">Profiling Vectors</p>
+</div>
+<div class="mt-4 flex gap-1">
+<div class="w-1 h-4 bg-secondary/20 rounded-full"></div>
+<div class="w-1 h-6 bg-secondary rounded-full"></div>
+<div class="w-1 h-3 bg-secondary/40 rounded-full"></div>
+<div class="w-1 h-5 bg-secondary rounded-full"></div>
+</div>
+</div>
+<!-- Arrow -->
+<span class="material-symbols-outlined text-slate-600 relative z-10" data-icon="arrow_forward">arrow_forward</span>
+<!-- Stage 4: Conversion -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-green-500/20 border border-green-500/30 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
+<span class="material-symbols-outlined text-green-400 text-3xl" data-icon="verified_user">verified_user</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-white">Conversion</p>
+<p class="text-[10px] text-green-400">Underwriting Complete</p>
+</div>
+<div class="mt-4 px-3 py-1 bg-green-500/10 rounded-full border border-green-500/20">
+<span class="text-[9px] font-bold text-green-400">CONTRACT SIGNED</span>
+</div>
+</div>
+<!-- Background Data Cluster Visual -->
+<div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Abstract cybernetic data visualization with glowing nodes, neon fiber optic connections, deep blue atmosphere, ethereal data streams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf1pcAGJGCVbE-4zSYtf0mzuaKgvR4WtGKV4YxR8XqzGHyhD9INdOUHtuN96BZZPmhlPAzfR3wvf-mMsJHYAr0rXMO9mHBMJwKQx41XIKD1l-k1966aHgnVviDon9vHrvNSHtw_rRrBxx1dR9PImg1WDh_EpRE3PAAQuiRDgJJKPedXGxy4twF7ECCQR42Ob_ufLdMIjiH0sl_YidtIA1eIdNqhjFF004jPJmQNqdsEg7-VnlUEdtjT8RCfS3V8eVzDZ0yozj3D6Q"/>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-3 gap-8">
+<!-- AI Agents Status Panel -->
+<div class="col-span-2 space-y-6">
+<h2 class="text-xl font-bold headline text-white">Active AI Agents</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- LeadGen Bot -->
+<div class="glass-panel p-5 rounded-2xl border border-white/5 hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<p class="font-bold text-white text-sm">LeadGen-Bot v4</p>
+<p class="text-[10px] text-slate-400">Current Task: Scanning Ad Grids</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] uppercase tracking-widest text-slate-400">Success</div>
+<div class="text-lg font-bold text-primary">98.4%</div>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest rounded-lg flex items-center justify-center overflow-hidden">
+<!-- Simulated Heartbeat -->
+<svg class="w-full h-full stroke-primary opacity-50" viewbox="0 0 100 20">
+<path d="M0 10 L20 10 L25 5 L30 15 L35 10 L100 10" fill="none" stroke-width="0.5"></path>
+</svg>
+</div>
+</div>
+<!-- RiskAnalyst AI -->
+<div class="glass-panel p-5 rounded-2xl border border-white/5 hover:border-tertiary/40 transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 border border-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-xl" data-icon="shield">shield</span>
+</div>
+<div>
+<p class="font-bold text-white text-sm">RiskAnalyst-AI</p>
+<p class="text-[10px] text-slate-400">Current Task: Verifying ID</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] uppercase tracking-widest text-slate-400">Success</div>
+<div class="text-lg font-bold text-tertiary">99.9%</div>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest rounded-lg flex items-center justify-center overflow-hidden">
+<svg class="w-full h-full stroke-tertiary opacity-50" viewbox="0 0 100 20">
+<path d="M0 10 L10 10 L15 2 L25 18 L30 10 L100 10" fill="none" stroke-width="0.5"></path>
+</svg>
+</div>
+</div>
+<!-- Nurture Agent -->
+<div class="glass-panel p-5 rounded-2xl border border-white/5 hover:border-secondary/40 transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="forum">forum</span>
+</div>
+<div>
+<p class="font-bold text-white text-sm">Nurture-Agent</p>
+<p class="text-[10px] text-slate-400">Current Task: Scoring GPA</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] uppercase tracking-widest text-slate-400">Success</div>
+<div class="text-lg font-bold text-secondary">92.1%</div>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest rounded-lg flex items-center justify-center overflow-hidden">
+<svg class="w-full h-full stroke-secondary opacity-50" viewbox="0 0 100 20">
+<path d="M0 10 L40 10 L45 8 L55 12 L60 10 L100 10" fill="none" stroke-width="0.5"></path>
+</svg>
+</div>
+</div>
+<!-- Underwrite Pro -->
+<div class="glass-panel p-5 rounded-2xl border border-white/5 hover:border-green-400/40 transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-green-400/10 border border-green-400/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-400 text-xl" data-icon="contract">contract</span>
+</div>
+<div>
+<p class="font-bold text-white text-sm">Underwrite-Pro</p>
+<p class="text-[10px] text-slate-400">Current Task: Smart Contract</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] uppercase tracking-widest text-slate-400">Success</div>
+<div class="text-lg font-bold text-green-400">100%</div>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest rounded-lg flex items-center justify-center overflow-hidden">
+<svg class="w-full h-full stroke-green-400 opacity-50" viewbox="0 0 100 20">
+<path d="M0 10 L60 10 L65 5 L70 15 L75 10 L100 10" fill="none" stroke-width="0.5"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Flow Diagram Column -->
+<div class="space-y-6">
+<h2 class="text-xl font-bold headline text-white">Intelligence Matrix</h2>
+<div class="glass-panel h-[410px] rounded-3xl border border-white/10 relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Macro photography of futuristic holographic circuit board with neon purple and cyan pulses, shallow depth of field, high-tech fintech atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBge59Oy0dxRUMO-d7PNvWP4j5btZHvVn_ijRUoOfTYPE_IpWz2nWEuf2hMO52TxK4KjajwaLPqPfQ_lw3z2ty4TaCMK-yOg6isr2Z8HUW5gTSfD9VgEnMabnHcKYene3sLJStcP1RmKGm0qfhh0J6JBokz1WavIps1M8L9PBRzpRQMnNK2ZCqvuDX6jf7RjCcBn-Hrbuc_FnS441Y23kfo4DIcWw2sA2cT9HLllPArZfDzaqwnvgPnpeDPhc0lVujSib1aMe-jFRY"/>
+</div>
+<div class="relative z-10 text-center p-8 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-white/5 max-w-[80%]">
+<span class="material-symbols-outlined text-5xl text-tertiary mb-4" data-icon="hub">hub</span>
+<p class="text-white font-bold mb-2">Matrix Synthesis</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">Nodes are synchronizing data packets between acquisition sources and conversion endpoints with 2ms latency.</p>
+<div class="mt-6 flex justify-center gap-4">
+<div class="text-center">
+<p class="text-[10px] text-slate-400 uppercase">Input</p>
+<p class="font-bold text-primary">42 GB/s</p>
+</div>
+<div class="w-[1px] h-8 bg-white/10"></div>
+<div class="text-center">
+<p class="text-[10px] text-slate-400 uppercase">Output</p>
+<p class="font-bold text-tertiary">1.2 TB/d</p>
+</div>
+</div>
+</div>
+<!-- Decorative Floating Elements -->
+<div class="absolute top-10 left-10 w-2 h-2 bg-primary rounded-full animate-ping"></div>
+<div class="absolute bottom-20 right-12 w-2 h-2 bg-tertiary rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

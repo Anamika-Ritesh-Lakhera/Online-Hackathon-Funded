@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Applications - EduFinance Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005235",
+                        "surface-bright": "#f8f9fb",
+                        "on-secondary-fixed": "#001b3f",
+                        "surface-tint": "#0c56d0",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary": "#004e32",
+                        "secondary-container": "#0071e6",
+                        "surface-container-low": "#f3f4f6",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006844",
+                        "secondary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001848",
+                        "inverse-surface": "#2e3132",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-container": "#edeef0",
+                        "primary-container": "#0052cc",
+                        "tertiary-fixed": "#82f9be",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004590",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-fixed-dim": "#65dca4",
+                        "outline": "#737685",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary-container": "#72e9af",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-surface-variant": "#434654",
+                        "surface": "#f8f9fb",
+                        "background": "#f8f9fb",
+                        "primary": "#003d9b",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#0035a8",
+                        "secondary": "#0071e6",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#dfe1e4"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="light bg-background text-on-background">
+    <!-- Navigation Header -->
+    <header class="glass-effect border-b border-outline-variant sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-primary text-xl">account_balance</span>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-on-background">EduFinance Hub</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button onclick="navigateTo('bank-portal-dashboard.html')" class="text-sm text-primary hover:text-primary-container font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">dashboard</span>
+                        Dashboard
+                    </button>
+                    <span id="bankUserDisplay" class="text-sm text-on-secondary font-medium"></span>
+                    <button onclick="logout()" class="text-sm text-error hover:text-error-container font-medium flex items-center">
+                        <span class="material-symbols-outlined mr-1">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <section class="mb-8 animate-fade-in">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-on-background mb-2">Loan Applications</h1>
+                    <p class="text-on-surface-variant text-lg">Review and manage student loan applications</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="exportApplications()" class="px-4 py-2 bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors flex items-center">
+                        <span class="material-symbols-outlined mr-2">download</span>
+                        Export
+                    </button>
+                    <button onclick="refreshApplications()" class="px-4 py-2 bg-primary-container text-primary rounded-lg hover:bg-primary transition-colors flex items-center">
+                        <span class="material-symbols-outlined mr-2">refresh</span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Stats -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Total Applications</h3>
+                    <div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">assignment</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-primary">156</p>
+                <p class="text-sm text-on-surface-variant">This month</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Pending Review</h3>
+                    <div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary">pending</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-tertiary">47</p>
+                <p class="text-sm text-on-surface-variant">Requires action</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Approved</h3>
+                    <div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-tertiary">89</p>
+                <p class="text-sm text-on-surface-variant">Approved this month</p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-on-background">Rejected</h3>
+                    <div class="w-12 h-12 bg-error-container rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-error">cancel</span>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-error">20</p>
+                <p class="text-sm text-on-surface-variant">This month</p>
+            </div>
+        </section>
+
+        <!-- Filters and Search -->
+        <section class="bg-surface-container-lowest rounded-2xl shadow-lg p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-on-surface-variant mb-2">Search</label>
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search by name, email, university..." 
+                               class="w-full px-4 py-2 pl-10 bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant">search</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-on-surface-variant mb-2">Status</label>
+                    <select id="statusFilter" class="w-full px-4 py-2 bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending Review</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="verification">Document Verification</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-on-surface-variant mb-2">University</label>
+                    <select id="universityFilter" class="w-full px-4 py-2 bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">All Universities</option>
+                        <option value="stanford">Stanford University</option>
+                        <option value="harvard">Harvard University</option>
+                        <option value="mit">MIT</option>
+                        <option value="johns-hopkins">Johns Hopkins</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-on-surface-variant mb-2">Date Range</label>
+                    <select id="dateFilter" class="w-full px-4 py-2 bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications Table -->
+        <section class="bg-surface-container-lowest rounded-2xl shadow-lg overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-surface-container">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Student</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">University</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Program</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Amount</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Status</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Submitted</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-on-surface-variant">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant" id="applicationsTableBody">
+                        <tr class="hover:bg-surface-container transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center mr-3">
+                                        <span class="material-symbols-outlined text-primary">person</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-on-background">John Smith</p>
+                                        <p class="text-sm text-on-surface-variant">john.smith@email.com</p>
+                                        <p class="text-xs text-on-surface-variant">ID: APP-001</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div>
+                                    <p class="font-medium text-on-background">Stanford University</p>
+                                    <p class="text-sm text-on-surface-variant">California, USA</p>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-medium text-on-background">Engineering</p>
+                                <p class="text-sm text-on-surface-variant">Master's Program</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-bold text-primary">$25,000</p>
+                                <p class="text-xs text-on-surface-variant">Annual</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-tertiary-container text-tertiary">
+                                    Pending Review
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="text-sm text-on-surface-variant">Oct 15, 2024</p>
+                                <p class="text-xs text-on-surface-variant">2:30 PM</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex space-x-2">
+                                    <button onclick="viewApplication('APP-001')" class="text-primary hover:text-primary-container font-medium text-sm">
+                                        View
+                                    </button>
+                                    <button onclick="reviewApplication('APP-001')" class="text-tertiary hover:text-tertiary-container font-medium text-sm">
+                                        Review
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-container transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-tertiary-container rounded-full flex items-center justify-center mr-3">
+                                        <span class="material-symbols-outlined text-tertiary">person</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-on-background">Emily Johnson</p>
+                                        <p class="text-sm text-on-surface-variant">emily.j@email.com</p>
+                                        <p class="text-xs text-on-surface-variant">ID: APP-002</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div>
+                                    <p class="font-medium text-on-background">Harvard Business</p>
+                                    <p class="text-sm text-on-surface-variant">Massachusetts, USA</p>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-medium text-on-background">MBA</p>
+                                <p class="text-sm text-on-surface-variant">2-Year Program</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-bold text-primary">$45,000</p>
+                                <p class="text-xs text-on-surface-variant">Annual</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-tertiary-container text-tertiary">
+                                    Approved
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="text-sm text-on-surface-variant">Oct 14, 2024</p>
+                                <p class="text-xs text-on-surface-variant">10:15 AM</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex space-x-2">
+                                    <button onclick="viewApplication('APP-002')" class="text-primary hover:text-primary-container font-medium text-sm">
+                                        View
+                                    </button>
+                                    <button onclick="disburseLoan('APP-002')" class="text-tertiary hover:text-tertiary-container font-medium text-sm">
+                                        Disburse
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-container transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center mr-3">
+                                        <span class="material-symbols-outlined text-on-secondary">person</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-on-background">Michael Chen</p>
+                                        <p class="text-sm text-on-surface-variant">m.chen@email.com</p>
+                                        <p class="text-xs text-on-surface-variant">ID: APP-003</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div>
+                                    <p class="font-medium text-on-background">Johns Hopkins</p>
+                                    <p class="text-sm text-on-surface-variant">Maryland, USA</p>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-medium text-on-background">Medicine</p>
+                                <p class="text-sm text-on-surface-variant">MD Program</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-bold text-primary">$35,000</p>
+                                <p class="text-xs text-on-surface-variant">Annual</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-container text-primary">
+                                    Document Verification
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="text-sm text-on-surface-variant">Oct 13, 2024</p>
+                                <p class="text-xs text-on-surface-variant">4:45 PM</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex space-x-2">
+                                    <button onclick="viewApplication('APP-003')" class="text-primary hover:text-primary-container font-medium text-sm">
+                                        View
+                                    </button>
+                                    <button onclick="verifyDocuments('APP-003')" class="text-primary hover:text-primary-container font-medium text-sm">
+                                        Verify
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function() {
+            const bankData = localStorage.getItem('bank_user');
+            
+            if (!bankData) {
+                window.location.href = 'bank-login-new.html';
+                return;
+            }
+
+            const bank = JSON.parse(bankData);
+            document.getElementById('bankUserDisplay').textContent = bank.email || 'bank@velocityfinance.com';
+        });
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        function viewApplication(appId) {
+            showNotification(`Viewing application ${appId}`, 'info');
+            // In a real app, this would open a detailed view
+        }
+
+        function reviewApplication(appId) {
+            if (confirm(`Review application ${appId}? This will open the review panel.`)) {
+                showNotification(`Opening review panel for ${appId}`, 'info');
+                // In a real app, this would open a review modal
+            }
+        }
+
+        function verifyDocuments(appId) {
+            if (confirm(`Verify documents for ${appId}?`)) {
+                showNotification(`Opening document verification for ${appId}`, 'info');
+                setTimeout(() => {
+                    window.location.href = 'bank-verification.html';
+                }, 1000);
+            }
+        }
+
+        function disburseLoan(appId) {
+            if (confirm(`Process disbursement for ${appId}?`)) {
+                showNotification(`Processing disbursement for ${appId}`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'bank-disbursement.html';
+                }, 1000);
+            }
+        }
+
+        function exportApplications() {
+            showNotification('Exporting applications data...', 'info');
+            // In a real app, this would generate and download a CSV/Excel file
+        }
+
+        function refreshApplications() {
+            showNotification('Refreshing applications...', 'info');
+            // Simulate refresh
+            setTimeout(() => {
+                showNotification('Applications refreshed successfully', 'success');
+            }, 1000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('bank_user');
+                showNotification('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index-new.html';
+                }, 1000);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 animate-fade-in`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-tertiary-container', 'text-tertiary');
+            } else if (type === 'error') {
+                notification.classList.add('bg-error-container', 'text-error');
+            } else {
+                notification.classList.add('bg-primary-container', 'text-primary');
+            }
+
+            const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+            notification.innerHTML = `
+                <span class="material-symbols-outlined">${icon}</span>
+                <span class="font-medium">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Filter functionality
+        document.getElementById('searchInput').addEventListener('input', filterApplications);
+        document.getElementById('statusFilter').addEventListener('change', filterApplications);
+        document.getElementById('universityFilter').addEventListener('change', filterApplications);
+        document.getElementById('dateFilter').addEventListener('change', filterApplications);
+
+        function filterApplications() {
+            // In a real app, this would filter the table based on the criteria
+            showNotification('Filtering applications...', 'info');
+        }
+    </script>
+</body>
+</html>

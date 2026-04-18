@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI Calculator | FundEd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-xl">account_balance</span>
+                        </div>
+                        <span class="ml-2 text-xl font-bold text-gray-900">FundEd</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="navigateTo('dashboard-fixed.html')" class="text-sm text-blue-600 hover:text-blue-500">Dashboard</button>
+                    <button data-logout="student" class="text-sm text-red-600 hover:text-red-500">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">ROI/ROC Calculator</h1>
+                <p>Calculate Return on Investment and Return on Capital for your education</p>
+            </div>
+        </div>
+
+        <!-- Calculator Form -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Input Form -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Investment Details</h2>
+                    <form id="roiForm" class="space-y-6">
+                        <!-- Education Costs -->
+                        <div class="border-b pb-6">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4">Education Costs</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tuition Fees ($)</label>
+                                    <input type="number" id="tuition" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="50000" value="50000" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Living Expenses ($/year)</label>
+                                    <input type="number" id="living" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="15000" value="15000" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Program Duration (years)</label>
+                                    <input type="number" id="duration" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="4" value="4" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Other Costs ($)</label>
+                                    <input type="number" id="otherCosts" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="5000" value="5000">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Financing -->
+                        <div class="border-b pb-6">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4">Financing</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Loan Amount ($)</label>
+                                    <input type="number" id="loanAmount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="40000" value="40000" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Interest Rate (%)</label>
+                                    <input type="number" id="interestRate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="7.5" value="7.5" step="0.1" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Loan Term (years)</label>
+                                    <input type="number" id="loanTerm" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="10" value="10" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expected Returns -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-4">Expected Returns</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Expected Starting Salary ($/year)</label>
+                                    <input type="number" id="expectedSalary" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="75000" value="75000" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Career Growth Rate (%/year)</label>
+                                    <input type="number" id="growthRate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="5" value="5" step="0.1" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Career Horizon (years)</label>
+                                    <input type="number" id="careerHorizon" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="20" value="20" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 font-medium">
+                            Calculate ROI/ROC
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="space-y-6">
+                    <!-- Summary Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Total Investment</p>
+                                    <p id="totalInvestment" class="text-2xl font-bold text-gray-900">$0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-red-600">trending_down</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Total Return</p>
+                                    <p id="totalReturn" class="text-2xl font-bold text-gray-900">$0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-600">trending_up</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Results -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Calculation Results</h2>
+                        <div class="space-y-6">
+                            <!-- ROI -->
+                            <div class="border-b pb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="text-lg font-medium text-gray-900">Return on Investment (ROI)</h3>
+                                    <span id="roiPercentage" class="text-2xl font-bold text-green-600">0%</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Measures the profitability of your education investment</p>
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Net Profit:</span>
+                                        <span id="netProfit" class="font-medium text-gray-900">$0</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm mt-2">
+                                        <span class="text-gray-600">Payback Period:</span>
+                                        <span id="paybackPeriod" class="font-medium text-gray-900">0 years</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ROC -->
+                            <div class="pb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="text-lg font-medium text-gray-900">Return on Capital (ROC)</h3>
+                                    <span id="rocPercentage" class="text-2xl font-bold text-blue-600">0%</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Measures return on the actual capital invested (after loans)</p>
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Capital Invested:</span>
+                                        <span id="capitalInvested" class="font-medium text-gray-900">$0</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm mt-2">
+                                        <span class="text-gray-600">Total Interest Paid:</span>
+                                        <span id="totalInterest" class="font-medium text-gray-900">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Payment -->
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-sm font-medium text-blue-900">Monthly Loan Payment</p>
+                                        <p id="monthlyPayment" class="text-xl font-bold text-blue-600">$0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-blue-600">payments</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Investment Analysis</h2>
+                        <div id="analysis" class="space-y-3">
+                            <p class="text-gray-600">Complete the form to see your personalized investment analysis...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth-system.js"></script>
+    <script>
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('vf_user'));
+        if (!user) {
+            window.location.href = 'login-fixed.html';
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Form submission
+        document.getElementById('roiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateROI();
+        });
+
+        function calculateROI() {
+            // Get input values
+            const tuition = parseFloat(document.getElementById('tuition').value) || 0;
+            const living = parseFloat(document.getElementById('living').value) || 0;
+            const duration = parseFloat(document.getElementById('duration').value) || 0;
+            const otherCosts = parseFloat(document.getElementById('otherCosts').value) || 0;
+            const loanAmount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const loanTerm = parseFloat(document.getElementById('loanTerm').value) || 0;
+            const expectedSalary = parseFloat(document.getElementById('expectedSalary').value) || 0;
+            const growthRate = parseFloat(document.getElementById('growthRate').value) || 0;
+            const careerHorizon = parseFloat(document.getElementById('careerHorizon').value) || 0;
+
+            // Calculate total education cost
+            const totalEducationCost = (tuition + living) * duration + otherCosts;
+
+            // Calculate monthly loan payment
+            const monthlyRate = interestRate / 100 / 12;
+            const numPayments = loanTerm * 12;
+            const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+
+            // Calculate total interest paid
+            const totalPaid = monthlyPayment * numPayments;
+            const totalInterest = totalPaid - loanAmount;
+
+            // Calculate capital invested (out-of-pocket)
+            const capitalInvested = totalEducationCost - loanAmount;
+
+            // Calculate career earnings over horizon
+            let totalEarnings = 0;
+            let currentSalary = expectedSalary;
+            for (let year = 1; year <= careerHorizon; year++) {
+                totalEarnings += currentSalary;
+                currentSalary *= (1 + growthRate / 100);
+            }
+
+            // Calculate ROI
+            const netProfit = totalEarnings - totalEducationCost - totalInterest;
+            const roi = ((netProfit / totalEducationCost) * 100).toFixed(2);
+
+            // Calculate ROC
+            const roc = capitalInvested > 0 ? ((netProfit / capitalInvested) * 100).toFixed(2) : 0;
+
+            // Calculate payback period
+            let cumulativeEarnings = 0;
+            let paybackYears = 0;
+            currentSalary = expectedSalary;
+            for (let year = 1; year <= careerHorizon; year++) {
+                cumulativeEarnings += currentSalary - (monthlyPayment * 12);
+                if (cumulativeEarnings >= totalEducationCost) {
+                    paybackYears = year;
+                    break;
+                }
+                currentSalary *= (1 + growthRate / 100);
+            }
+
+            // Update UI
+            document.getElementById('totalInvestment').textContent = `$${totalEducationCost.toLocaleString()}`;
+            document.getElementById('totalReturn').textContent = `$${totalEarnings.toLocaleString()}`;
+            document.getElementById('roiPercentage').textContent = `${roi}%`;
+            document.getElementById('rocPercentage').textContent = `${roc}%`;
+            document.getElementById('netProfit').textContent = `$${netProfit.toLocaleString()}`;
+            document.getElementById('paybackPeriod').textContent = paybackYears > 0 ? `${paybackYears} years` : 'Beyond career horizon';
+            document.getElementById('capitalInvested').textContent = `$${capitalInvested.toLocaleString()}`;
+            document.getElementById('totalInterest').textContent = `$${totalInterest.toLocaleString()}`;
+            document.getElementById('monthlyPayment').textContent = `$${monthlyPayment.toFixed(2)}`;
+
+            // Generate analysis
+            generateAnalysis(roi, roc, paybackYears, netProfit, monthlyPayment, expectedSalary);
+        }
+
+        function generateAnalysis(roi, roc, paybackYears, netProfit, monthlyPayment, expectedSalary) {
+            const analysisDiv = document.getElementById('analysis');
+            let analysis = [];
+
+            // ROI Analysis
+            if (roi > 200) {
+                analysis.push('Excellent ROI! Your education investment will generate exceptional returns.');
+            } else if (roi > 100) {
+                analysis.push('Good ROI! Your education investment is likely to pay off well.');
+            } else if (roi > 50) {
+                analysis.push('Moderate ROI. Consider optimizing your education costs or exploring higher-paying career paths.');
+            } else {
+                analysis.push('Low ROI. You may want to reconsider your investment strategy.');
+            }
+
+            // Payback Period Analysis
+            if (paybackYears > 0 && paybackYears <= 5) {
+                analysis.push('Quick payback period! You\'ll recover your investment in ' + paybackYears + ' years.');
+            } else if (paybackYears > 5 && paybackYears <= 10) {
+                analysis.push('Reasonable payback period of ' + paybackYears + ' years.');
+            } else if (paybackYears > 10) {
+                analysis.push('Long payback period. Consider scholarships or lower-cost alternatives.');
+            }
+
+            // Monthly Payment Analysis
+            const monthlyPaymentPercentage = (monthlyPayment / expectedSalary) * 100;
+            if (monthlyPaymentPercentage <= 10) {
+                analysis.push('Manageable monthly payments at only ' + monthlyPaymentPercentage.toFixed(1) + '% of expected starting salary.');
+            } else if (monthlyPaymentPercentage <= 20) {
+                analysis.push('Monthly payments are ' + monthlyPaymentPercentage.toFixed(1) + '% of expected salary - within acceptable range.');
+            } else {
+                analysis.push('High monthly payments at ' + monthlyPaymentPercentage.toFixed(1) + '% of expected salary. Consider reducing loan amount.');
+            }
+
+            // Recommendations
+            analysis.push('<strong>Recommendations:</strong>');
+            if (roi < 100) {
+                analysis.push('Look for scholarship opportunities to reduce costs');
+            }
+            if (monthlyPaymentPercentage > 15) {
+                analysis.push('Consider extending loan term to reduce monthly payments');
+            }
+            if (paybackYears > 8) {
+                analysis.push('Explore programs with better career prospects or higher starting salaries');
+            }
+
+            analysisDiv.innerHTML = analysis.map(point => `<p class="text-gray-700">${point}</p>`).join('');
+        }
+
+        // Auto-calculate on page load
+        window.addEventListener('load', calculateROI);
+    </script>
+</body>
+</html>

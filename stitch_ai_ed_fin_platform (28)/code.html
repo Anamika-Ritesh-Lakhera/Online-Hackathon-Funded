@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vault Academy | Goal Setting</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#efdbff",
+                        "surface-container": "#1e2024",
+                        "on-primary-container": "#7687b2",
+                        "on-primary-fixed-variant": "#34466d",
+                        "surface-variant": "#333539",
+                        "primary-fixed-dim": "#b4c6f4",
+                        "surface-container-highest": "#333539",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4c5e86",
+                        "surface-bright": "#37393e",
+                        "inverse-on-surface": "#2f3035",
+                        "tertiary-container": "#002527",
+                        "error-container": "#93000a",
+                        "surface": "#111318",
+                        "on-surface": "#e2e2e8",
+                        "surface-container-lowest": "#0c0e12",
+                        "surface-container-low": "#1a1c20",
+                        "tertiary-fixed": "#63f7ff",
+                        "on-tertiary": "#003739",
+                        "surface-dim": "#111318",
+                        "secondary": "#dcb8ff",
+                        "on-tertiary-container": "#00979d",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#282a2e",
+                        "on-background": "#e2e2e8",
+                        "on-surface-variant": "#c5c6cf",
+                        "on-primary-fixed": "#041a3f",
+                        "on-primary": "#1d2f55",
+                        "outline": "#8f9099",
+                        "on-tertiary-fixed": "#002021",
+                        "on-secondary-fixed": "#2c0051",
+                        "background": "#111318",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-tint": "#b4c6f4",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-secondary": "#480081",
+                        "primary-container": "#0a1f44",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "primary": "#b4c6f4",
+                        "outline-variant": "#44464e",
+                        "on-secondary-container": "#dcb7ff",
+                        "inverse-surface": "#e2e2e8",
+                        "tertiary": "#00dce5",
+                        "secondary-container": "#7701d0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(40, 42, 46, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(180, 198, 244, 0.1);
+        }
+        .step-gradient {
+            background: linear-gradient(90deg, #b4c6f4 0%, #00dce5 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen selection:bg-primary-container selection:text-primary">
+<!-- TopNavBar (Shared Component) -->
+<nav class="flex justify-between items-center w-full px-12 py-4 max-w-[1440px] mx-auto fixed top-0 z-50 bg-[#111318]/40 backdrop-blur-3xl border-b border-[#b4c6f4]/15 shadow-[0_32px_64px_rgba(180,198,244,0.06)]">
+<div class="text-xl font-bold tracking-tighter text-[#b4c6f4] font-headline">Vault Academy</div>
+<div class="hidden md:flex items-center gap-8 font-headline tracking-tight">
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Curriculum</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Portfolio</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Mentors</a>
+<a class="text-[#e2e2e8]/60 hover:text-[#e2e2e8] transition-colors" href="#">Vault</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#b4c6f4]/10 rounded-lg transition-all text-[#b4c6f4]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#b4c6f4]/10 rounded-lg transition-all text-[#b4c6f4]">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="high-quality studio headshot of a professional male with a neutral background and clean cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBii6Cv_-qBOoKBm1M5HI1ivYQgUNPU3s4RfKo9tPu568VD_PfdYQNLjXARxM_H3YYVGpSLVX621EkiIHF0fU_MELnWyNh_aqGVQlqi9TW-wIDZG_ABWGkTX9bRsoa4iXm0m97LE_CV44Qv_Fk5wrLa1mn3g-kV1oCLtUxH3ips15SempRRj3fBx9Y-qLVEggsi1sywHKKIYuakRfzcX5OYE1471HyB50EgrRiCDAptOnFg0CglC20YKFBZxKNZGRQnYTpTE9pjAaE"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 w-72 flex flex-col py-8 px-6 z-40 bg-[#1a1c20]/60 backdrop-blur-2xl rounded-r-3xl h-[calc(100vh-80px)] mt-20 shadow-xl border-r border-outline-variant/10">
+<div class="mb-10">
+<h2 class="text-on-surface font-headline font-bold text-lg">Onboarding</h2>
+<p class="text-on-surface-variant text-xs mt-1">Step 2 of 5</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-4 py-3 px-4 rounded-xl text-[#e2e2e8]/40 font-label uppercase tracking-[0.05em] text-[10px]">
+<span class="material-symbols-outlined text-sm">fingerprint</span>
+<span>Identity</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 rounded-xl bg-gradient-to-r from-[#b4c6f4]/20 to-transparent border-l-2 border-[#00dce5] text-[#00dce5] font-label uppercase tracking-[0.05em] text-[10px]">
+<span class="material-symbols-outlined text-sm">account_balance</span>
+<span>Wealth Profile</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 rounded-xl text-[#e2e2e8]/40 font-label uppercase tracking-[0.05em] text-[10px] hover:text-[#b4c6f4] hover:bg-white/5 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">insights</span>
+<span>Risk Assessment</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 rounded-xl text-[#e2e2e8]/40 font-label uppercase tracking-[0.05em] text-[10px] hover:text-[#b4c6f4] hover:bg-white/5 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">psychology</span>
+<span>AI Sync</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-4 rounded-xl text-[#e2e2e8]/40 font-label uppercase tracking-[0.05em] text-[10px] hover:text-[#b4c6f4] hover:bg-white/5 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Complete</span>
+</div>
+</div>
+<button class="mt-auto bg-primary-container text-primary-fixed-dim py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-headline font-bold text-sm hover:bg-primary-container/80 transition-all">
+<span class="material-symbols-outlined text-base">smart_toy</span>
+            Ask AI Assistant
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 pt-24 px-12 pb-12 max-w-[1440px] mx-auto min-h-screen">
+<div class="flex gap-12 items-start">
+<!-- Left Side: Form Section -->
+<div class="flex-1 space-y-10">
+<header>
+<div class="flex items-center gap-4 mb-2">
+<span class="text-tertiary font-label text-xs uppercase tracking-widest font-semibold">Mission Architecture</span>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-surface">Define Your Academic Goals</h1>
+<div class="mt-6 w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="step-gradient h-full w-2/4 transition-all duration-700"></div>
+</div>
+<p class="text-on-surface-variant mt-2 text-sm">Progress: Step 2 of 4</p>
+</header>
+<div class="grid grid-cols-2 gap-8">
+<!-- Preferred Countries -->
+<div class="col-span-2 space-y-4">
+<label class="block text-sm font-semibold font-headline text-on-surface-variant uppercase tracking-wider">Preferred Destinations</label>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-3 px-5 py-3 rounded-2xl glass-panel border-primary/40 bg-primary/10 text-on-surface shadow-lg transition-all hover:scale-[1.02]">
+<img alt="Canada flag" class="w-6 h-6 rounded-full object-cover" data-alt="vibrant flag of Canada waving subtly with focus on the red maple leaf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI7UKzXobt4efQXEXWiySiVHnrEP-x8S3LNIAgJw--3QaCNOsThQGWshldy99cEZkiSw6yJd6ByeJvIAMsgsPMrh4HCZBaDrl3vgj1TevzmO2Jj9wRArlrBeNmXxs0110EKGAyauPJINQvU6acCo2D27czlyyhlLBZystODr3SeSTAakh_AjlRqjkG8FVacmEskegrfunuDCKzT2WFZSxjrkpL6VnCF31cTxlPUtt02qmD3FoMMxRwiII8iqqVFfnb34d2roMPtxI"/>
+<span class="font-medium">Canada</span>
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+</button>
+<button class="flex items-center gap-3 px-5 py-3 rounded-2xl glass-panel text-on-surface-variant hover:border-primary/40 hover:bg-white/5 transition-all">
+<img alt="UK flag" class="w-6 h-6 rounded-full object-cover" data-alt="United Kingdom union jack flag detail with deep red and blue colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXenQvVxdlV2GVVqJNNbVJ70D4UMM7bQKagx5QkChuP2cWW0QTtvY9-FLOvSy0p326P-s2e7EArmMZNmfUr541FY3hiomtPONudGwsqlVA0Hs1HGDuotA4nZgnb3fB3Fl2AqW8FRbkGsFIxNi58QZhzHV9WYbbdg-P4zJ5l5LWgeHiT0dpZkVwwYhxuCMZTCFljq9xUzEboj0URLdx1i1VgsHoh4McsDUsZ1f8KbWlu8w11OZ6CnvyRESoL2ySXwMyfFjx1DXuP1I"/>
+<span class="font-medium">United Kingdom</span>
+</button>
+<button class="flex items-center gap-3 px-5 py-3 rounded-2xl glass-panel text-on-surface-variant hover:border-primary/40 hover:bg-white/5 transition-all">
+<img alt="USA flag" class="w-6 h-6 rounded-full object-cover" data-alt="USA stars and stripes flag close up with soft focus and high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUDzaPS0Ml81f_TaCKguFW39Pt6HeOa9JAoGvcFuCzvEzpJo7SriTP_Xf67Z7N-vRxgOZkSpd5-RcQSoGiDpQClQ_J1RvVnZNKZd8EjqXeRcKQHrtKERatlhHAyLpkaA7EdVTt1qj_zD9qrvRXe8W0cTB22QqQJZA-OIGsuaE7Jkp2kAgSLs4ta_zPB4NtWX4p1wETJeVBUGB4tsZL2hM50AYTAF3mWJYpWKPfGDXa3RR1auf7smDU2fvHwVrJ2kqiIRhvzYXs36E"/>
+<span class="font-medium">United States</span>
+</button>
+<button class="flex items-center gap-3 px-5 py-3 rounded-2xl border-dashed border-2 border-outline-variant/30 text-on-surface-variant hover:border-primary/40 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span class="font-medium">Add Other</span>
+</button>
+</div>
+</div>
+<!-- Course Interest -->
+<div class="space-y-4">
+<label class="block text-sm font-semibold font-headline text-on-surface-variant uppercase tracking-wider">Field of Study</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-lowest border-none rounded-2xl py-4 px-5 text-on-surface appearance-none focus:ring-2 focus:ring-tertiary/50 transition-all cursor-pointer">
+<option>Computer Science &amp; AI</option>
+<option>Finance &amp; Quantitative Analytics</option>
+<option>Global Business Management</option>
+<option>Biomedical Engineering</option>
+</select>
+<span class="material-symbols-outlined absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Intake Year -->
+<div class="space-y-4">
+<label class="block text-sm font-semibold font-headline text-on-surface-variant uppercase tracking-wider">Intake Timeline</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-4 rounded-2xl border border-tertiary/30 bg-tertiary/5 text-tertiary font-bold transition-all shadow-[0_0_20px_rgba(0,220,229,0.1)]">
+                                Fall 2024
+                            </button>
+<button class="py-4 rounded-2xl glass-panel text-on-surface-variant font-medium hover:bg-white/5 transition-all">
+                                Spring 2025
+                            </button>
+</div>
+</div>
+<!-- Dream Universities -->
+<div class="col-span-2 space-y-4">
+<label class="block text-sm font-semibold font-headline text-on-surface-variant uppercase tracking-wider">Target Institutions</label>
+<div class="w-full bg-surface-container-lowest rounded-3xl p-4 flex flex-wrap gap-2 items-center min-h-[64px] group focus-within:ring-2 focus-within:ring-primary/40 transition-all">
+<div class="flex items-center gap-2 bg-primary/10 text-primary-fixed-dim px-3 py-1.5 rounded-xl text-sm font-medium border border-primary/20">
+                                University of Toronto
+                                <span class="material-symbols-outlined text-sm cursor-pointer">close</span>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 text-primary-fixed-dim px-3 py-1.5 rounded-xl text-sm font-medium border border-primary/20">
+                                UBC
+                                <span class="material-symbols-outlined text-sm cursor-pointer">close</span>
+</div>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/40 flex-1 min-w-[200px]" placeholder="Search for universities..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="pt-10 flex items-center justify-between">
+<button class="px-8 py-4 rounded-full border border-outline-variant text-on-surface-variant font-headline font-bold hover:bg-white/5 hover:border-on-surface transition-all">
+                        Back
+                    </button>
+<button class="group relative px-10 py-4 bg-gradient-to-r from-primary to-secondary rounded-full text-on-primary-fixed font-headline font-extrabold tracking-tight shadow-[0_10px_30px_rgba(180,198,244,0.3)] transition-all hover:scale-105 active:scale-95">
+<div class="absolute inset-0 bg-white/20 rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="relative flex items-center gap-2">
+                            Continue Phase
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</span>
+</button>
+</div>
+</div>
+<!-- Right Side: AI Insight Panel -->
+<aside class="w-80 space-y-6 sticky top-24">
+<div class="glass-panel p-8 rounded-[32px] relative overflow-hidden group">
+<!-- Subtle background decoration -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-tertiary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-2xl bg-tertiary-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h3 class="text-sm font-bold font-headline text-on-surface tracking-tight">AI Strategist</h3>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-[10px] text-tertiary uppercase tracking-widest font-bold">Live Sync</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-on-surface leading-relaxed font-medium italic">
+                                "Students with your profile interest usually choose <span class="text-tertiary">Canada</span> for a 22% better average ROI over the first 5 years."
+                            </p>
+<div class="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/10">
+<h4 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Key Factor</h4>
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface/80">Post-Grad Permit</span>
+<span class="text-tertiary font-bold">Excellent</span>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full mt-2">
+<div class="bg-tertiary h-full w-[92%] rounded-full"></div>
+</div>
+</div>
+<button class="w-full py-3 text-xs font-bold text-tertiary-fixed-dim border border-tertiary/20 rounded-xl hover:bg-tertiary/5 transition-all uppercase tracking-widest">
+                                Explore Canada ROI
+                            </button>
+</div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-[24px] flex items-center gap-4 group cursor-pointer hover:border-primary/30 transition-all">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest overflow-hidden">
+<img alt="University campus" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="modern glass university library architecture reflecting a clear blue sky during afternoon hours" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh2fRtyh4rVRhfpm4Rz68gShfFsqe2CLnmO7xMBUd4qb8nJoeghoommVBHzgm5DTH_VOhibRDVM1OGrirMIbd2PLnX1pYzvgkjj2L-wtAKuvKXEV4fHmlwbqJW9aLvwDGutBJt1qNb6tKeFYYLqQF6p6dZG91zqrbK2BxGaxQyNmlqENRe3bzQRI5IYjTKURI3wG6OWcZP4Ys-PZ2_MuIjimGDg-RN5dsSDKay8vtDCUl5OgNoTcz71YW9lnRZt43EAzJMf7_i-XA"/>
+</div>
+<div>
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Trending Choice</p>
+<h4 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">University of Toronto</h4>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:text-primary">trending_up</span>
+</div>
+</aside>
+</div>
+</main>
+<!-- Decorative Canvas Elements -->
+<div class="fixed top-0 left-0 w-full h-screen pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px]"></div>
+</div>
+</body></html>

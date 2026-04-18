@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | Velocity Finance</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#6294ff",
+                    "inverse-surface": "#1b247f",
+                    "secondary-container": "#68fadd",
+                    "tertiary": "#001943",
+                    "on-secondary-container": "#007261",
+                    "on-surface": "#000767",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#001945",
+                    "primary": "#000666",
+                    "surface-variant": "#e0e0ff",
+                    "surface-container-highest": "#e0e0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fbf8ff",
+                    "secondary": "#006b5c",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#d9e2ff",
+                    "tertiary-container": "#002c6d",
+                    "primary-container": "#1a237e",
+                    "surface-tint": "#4c56af",
+                    "on-secondary-fixed": "#00201a",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-background": "#000767",
+                    "surface": "#fbf8ff",
+                    "outline-variant": "#c6c5d4",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#000767",
+                    "tertiary-fixed-dim": "#b0c6ff",
+                    "on-tertiary-fixed-variant": "#00429b",
+                    "surface-bright": "#fbf8ff",
+                    "secondary-fixed-dim": "#44ddc1",
+                    "inverse-on-surface": "#f1efff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f4f2ff",
+                    "inverse-primary": "#bdc2ff",
+                    "on-secondary-fixed-variant": "#005145",
+                    "secondary-fixed": "#68fadd",
+                    "surface-dim": "#d5d7ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#e0e0ff",
+                    "on-primary-fixed-variant": "#343d96",
+                    "surface-container-high": "#e6e6ff",
+                    "on-primary-container": "#8690ee",
+                    "outline": "#767683",
+                    "surface-container": "#edecff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #000666 0%, #1a237e 100%);
+        }
+        .glass-effect {
+            background: rgba(251, 248, 255, 0.85);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col items-center justify-center overflow-x-hidden relative">
+<!-- Dynamic Background Elements -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute -top-[10%] -left-[5%] w-[40%] h-[60%] rounded-full bg-secondary-fixed/10 blur-[120px]"></div>
+<div class="absolute top-[40%] -right-[10%] w-[50%] h-[70%] rounded-full bg-primary-container/15 blur-[150px]"></div>
+<div class="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] rounded-full bg-on-tertiary-container/10 blur-[100px]"></div>
+</div>
+<!-- Main Content Grid -->
+<main class="w-full max-w-[1200px] grid lg:grid-cols-2 gap-16 items-center px-6 py-12 md:py-20 z-10">
+<!-- Brand Section (Left Side Desktop) -->
+<section class="hidden lg:flex flex-col justify-center animate-fade-in">
+<div class="inline-flex items-center gap-3 mb-10 group">
+<div class="editorial-gradient p-3 rounded-2xl shadow-xl">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<span class="font-headline font-extrabold text-3xl tracking-tighter text-primary">Velocity Finance</span>
+</div>
+<h1 class="font-headline text-6xl font-extrabold text-primary mb-8 leading-[1.1] tracking-tight">
+                Design your <br/>
+<span class="text-secondary italic">Financial Future.</span>
+</h1>
+<p class="text-on-surface-variant text-xl max-w-lg leading-relaxed mb-12">
+                The premium ecosystem for tomorrow's leaders. Managed, secure, and built for the digital scholar.
+            </p>
+<div class="grid gap-8">
+<div class="flex items-center gap-5">
+<div class="bg-primary-container/10 p-4 rounded-2xl">
+<span class="material-symbols-outlined text-primary text-2xl">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-primary text-lg leading-tight">Secure Infrastructure</h3>
+<p class="text-on-surface-variant text-sm">Bank-grade encryption for every transaction.</p>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="bg-secondary-container/20 p-4 rounded-2xl">
+<span class="material-symbols-outlined text-secondary text-2xl">monitoring</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-primary text-lg leading-tight">Intuitive Analytics</h3>
+<p class="text-on-surface-variant text-sm">Visualize your growth with precision tools.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Registration Form (Right Side Desktop) -->
+<section class="flex flex-col items-center lg:items-end w-full">
+<!-- Mobile Branding Only -->
+<div class="lg:hidden flex flex-col items-center mb-8">
+<div class="editorial-gradient p-2 rounded-xl mb-3">
+<span class="material-symbols-outlined text-white text-2xl" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<span class="font-headline font-bold text-xl text-primary">Velocity Finance</span>
+</div>
+<div class="w-full max-w-[480px] glass-effect rounded-[2.5rem] p-8 md:p-12 shadow-[0_48px_96px_-24px_rgba(0,7,103,0.12)] border border-white/60">
+<div class="mb-10 text-center lg:text-left">
+<h2 class="font-headline text-3xl font-extrabold text-primary mb-3">Create Account</h2>
+<p class="text-on-surface-variant text-sm font-medium">Join 50,000+ students building wealth today.</p>
+</div>
+<form class="space-y-5" data-auth="register">
+<!-- Full Name -->
+<div class="space-y-1.5">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant/80 ml-1">Full Name</label>
+<div class="relative group">
+<input class="w-full bg-white/50 border-2 border-surface-container-highest/30 rounded-2xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all outline-none" placeholder="Julian Archer" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-1.5">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant/80 ml-1">Student Email</label>
+<div class="relative group">
+<input class="w-full bg-white/50 border-2 border-surface-container-highest/30 rounded-2xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all outline-none" placeholder="j.archer@university.edu" type="email"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">alternate_email</span>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-1.5">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant/80 ml-1">Password</label>
+<div class="relative group">
+<input class="w-full bg-white/50 border-2 border-surface-container-highest/30 rounded-2xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all outline-none" placeholder="••••••••••••" type="password"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-3 pt-2 pb-4">
+<input class="w-5 h-5 rounded-lg border-2 border-surface-container-highest/60 bg-white text-secondary focus:ring-secondary/20 transition-all cursor-pointer mt-0.5" id="terms" type="checkbox"/>
+<label class="text-xs text-on-surface-variant leading-relaxed cursor-pointer select-none" for="terms">
+                            By creating an account, you agree to our <a class="text-primary font-bold hover:underline" href="feedback.html">Terms of Service</a> and <a class="text-primary font-bold hover:underline" href="feedback.html">Privacy Policy</a>.
+                        </label>
+</div>
+<!-- Submit -->
+<button class="w-full editorial-gradient text-white font-headline font-bold py-5 rounded-2xl shadow-[0_20px_40px_-12px_rgba(0,6,102,0.3)] hover:shadow-[0_24px_48px_-12px_rgba(0,6,102,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="submit">
+                        Get Started
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<div class="mt-10 text-center">
+<p class="text-sm text-on-surface-variant font-medium">
+                        Already have an account? 
+                        <a class="ml-1 text-primary font-extrabold hover:text-secondary transition-all underline decoration-secondary/30 underline-offset-8" href="login.html">Login</a>
+</p>
+</div>
+</div>
+<!-- Social Proof / Trust -->
+<div class="mt-12 flex justify-center lg:justify-end items-center gap-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Partner" class="h-5 md:h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYwZh0_8pu48hArgcwgcwIxNLDWI7mCmQ6Z0nx1RtSuC5JRhcD5gYdVt5QjaKp8mfWcwA-j84hsGOXMn0KF_guqQCnhW33I_0gQW3NniMLe2hahu01BLX4D9PHAyKPmkzidK8zGuiSVVy06VXMvWxEAgqLkfieTzyvyLPbby9wGg9hTJTzI1XUARRK_VDfd2DL3vkPMAx8kg00SaQfCjo8gwFVlLoEJL0cq3mRn_aSx1zW9mDJr6vwReKWdx-UNs67imU5xTtZ_g"/>
+<img alt="Accredited" class="h-5 md:h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB79f1332Nh5JU3bHgvpWmz3NT2FAz8z2L6tqhAO4zpClR6dlhMcB4odaFU3lr_Ru5zCAAIzS1qdwPg6tw-53KhO98mccVgF0goHOpNe6r9V0FL0VRcc_jVWGtCROjhFDDS4ax5KAPHlDUrLZqRZqSFigL_D0SVkXhAUTQ7CVbHDExIBxvQONBalcl6o2KtnBtghREHYHRquyMJPQW71hePOhccON8dBwLB_xHj3rhrjS72a5DD583ehH0lG_A2xWi_-NY-PUS0cQ"/>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-10 mt-auto flex flex-col items-center gap-6 px-8 z-10">
+<div class="flex flex-wrap justify-center gap-x-12 gap-y-3">
+<a class="text-on-surface-variant/70 hover:text-primary text-xs font-semibold uppercase tracking-widest transition-all" href="feedback.html">Security</a>
+<a class="text-on-surface-variant/70 hover:text-primary text-xs font-semibold uppercase tracking-widest transition-all" href="feedback.html">Transparency</a>
+<a class="text-on-surface-variant/70 hover:text-primary text-xs font-semibold uppercase tracking-widest transition-all" href="feedback.html">Help Center</a>
+</div>
+<div class="text-primary/60 text-xs font-medium tracking-wide">
+            © 2024 Velocity Finance. All architectural concepts reserved.
+        </div>
+</footer>
+<!-- Decorative Image Asset (Subtle Bottom Right) -->
+<div class="fixed bottom-0 right-0 w-[450px] h-[450px] opacity-10 pointer-events-none transform translate-x-24 translate-y-24 z-0">
+<img alt="background" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq8P_Z9cV6pvImCtaG-HWPkD58TVEjyICLgAZyqCYl8sgP-3ZUAG_WIYys3hN2kLNekWqbODreKuKaSqle-cdQZf05mwQLwjUyTfgCSz5nhc__-zNvly_ONkOGjDogWjZ5s1BtbY21NwK2Ei25-VNea9zhPUs0R3Uc7rxj2v6IXpxtaj322o4nc2qCsTOSq56YZcPNWwpayKmiW5dEKVqPloi9VZIzmvI0zpSSbSXWnfDTnIPBOAJ5e4hzJ6m8_wiC3EWTWwv-gw"/>
+</div>
+<script src="app.js"></script>
+</body></html>
